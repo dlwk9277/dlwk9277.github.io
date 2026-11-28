@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Host Your Site and Connect Your Domain | Jie Builds</title>
-  <meta name="description" content="Step by step: put your website online free with Netlify, then connect your own Namecheap domain, turn on HTTPS and add it to Google Search Console.">
+  <meta name="description" content="Step by step, with real screenshots and a video: put your website online free on GitHub, then connect your Namecheap domain and turn on HTTPS.">
   <link rel="canonical" href="https://jiebuilds.com/connect-domain/">
   <meta name="theme-color" content="#0C0C0D">
   <meta name="color-scheme" content="dark">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jie Builds">
   <meta property="og:title" content="Host Your Site and Connect Your Domain | Jie Builds">
-  <meta property="og:description" content="Step by step: put your website online free with Netlify, then connect your own Namecheap domain, turn on HTTPS and add it to Google Search Console.">
+  <meta property="og:description" content="Step by step, with real screenshots and a video: put your website online free on GitHub, then connect your Namecheap domain and turn on HTTPS.">
   <meta property="og:url" content="https://jiebuilds.com/connect-domain/">
   <meta property="og:image" content="https://jiebuilds.com/assets/og-image.png?v=12">
   <meta property="og:image:width" content="1200">
@@ -37,12 +37,14 @@
         setTimeout(function () { if (!window.__siteReady) h.classList.remove("motion"); }, 3500);
       }
     })(document);
-    window.PAGE_ZH = { title: "把网站上线并连接域名 | 杰 Builds", desc: "一步一步：用 Netlify 免费把网站上线，再连接您在 Namecheap 买的域名、开启 HTTPS，并加入谷歌搜索控制台。" };
+    window.PAGE_ZH = { title: "把网站上线并连接域名 | 杰 Builds", desc: "照着实际截图和视频一步步操作：用 GitHub 免费把网站上线，再连接您在 Namecheap 买的域名并开启 HTTPS。" };
   </script>
-  <link rel="stylesheet" href="/css/style.css?v=20261127a">
+  <link rel="stylesheet" href="/css/style.css?v=20261128a">
+  <link rel="stylesheet" href="/css/guide.css?v=20261128s">
   <script src="/js/config.js?v=20261127a" defer></script>
-  <script src="/js/i18n.js?v=20261127a" defer></script>
+  <script src="/js/i18n.js?v=20261128a" defer></script>
   <script src="/js/site.js?v=20261127a" defer></script>
+  <script src="/js/guide.js?v=20261128s" defer></script>
 </head>
 <body data-page="guide">
   <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -80,80 +82,387 @@
 
   <main id="main">
 
-    <section class="hero vp-hero" id="top">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1 class="hero-title" data-zh="把网站上线，并连接您的域名">Put your site online and connect your domain</h1>
-          <p class="hero-sub" data-load="2" data-zh="第一部分：用 Netlify 免费把网站上线。第二部分（可选）：连接您自己的域名。下面用 &lt;code&gt;YOURDOMAIN.com&lt;/code&gt; 代表您的域名，&lt;code&gt;YOURSITE&lt;/code&gt; 代表您的 Netlify 网站名。">Part 1 puts your site online free with Netlify. Part 2, optional, connects a domain of your own. Below, <code>YOURDOMAIN.com</code> is your domain and <code>YOURSITE</code> is your Netlify site name.</p>
-          <p class="guide-note" data-load="3" data-zh="菜单名称偶尔会变。找不到某个按钮？直接 WhatsApp 我，我帮您看。请不要把密码发给任何人，包括我。">Menu names change now and then. Can't find a button? WhatsApp me and I'll point you to it. Never send your passwords to anyone, including me.</p>
+    <section class="g-hero" id="top">
+      <div class="wrap g-hero-grid">
+        <div class="g-hero-copy">
+          <h1 class="hero-title" data-zh="网站上线，&lt;span class=&quot;mark is-live&quot;&gt;不用写代码。&lt;/span&gt;">Your website online. <span class="mark is-live">No coding.</span></h1>
+          <p data-zh="照着实际截图，一步一步来：先用 GitHub 免费上线，再换上您在 Namecheap 买的域名。需要用电脑。" class="hero-sub">Follow real screenshots, one step at a time: free hosting on GitHub, then your own Namecheap domain. You need a computer.</p>
+          <p class="g-cta"><a class="btn btn-big" href="#steps" data-start-guide><span data-zh="从第 1 步开始">Start with step 1</span></a></p>
+          <p data-zh="请不要把密码发给任何人，包括我。" class="guide-note">Never send your passwords to anyone, including me.</p>
         </div>
+        <figure class="g-video">
+          <video id="g-video" controls playsinline preload="none" width="1280" height="692" poster="/assets/guide/video-en.webp?v=20261128s" data-src="/assets/guide/video-en.mp4?v=20261128s" data-zh-src="/assets/guide/video-zh.mp4?v=20261128s" data-zh-poster="/assets/guide/video-zh.webp?v=20261128s" aria-label="Video of the whole setup, with captions" data-zh-aria="整套设置过程的视频，带字幕">
+            <source src="/assets/guide/video-en.mp4?v=20261128s" type="video/mp4">
+          </video>
+          <div class="g-chapters" role="group" aria-label="Jump to a part of the video">
+            <button type="button" data-time="6" data-time-zh="6.8"><span data-zh="1. 创建仓库">1. Create a repository</span><small data-zh="0:06">0:06</small></button>
+            <button type="button" data-time="19" data-time-zh="21"><span data-zh="2. 上传网站文件">2. Upload your files</span><small data-zh="0:21">0:19</small></button>
+            <button type="button" data-time="47" data-time-zh="50"><span data-zh="3. 开启 GitHub Pages">3. Turn on GitHub Pages</span><small data-zh="0:50">0:47</small></button>
+            <button type="button" data-time="77.5" data-time-zh="87.5"><span data-zh="4. 添加 DNS 记录">4. Add the DNS records</span><small data-zh="1:27">1:17</small></button>
+            <button type="button" data-time="127" data-time-zh="147"><span data-zh="5. 绑定域名">5. Connect your domain</span><small data-zh="2:27">2:07</small></button>
+          </div>
+          <figcaption data-zh="一个视频看完整个设置过程，带字幕，随时可以暂停。">The whole setup in one video, with captions. Pause whenever you like.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="section guide" id="host" aria-labelledby="host-title">
-      <div class="wrap">
-        <h2 class="section-title" id="host-title" data-zh="第一部分：把网站上线">Part 1: put your site online</h2>
-        <ol class="guide-steps guide-steps-abc">
-          <li class="guide-step" id="host-a" data-reveal>
-            <h3 class="guide-h" data-zh="注册免费的 Netlify 账号">Make a free Netlify account</h3>
-            <p class="guide-intro" data-zh="Netlify 负责托管您的网站。账号用您自己的名字，网站就一直是您的。">Netlify hosts your website. Use the account in your own name, so the site stays yours.</p>
-            <ul class="guide-do"><li data-zh="打开 &lt;a href=&quot;https://app.netlify.com&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;app.netlify.com&lt;/a&gt;，注册免费方案（Free）。">Go to <a href="https://app.netlify.com" target="_blank" rel="noopener">app.netlify.com</a> and sign up for the Free plan.</li><li data-zh="密码请自己保管。">Keep your password to yourself.</li></ul>
-          </li>
-          <li class="guide-step" id="host-b" data-reveal>
-            <h3 class="guide-h" data-zh="上传您的网站">Upload your website</h3>
-            <p class="guide-intro" data-zh="您需要我发给您的网站 ZIP 文件。用电脑操作最方便。">You need the ZIP file of your website that I send you. A computer is easiest for this.</p>
-            <ul class="guide-do"><li data-zh="解压文件。打开文件夹，确认里面能看到 &lt;code&gt;index.html&lt;/code&gt;。">Unzip the file. Open the folder and check that you can see <code>index.html</code> inside.</li><li data-zh="在登录状态下打开 &lt;a href=&quot;https://app.netlify.com/drop&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;app.netlify.com/drop&lt;/a&gt;。">Open <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a> while logged in.</li><li data-zh="把整个文件夹拖进上传区域，等待上传完成。">Drag that whole folder onto the drop area and wait for the upload to finish.</li><li data-zh="打开以 &lt;code&gt;.netlify.app&lt;/code&gt; 结尾的新网址。它前面的部分就是 &lt;code&gt;YOURSITE&lt;/code&gt;。">Open the new address ending in <code>.netlify.app</code>. The part before it is <code>YOURSITE</code>.</li><li data-zh="用无痕（私密）浏览窗口打开检查。如果要求输入密码或登录，说明网站还是私密的：请在 Netlify 里设为公开，或 WhatsApp 我。">Check it in a private browser window. If it asks for a password or a login, the site is still private: make it public in Netlify, or WhatsApp me.</li></ul>
-          </li>
-          <li class="guide-step" id="host-c" data-reveal>
-            <h3 class="guide-h" data-zh="以后怎么更新">Update it later</h3>
-            <p class="guide-intro" data-zh="免费方案的限制由 Netlify 决定，可能会调整。">Free plan limits are set by Netlify and can change.</p>
-            <ul class="guide-do"><li data-zh="要发布修改，在 Netlify 打开您的项目，把新文件夹拖到 &lt;b&gt;Production deploys&lt;/b&gt; 下面的上传区域。">To publish changes, open your project in Netlify and drag the new folder onto the drag and drop area under <b>Production deploys</b>.</li><li data-zh="免费方案每月有 300 点额度。每次发布用 15 点，访客流量也会消耗一些。">The Free plan has 300 credits a month. Each publish uses 15, and visitor traffic uses some too.</li><li data-zh="额度用完后，网站会暂停，直到下个计费周期或您升级方案。最新限制请看 &lt;a href=&quot;https://www.netlify.com/pricing/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Netlify 价格页面&lt;/a&gt;。">If the credits run out, your site is paused until the next billing cycle or until you upgrade. Check <a href="https://www.netlify.com/pricing/" target="_blank" rel="noopener">Netlify’s pricing page</a> for current limits.</li></ul>
-          </li>
+    <section class="section g-section" id="steps" aria-label="Setup steps">
+      <div class="wrap g-wrap">
+        <h2 data-zh="设置步骤" class="g-sr">Setup steps</h2>
+        <p data-zh="把本页和要设置的网站并排打开。图片里的账号（&lt;b&gt;jiebuilds&lt;/b&gt;）和域名（&lt;b&gt;jiebuilds.com&lt;/b&gt;）只是例子，您会看到自己的名字。" class="g-how">Keep this page open next to the website you are setting up. The pictures use an example account (<b>jiebuilds</b>) and domain (<b>jiebuilds.com</b>): yours will show your own names.</p>
+        <div class="g-bar" id="g-bar" hidden>
+          <p class="g-count" aria-live="polite"><span data-zh="第">Step</span> <b id="g-now">1</b> <span data-zh="步，共 30 步">of 30</span></p>
+          <label class="g-jump"><span data-zh="跳到">Go to</span><select id="g-jump"><optgroup label="Part 1: Create a repository" data-zh-label="第 1 部分：创建仓库"><option value="1" data-zh="1. 注册免费的 GitHub 账号">1. Make a free GitHub account</option><option value="2" data-zh="2. 开始创建仓库">2. Start a repository</option><option value="3" data-zh="3. 给仓库取名">3. Name your repository</option><option value="4" data-zh="4. 设为公开并创建">4. Make it public and create it</option></optgroup><optgroup label="Part 2: Upload your files" data-zh-label="第 2 部分：上传网站文件"><option value="5" data-zh="5. 打开上传页面">5. Open the upload page</option><option value="6" data-zh="6. 找到上传框">6. Find the upload box</option><option value="7" data-zh="7. 把文件拖进去">7. Drag your files in</option><option value="8" data-zh="8. 等待上传完成">8. Wait for the upload</option><option value="9" data-zh="9. 保存文件">9. Save your files</option></optgroup><optgroup label="Part 3: Turn on GitHub Pages" data-zh-label="第 3 部分：开启 GitHub Pages"><option value="10" data-zh="10. 打开 Settings">10. Open Settings</option><option value="11" data-zh="11. 打开 Pages">11. Open Pages</option><option value="12" data-zh="12. 打开 Source 菜单">12. Open the Source menu</option><option value="13" data-zh="13. 选择 GitHub Actions">13. Choose GitHub Actions</option><option value="14" data-zh="14. 设置 “Static HTML”">14. Set up “Static HTML”</option><option value="15" data-zh="15. 保持默认设置">15. Keep the settings as they are</option><option value="16" data-zh="16. 确认提交">16. Confirm</option><option value="17" data-zh="17. 打开 Actions">17. Open Actions</option><option value="18" data-zh="18. 等绿色的勾">18. Wait for the green tick</option><option value="19" data-zh="19. 打开您的网站">19. Visit your website</option></optgroup><optgroup label="Part 4: Add the DNS records" data-zh-label="第 4 部分：添加 DNS 记录"><option value="20" data-zh="20. 打开 GitHub 域名指南">20. Open GitHub’s domain guide</option><option value="21" data-zh="21. 找到四个 IP 地址">21. Find the four addresses</option><option value="22" data-zh="22. 在 Namecheap 打开域名">22. Open your domain at Namecheap</option><option value="23" data-zh="23. 删除旧记录，再添加">23. Delete old records, then add one</option><option value="24" data-zh="24. 添加第一条 A 记录">24. Add the first A record</option><option value="25" data-zh="25. 添加另外三条">25. Add the other three</option><option value="26" data-zh="26. 添加 CNAME 记录">26. Add the CNAME record</option><option value="27" data-zh="27. 核对记录">27. Check your records</option></optgroup><optgroup label="Part 5: Connect your domain" data-zh-label="第 5 部分：绑定域名"><option value="28" data-zh="28. 告诉 GitHub 您的域名">28. Tell GitHub your domain</option><option value="29" data-zh="29. 开启 Enforce HTTPS">29. Turn on Enforce HTTPS</option><option value="30" data-zh="30. 打开您的网站">30. Open your website</option></optgroup></select></label>
+          <button type="button" class="g-all" id="g-all" aria-pressed="false"></button>
+          <div class="g-progress" aria-hidden="true"><b id="g-progress"></b></div>
+          <p class="g-partname" id="g-partname"></p>
+        </div>
+        <ol class="g-steps" id="g-steps">
+<li class="g-step" id="step-1" data-part="0">
+  <h2 data-zh="第 1 部分：创建仓库" class="g-parthead">Part 1: Create a repository</h2>
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">1</span><span data-zh="注册免费的 GitHub 账号">Make a free GitHub account</span></h3>
+  <p data-zh="打开 &lt;a href=&quot;https://github.com/signup&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;github.com/signup&lt;/a&gt;。填写邮箱、密码和用户名，再按 GitHub 的邮件完成验证。已有账号就直接登录。" class="g-say">Go to <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>. Enter your email, a password and a username, then follow GitHub’s email check. Already have an account? Sign in.</p>
+  <div class="g-field"><label data-zh="您的 GitHub 用户名" for="f-user-1">Your GitHub username</label><input id="f-user-1" data-field="user" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourname"><p data-zh="在这里输入，下面的文字和复制按钮会换成您的。" class="g-help">Type it here and the words and Copy buttons change to yours.</p></div>
+  <p data-zh="用户名取短一点：它会出现在您的免费网址里。" class="g-note">Pick a short username. It becomes part of your free web address.</p>
+  <p class="g-see"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b data-zh="您应该看到：">You should see:</b> <span data-zh="GitHub 首页。">Your GitHub home page.</span></span></p>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 1 of the setup guide (Make a free GitHub account)." data-wa-msg-zh="您好杰，我在设置指南第 1 步（注册免费的 GitHub 账号）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 1 步卡住了？WhatsApp 问我">Stuck on step 1? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-2" data-part="0">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">2</span><span data-zh="开始创建仓库">Start a repository</span></h3>
+  <p data-zh="在 GitHub 首页点绿色的 &lt;b&gt;Create repository&lt;/b&gt;（创建仓库）。" class="g-say">On your GitHub home page, click the green <b>Create repository</b> button.</p>
+  <figure class="g-shot" data-focus="0,60,470,290">
+    <div class="g-view"><img src="/assets/guide/shots/01.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="GitHub home page with the Create repository button marked" data-zh-alt="GitHub 首页，标出了 Create repository 按钮"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/01.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <p data-zh="仓库就是 GitHub 上存放网站的文件夹。看不到按钮？点右上角的 &lt;b&gt;+&lt;/b&gt;，再点 &lt;b&gt;New repository&lt;/b&gt;。" class="g-note">A repository is the folder on GitHub that holds your website. Can’t see the button? Click <b>+</b> at the top right, then <b>New repository</b>.</p>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 2 of the setup guide (Start a repository)." data-wa-msg-zh="您好杰，我在设置指南第 2 步（开始创建仓库）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 2 步卡住了？WhatsApp 问我">Stuck on step 2? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-3" data-part="0">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">3</span><span data-zh="给仓库取名">Name your repository</span></h3>
+  <p data-zh="点 &lt;b&gt;Repository name&lt;/b&gt; 栏，输入任何您喜欢的名称，例如您的店名。" class="g-say">Click the <b>Repository name</b> box and type any name you like, such as your business name.</p>
+  <figure class="g-shot" data-focus="380,140,480,290">
+    <div class="g-view"><img src="/assets/guide/shots/02.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="New repository form with the name box marked" data-zh-alt="新建仓库页面，标出了名称栏"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/02.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <p data-zh="图片里的 &lt;b&gt;website-demo&lt;/b&gt; 只是例子。请用小写字母和连字符，不要空格。" class="g-note">The pictures show <b>website-demo</b>, which is only an example. Use small letters and hyphens, no spaces.</p>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 3 of the setup guide (Name your repository)." data-wa-msg-zh="您好杰，我在设置指南第 3 步（给仓库取名）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 3 步卡住了？WhatsApp 问我">Stuck on step 3? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-4" data-part="0">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">4</span><span data-zh="设为公开并创建">Make it public and create it</span></h3>
+  <p data-zh="确认选中 &lt;b&gt;Public&lt;/b&gt;（公开） &lt;span class=&quot;g-m&quot;&gt;1&lt;/span&gt;，再点 &lt;b&gt;Create repository&lt;/b&gt; &lt;span class=&quot;g-m&quot;&gt;2&lt;/span&gt;。" class="g-say">Check <b>Public</b> is picked <span class="g-m">1</span>, then click <b>Create repository</b> <span class="g-m">2</span>.</p>
+  <figure class="g-shot" data-focus="350,300,560,370">
+    <div class="g-view"><img src="/assets/guide/shots/03.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="Public option marked 1 and Create repository button marked 2" data-zh-alt="Public 选项标为 1，Create repository 按钮标为 2"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/03.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 4 of the setup guide (Make it public and create it)." data-wa-msg-zh="您好杰，我在设置指南第 4 步（设为公开并创建）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 4 步卡住了？WhatsApp 问我">Stuck on step 4? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-5" data-part="1">
+  <h2 data-zh="第 2 部分：上传网站文件" class="g-parthead">Part 2: Upload your files</h2>
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">5</span><span data-zh="打开上传页面">Open the upload page</span></h3>
+  <p data-zh="在蓝色的 &lt;b&gt;Quick setup&lt;/b&gt; 框里，点 &lt;b&gt;uploading an existing file&lt;/b&gt;（上传现有文件）。" class="g-say">In the blue <b>Quick setup</b> box, click <b>uploading an existing file</b>.</p>
+  <figure class="g-shot" data-focus="260,280,440,240">
+    <div class="g-view"><img src="/assets/guide/shots/04.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="Empty repository with the link uploading an existing file marked" data-zh-alt="空仓库页面，标出了 uploading an existing file 链接"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/04.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 5 of the setup guide (Open the upload page)." data-wa-msg-zh="您好杰，我在设置指南第 5 步（打开上传页面）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 5 步卡住了？WhatsApp 问我">Stuck on step 5? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-6" data-part="1">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">6</span><span data-zh="找到上传框">Find the upload box</span></h3>
+  <p data-zh="网站文件要放进这个大框。保持这个页面打开。" class="g-say">Your website files go into this big box. Keep this page open.</p>
+  <figure class="g-shot" data-focus="220,130,840,400">
+    <div class="g-view"><img src="/assets/guide/shots/05.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="GitHub upload page with the drag and drop box marked" data-zh-alt="GitHub 上传页面，标出了拖放框"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/05.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 6 of the setup guide (Find the upload box)." data-wa-msg-zh="您好杰，我在设置指南第 6 步（找到上传框）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 6 步卡住了？WhatsApp 问我">Stuck on step 6? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-7" data-part="1">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">7</span><span data-zh="把文件拖进去">Drag your files in</span></h3>
+  <p data-zh="在电脑上打开网站文件夹。全选（&lt;b&gt;Ctrl+A&lt;/b&gt;，Mac 用 &lt;b&gt;Cmd+A&lt;/b&gt;），拖进浏览器的上传框。" class="g-say">On your computer, open your website folder. Select everything (<b>Ctrl+A</b>, or <b>Cmd+A</b> on a Mac) and drag it into the upload box.</p>
+  <figure class="g-shot" data-focus="260,100,540,330">
+    <div class="g-view"><img src="/assets/guide/shots/06.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="Computer folder with all website files selected" data-zh-alt="电脑文件夹中所有网站文件已全选"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/06.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <p data-zh="收到我发的 ZIP？请先解压。拖的是文件夹里面的内容，不是文件夹本身：&lt;b&gt;index.html&lt;/b&gt; 必须在最外层。网页上传一次最多 100 个文件。" class="g-note">Got a ZIP file from me? Unzip it first. Drag what is inside the folder, not the folder itself: <b>index.html</b> must sit at the top level. GitHub takes up to 100 files at a time in the browser.</p>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 7 of the setup guide (Drag your files in)." data-wa-msg-zh="您好杰，我在设置指南第 7 步（把文件拖进去）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 7 步卡住了？WhatsApp 问我">Stuck on step 7? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-8" data-part="1">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">8</span><span data-zh="等待上传完成">Wait for the upload</span></h3>
+  <p data-zh="等到所有文件都列出来，然后向下滚动。" class="g-say">Wait until all your files are listed. Then scroll down.</p>
+  <figure class="g-shot" data-focus="260,140,760,500">
+    <div class="g-view"><img src="/assets/guide/shots/07.webp?v=20261128s" data-zh-src="/assets/guide/shots/07-zh.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="List of uploaded files with a Scroll down arrow" data-zh-alt="已上传文件列表"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/07.webp?v=20261128s" data-zh-href="/assets/guide/shots/07-zh.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 8 of the setup guide (Wait for the upload)." data-wa-msg-zh="您好杰，我在设置指南第 8 步（等待上传完成）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 8 步卡住了？WhatsApp 问我">Stuck on step 8? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-9" data-part="1">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">9</span><span data-zh="保存文件">Save your files</span></h3>
+  <p data-zh="在页面底部点绿色的 &lt;b&gt;Commit changes&lt;/b&gt;（提交更改）。" class="g-say">At the bottom, click the green <b>Commit changes</b> button.</p>
+  <figure class="g-shot" data-focus="180,420,520,270">
+    <div class="g-view"><img src="/assets/guide/shots/08.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="Commit changes button marked at the bottom of the upload page" data-zh-alt="上传页面底部标出了 Commit changes 按钮"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/08.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <p class="g-see"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b data-zh="您应该看到：">You should see:</b> <span data-zh="稍等一下，就会看到文件列表。">A short wait, then your list of files.</span></span></p>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 9 of the setup guide (Save your files)." data-wa-msg-zh="您好杰，我在设置指南第 9 步（保存文件）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 9 步卡住了？WhatsApp 问我">Stuck on step 9? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-10" data-part="2">
+  <h2 data-zh="第 3 部分：开启 GitHub Pages" class="g-parthead">Part 3: Turn on GitHub Pages</h2>
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">10</span><span data-zh="打开 Settings">Open Settings</span></h3>
+  <p data-zh="点上方的 &lt;b&gt;Settings&lt;/b&gt;（设置）标签。" class="g-say">Click the <b>Settings</b> tab at the top.</p>
+  <figure class="g-shot" data-focus="290,40,480,270">
+    <div class="g-view"><img src="/assets/guide/shots/09.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="Repository page with the Settings tab marked" data-zh-alt="仓库页面，标出了 Settings 标签"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/09.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 10 of the setup guide (Open Settings)." data-wa-msg-zh="您好杰，我在设置指南第 10 步（打开 Settings）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 10 步卡住了？WhatsApp 问我">Stuck on step 10? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-11" data-part="2">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">11</span><span data-zh="打开 Pages">Open Pages</span></h3>
+  <p data-zh="在左侧菜单点 &lt;b&gt;Pages&lt;/b&gt;。" class="g-say">In the menu on the left, click <b>Pages</b>.</p>
+  <figure class="g-shot" data-focus="150,240,500,280">
+    <div class="g-view"><img src="/assets/guide/shots/10.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="Settings menu with Pages marked" data-zh-alt="设置菜单，标出了 Pages"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/10.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 11 of the setup guide (Open Pages)." data-wa-msg-zh="您好杰，我在设置指南第 11 步（打开 Pages）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 11 步卡住了？WhatsApp 问我">Stuck on step 11? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-12" data-part="2">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">12</span><span data-zh="打开 Source 菜单">Open the Source menu</span></h3>
+  <p data-zh="在 &lt;b&gt;Build and deployment&lt;/b&gt; 下面，点写着 &lt;b&gt;Deploy from a branch&lt;/b&gt; 的菜单。" class="g-say">Under <b>Build and deployment</b>, click the menu that says <b>Deploy from a branch</b>.</p>
+  <figure class="g-shot" data-focus="330,160,500,270">
+    <div class="g-view"><img src="/assets/guide/shots/11.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="Source menu marked" data-zh-alt="标出了 Source 菜单"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/11.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 12 of the setup guide (Open the Source menu)." data-wa-msg-zh="您好杰，我在设置指南第 12 步（打开 Source 菜单）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 12 步卡住了？WhatsApp 问我">Stuck on step 12? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-13" data-part="2">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">13</span><span data-zh="选择 GitHub Actions">Choose GitHub Actions</span></h3>
+  <p data-zh="在菜单里选 &lt;b&gt;GitHub Actions&lt;/b&gt;。" class="g-say">Pick <b>GitHub Actions</b> from the menu.</p>
+  <figure class="g-shot" data-focus="340,170,480,260">
+    <div class="g-view"><img src="/assets/guide/shots/12.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="GitHub Actions option marked in the open menu" data-zh-alt="打开的菜单中标出了 GitHub Actions"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/12.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 13 of the setup guide (Choose GitHub Actions)." data-wa-msg-zh="您好杰，我在设置指南第 13 步（选择 GitHub Actions）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 13 步卡住了？WhatsApp 问我">Stuck on step 13? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-14" data-part="2">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">14</span><span data-zh="设置 “Static HTML”">Set up “Static HTML”</span></h3>
+  <p data-zh="在 &lt;b&gt;Static HTML&lt;/b&gt; 卡片上点 &lt;b&gt;Configure&lt;/b&gt;（配置）。" class="g-say">On the <b>Static HTML</b> card, click <b>Configure</b>.</p>
+  <figure class="g-shot" data-focus="400,230,540,330">
+    <div class="g-view"><img src="/assets/guide/shots/13.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="Configure button marked on the Static HTML card" data-zh-alt="Static HTML 卡片上标出了 Configure 按钮"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/13.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 14 of the setup guide (Set up “Static HTML”)." data-wa-msg-zh="您好杰，我在设置指南第 14 步（设置 “Static HTML”）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 14 步卡住了？WhatsApp 问我">Stuck on step 14? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-15" data-part="2">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">15</span><span data-zh="保持默认设置">Keep the settings as they are</span></h3>
+  <p data-zh="什么都不用改。点右上角的 &lt;b&gt;Commit changes…&lt;/b&gt;。" class="g-say">Change nothing. Click <b>Commit changes…</b> at the top right.</p>
+  <figure class="g-shot" data-focus="800,50,480,280">
+    <div class="g-view"><img src="/assets/guide/shots/14.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="Commit changes button marked at the top right of the file editor" data-zh-alt="文件编辑页右上角标出了 Commit changes 按钮"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/14.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 15 of the setup guide (Keep the settings as they are)." data-wa-msg-zh="您好杰，我在设置指南第 15 步（保持默认设置）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 15 步卡住了？WhatsApp 问我">Stuck on step 15? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-16" data-part="2">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">16</span><span data-zh="确认提交">Confirm</span></h3>
+  <p data-zh="在弹出窗口里点 &lt;b&gt;Commit changes&lt;/b&gt;。" class="g-say">In the pop-up window, click <b>Commit changes</b>.</p>
+  <figure class="g-shot" data-focus="390,290,500,280">
+    <div class="g-view"><img src="/assets/guide/shots/15.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="Pop-up window with the Commit changes button marked" data-zh-alt="弹出窗口中标出了 Commit changes 按钮"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/15.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 16 of the setup guide (Confirm)." data-wa-msg-zh="您好杰，我在设置指南第 16 步（确认提交）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 16 步卡住了？WhatsApp 问我">Stuck on step 16? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-17" data-part="2">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">17</span><span data-zh="打开 Actions">Open Actions</span></h3>
+  <p data-zh="点上方的 &lt;b&gt;Actions&lt;/b&gt; 标签。" class="g-say">Click the <b>Actions</b> tab at the top.</p>
+  <figure class="g-shot" data-focus="60,40,480,260">
+    <div class="g-view"><img src="/assets/guide/shots/16.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="Actions tab marked" data-zh-alt="标出了 Actions 标签"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/16.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 17 of the setup guide (Open Actions)." data-wa-msg-zh="您好杰，我在设置指南第 17 步（打开 Actions）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 17 步卡住了？WhatsApp 问我">Stuck on step 17? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-18" data-part="2">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">18</span><span data-zh="等绿色的勾">Wait for the green tick</span></h3>
+  <p data-zh="等出现&lt;b&gt;绿色的勾&lt;/b&gt; &lt;span class=&quot;g-m&quot;&gt;1&lt;/span&gt;，可能需要一两分钟。然后点 &lt;b&gt;Settings&lt;/b&gt; &lt;span class=&quot;g-m&quot;&gt;2&lt;/span&gt;。" class="g-say">Wait for the <b>green tick</b> <span class="g-m">1</span>. It can take a minute or two. Then click <b>Settings</b> <span class="g-m">2</span>.</p>
+  <figure class="g-shot" data-focus="160,40,520,290">
+    <div class="g-view"><img src="/assets/guide/shots/17.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="Green tick marked 1 and Settings tab marked 2" data-zh-alt="绿色的勾标为 1，Settings 标签标为 2"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/17.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 18 of the setup guide (Wait for the green tick)." data-wa-msg-zh="您好杰，我在设置指南第 18 步（等绿色的勾）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 18 步卡住了？WhatsApp 问我">Stuck on step 18? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-19" data-part="2">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">19</span><span data-zh="打开您的网站">Visit your website</span></h3>
+  <p data-zh="再点左侧的 &lt;b&gt;Pages&lt;/b&gt;，然后点新出现的网址。" class="g-say">Click <b>Pages</b> on the left again. Then click your new link.</p>
+  <figure class="g-shot" data-focus="330,90,620,360">
+    <div class="g-view"><img src="/assets/guide/shots/18.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="GitHub Pages screen showing the live website link" data-zh-alt="GitHub Pages 页面显示网站网址"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/18.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <p data-zh="您的免费网址是 &lt;b&gt;&lt;span data-var=&quot;user&quot;&gt;yourname&lt;/span&gt;.github.io/仓库名称/&lt;/b&gt;" class="g-note">Your free address looks like <b><span data-var="user">yourname</span>.github.io/your-repository-name/</b></p>
+  <p class="g-see"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b data-zh="您应该看到：">You should see:</b> <span data-zh="网站上线了。没有自己的域名？到这里就完成了。">Your website, online. No domain of your own? You are finished here.</span></span></p>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 19 of the setup guide (Visit your website)." data-wa-msg-zh="您好杰，我在设置指南第 19 步（打开您的网站）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 19 步卡住了？WhatsApp 问我">Stuck on step 19? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-20" data-part="3">
+  <h2 data-zh="第 4 部分：添加 DNS 记录" class="g-parthead">Part 4: Add the DNS records</h2>
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">20</span><span data-zh="打开 GitHub 域名指南">Open GitHub’s domain guide</span></h3>
+  <p data-zh="只有买了域名才需要继续：在 &lt;b&gt;Custom domain&lt;/b&gt; 下面点 &lt;b&gt;configuring custom domains&lt;/b&gt;。" class="g-say">Only if you bought a domain: under <b>Custom domain</b>, click <b>configuring custom domains</b>.</p>
+  <figure class="g-shot" data-focus="360,330,480,290">
+    <div class="g-view"><img src="/assets/guide/shots/19.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="Link configuring custom domains marked" data-zh-alt="标出了 configuring custom domains 链接"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/19.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 20 of the setup guide (Open GitHub’s domain guide)." data-wa-msg-zh="您好杰，我在设置指南第 20 步（打开 GitHub 域名指南）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 20 步卡住了？WhatsApp 问我">Stuck on step 20? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-21" data-part="3">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">21</span><span data-zh="找到四个 IP 地址">Find the four addresses</span></h3>
+  <p data-zh="这四组数字把您的域名指向 GitHub，下面几步要粘贴它们。" class="g-say">These four numbers point your domain to GitHub. You will paste them in the next steps.</p>
+  <ul class="g-chips"><li><span data-zh="地址 1" class="g-chip-l">Address 1</span><code >185.199.108.153</code><button type="button" class="g-copy"><span data-zh="复制">Copy</span></button></li><li><span data-zh="地址 2" class="g-chip-l">Address 2</span><code >185.199.109.153</code><button type="button" class="g-copy"><span data-zh="复制">Copy</span></button></li><li><span data-zh="地址 3" class="g-chip-l">Address 3</span><code >185.199.110.153</code><button type="button" class="g-copy"><span data-zh="复制">Copy</span></button></li><li><span data-zh="地址 4" class="g-chip-l">Address 4</span><code >185.199.111.153</code><button type="button" class="g-copy"><span data-zh="复制">Copy</span></button></li></ul>
+  <figure class="g-shot" data-focus="260,140,540,310">
+    <div class="g-view"><img src="/assets/guide/shots/20.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="GitHub guide with the four IP addresses marked" data-zh-alt="GitHub 指南中标出了四个 IP 地址"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/20.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 21 of the setup guide (Find the four addresses)." data-wa-msg-zh="您好杰，我在设置指南第 21 步（找到四个 IP 地址）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 21 步卡住了？WhatsApp 问我">Stuck on step 21? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-22" data-part="3">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">22</span><span data-zh="在 Namecheap 打开域名">Open your domain at Namecheap</span></h3>
+  <p data-zh="登录 &lt;a href=&quot;https://www.namecheap.com&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;namecheap.com&lt;/a&gt;。点 &lt;b&gt;Domain List&lt;/b&gt;，在您的域名旁点 &lt;b&gt;Manage&lt;/b&gt;，再点 &lt;b&gt;Advanced DNS&lt;/b&gt; 标签。" class="g-say">Sign in at <a href="https://www.namecheap.com" target="_blank" rel="noopener">namecheap.com</a>. Click <b>Domain List</b>, then <b>Manage</b> beside your domain, then the <b>Advanced DNS</b> tab.</p>
+  <p data-zh="域名在别处购买？找它的 DNS 设置，按钮名称会不同。" class="g-note">Bought your domain somewhere else? Look for its DNS settings. The button names will differ.</p>
+  <p class="g-see"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b data-zh="您应该看到：">You should see:</b> <span data-zh="一个叫 Host Records 的列表。">A list called Host Records.</span></span></p>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 22 of the setup guide (Open your domain at Namecheap)." data-wa-msg-zh="您好杰，我在设置指南第 22 步（在 Namecheap 打开域名）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 22 步卡住了？WhatsApp 问我">Stuck on step 22? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-23" data-part="3">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">23</span><span data-zh="删除旧记录，再添加">Delete old records, then add one</span></h3>
+  <p data-zh="在 &lt;b&gt;Advanced DNS&lt;/b&gt; &lt;span class=&quot;g-m&quot;&gt;1&lt;/span&gt; 页，先用垃圾桶图标删除 &lt;b&gt;@&lt;/b&gt; 和 &lt;b&gt;www&lt;/b&gt; 的旧记录，再点 &lt;b&gt;Add new record&lt;/b&gt; &lt;span class=&quot;g-m&quot;&gt;2&lt;/span&gt;。" class="g-say">On <b>Advanced DNS</b> <span class="g-m">1</span>, first delete any old records for <b>@</b> and <b>www</b> with the bin icon. Then click <b>Add new record</b> <span class="g-m">2</span>.</p>
+  <figure class="g-shot" data-focus="200,170,730,390">
+    <div class="g-view"><img src="/assets/guide/shots/21.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="Advanced DNS tab marked 1 and Add new record marked 2" data-zh-alt="Advanced DNS 标签标为 1，Add new record 标为 2"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/21.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <p data-zh="其他记录（例如邮件的 MX、TXT 记录）不要动。" class="g-note">Leave other records alone, such as email records (MX or TXT).</p>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 23 of the setup guide (Delete old records, then add one)." data-wa-msg-zh="您好杰，我在设置指南第 23 步（删除旧记录，再添加）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 23 步卡住了？WhatsApp 问我">Stuck on step 23? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-24" data-part="3">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">24</span><span data-zh="添加第一条 A 记录">Add the first A record</span></h3>
+  <p data-zh="选 &lt;b&gt;A Record&lt;/b&gt; &lt;span class=&quot;g-m&quot;&gt;1&lt;/span&gt;；Host 填 &lt;b&gt;@&lt;/b&gt; &lt;span class=&quot;g-m&quot;&gt;2&lt;/span&gt;；Value 粘贴第一个地址 &lt;span class=&quot;g-m&quot;&gt;3&lt;/span&gt;；点打勾保存 &lt;span class=&quot;g-m&quot;&gt;4&lt;/span&gt;。" class="g-say">Pick <b>A Record</b> <span class="g-m">1</span>. Type <b>@</b> as Host <span class="g-m">2</span>. Paste the first address as Value <span class="g-m">3</span>. Click the tick <span class="g-m">4</span>.</p>
+  <ul class="g-chips"><li><span data-zh="Host（主机）" class="g-chip-l">Host</span><code >@</code><button type="button" class="g-copy"><span data-zh="复制">Copy</span></button></li><li><span data-zh="地址 1" class="g-chip-l">Address 1</span><code >185.199.108.153</code><button type="button" class="g-copy"><span data-zh="复制">Copy</span></button></li></ul>
+  <figure class="g-shot" data-focus="310,130,760,240">
+    <div class="g-view"><img src="/assets/guide/shots/22.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="A record row with type, host, value and tick marked 1 to 4" data-zh-alt="A 记录行，类型、Host、Value 和打勾标为 1 到 4"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/22.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 24 of the setup guide (Add the first A record)." data-wa-msg-zh="您好杰，我在设置指南第 24 步（添加第一条 A 记录）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 24 步卡住了？WhatsApp 问我">Stuck on step 24? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-25" data-part="3">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">25</span><span data-zh="添加另外三条">Add the other three</span></h3>
+  <p data-zh="另外三个地址照样添加。然后再点一次 &lt;b&gt;Add new record&lt;/b&gt;。" class="g-say">Do the same for the other three addresses. Then click <b>Add new record</b> once more.</p>
+  <ul class="g-chips"><li><span data-zh="地址 2" class="g-chip-l">Address 2</span><code >185.199.109.153</code><button type="button" class="g-copy"><span data-zh="复制">Copy</span></button></li><li><span data-zh="地址 3" class="g-chip-l">Address 3</span><code >185.199.110.153</code><button type="button" class="g-copy"><span data-zh="复制">Copy</span></button></li><li><span data-zh="地址 4" class="g-chip-l">Address 4</span><code >185.199.111.153</code><button type="button" class="g-copy"><span data-zh="复制">Copy</span></button></li></ul>
+  <figure class="g-shot" data-focus="300,190,540,280">
+    <div class="g-view"><img src="/assets/guide/shots/23.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="Four A records in the list with Add new record marked" data-zh-alt="列表中有四条 A 记录，标出了 Add new record"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/23.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 25 of the setup guide (Add the other three)." data-wa-msg-zh="您好杰，我在设置指南第 25 步（添加另外三条）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 25 步卡住了？WhatsApp 问我">Stuck on step 25? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-26" data-part="3">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">26</span><span data-zh="添加 CNAME 记录">Add the CNAME record</span></h3>
+  <p data-zh="选 &lt;b&gt;CNAME Record&lt;/b&gt; &lt;span class=&quot;g-m&quot;&gt;1&lt;/span&gt;；Host 填 &lt;b&gt;www&lt;/b&gt; &lt;span class=&quot;g-m&quot;&gt;2&lt;/span&gt;；Value 填 &lt;b&gt;&lt;span data-var=&quot;user&quot;&gt;yourname&lt;/span&gt;.github.io&lt;/b&gt; &lt;span class=&quot;g-m&quot;&gt;3&lt;/span&gt;；点打勾保存 &lt;span class=&quot;g-m&quot;&gt;4&lt;/span&gt;。" class="g-say">Pick <b>CNAME Record</b> <span class="g-m">1</span>. Type <b>www</b> as Host <span class="g-m">2</span>. Type <b><span data-var="user">yourname</span>.github.io</b> as Value <span class="g-m">3</span>. Click the tick <span class="g-m">4</span>.</p>
+  <div class="g-field"><label data-zh="您的 GitHub 用户名" for="f-user-26">Your GitHub username</label><input id="f-user-26" data-field="user" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourname"><p data-zh="在这里输入，下面的文字和复制按钮会换成您的。" class="g-help">Type it here and the words and Copy buttons change to yours.</p></div>
+  <ul class="g-chips"><li><span data-zh="Host（主机）" class="g-chip-l">Host</span><code >www</code><button type="button" class="g-copy"><span data-zh="复制">Copy</span></button></li><li><span data-zh="Value（值）" class="g-chip-l">Value</span><code data-tpl="{user}.github.io" data-needs="user">yourname.github.io</code><button type="button" class="g-copy"><span data-zh="复制">Copy</span></button></li></ul>
+  <figure class="g-shot" data-focus="310,450,760,240">
+    <div class="g-view"><img src="/assets/guide/shots/24.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="CNAME record row with type, host, value and tick marked 1 to 4" data-zh-alt="CNAME 记录行，类型、Host、Value 和打勾标为 1 到 4"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/24.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <p data-zh="不要斜杠，也不要仓库名。Namecheap 可能自动在结尾加一个点，没问题。" class="g-note">No slash and no repository name. Namecheap may add a dot at the end: that is fine.</p>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 26 of the setup guide (Add the CNAME record)." data-wa-msg-zh="您好杰，我在设置指南第 26 步（添加 CNAME 记录）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 26 步卡住了？WhatsApp 问我">Stuck on step 26? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-27" data-part="3">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">27</span><span data-zh="核对记录">Check your records</span></h3>
+  <p data-zh="应该看到&lt;b&gt;四条 A 记录&lt;/b&gt;和&lt;b&gt;一条 CNAME 记录&lt;/b&gt;。" class="g-say">You should see <b>four A records</b> and <b>one CNAME record</b>.</p>
+  <figure class="g-shot" data-focus="310,320,780,310">
+    <div class="g-view"><img src="/assets/guide/shots/25.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="The finished list of five DNS records" data-zh-alt="完成后的五条 DNS 记录"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/25.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <p data-zh="DNS 生效通常约需 30 分钟，最长可能需要 24 小时。可以在 &lt;a href=&quot;https://dnschecker.org&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;dnschecker.org&lt;/a&gt; 查看进度。" class="g-note">DNS changes often take about 30 minutes, but can take up to 24 hours. You can check progress at <a href="https://dnschecker.org" target="_blank" rel="noopener">dnschecker.org</a>.</p>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 27 of the setup guide (Check your records)." data-wa-msg-zh="您好杰，我在设置指南第 27 步（核对记录）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 27 步卡住了？WhatsApp 问我">Stuck on step 27? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-28" data-part="4">
+  <h2 data-zh="第 5 部分：绑定域名" class="g-parthead">Part 5: Connect your domain</h2>
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">28</span><span data-zh="告诉 GitHub 您的域名">Tell GitHub your domain</span></h3>
+  <p data-zh="回到仓库，打开 &lt;b&gt;Settings&lt;/b&gt; → &lt;b&gt;Pages&lt;/b&gt;。在 &lt;b&gt;Custom domain&lt;/b&gt; 里输入域名 &lt;span class=&quot;g-m&quot;&gt;1&lt;/span&gt;，点 &lt;b&gt;Save&lt;/b&gt; &lt;span class=&quot;g-m&quot;&gt;2&lt;/span&gt;。" class="g-say">Back in your repository, open <b>Settings</b>, then <b>Pages</b>. Type your domain under <b>Custom domain</b> <span class="g-m">1</span> and click <b>Save</b> <span class="g-m">2</span>.</p>
+  <div class="g-field"><label data-zh="您的域名" for="f-domain-28">Your domain name</label><input id="f-domain-28" data-field="domain" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourbusiness.com"><p data-zh="在这里输入域名，就可以复制。" class="g-help">Type your domain here so you can copy it.</p></div>
+  <ul class="g-chips"><li><span data-zh="您的域名" class="g-chip-l">Your domain</span><code data-tpl="{domain}" data-needs="domain">yourbusiness.com</code><button type="button" class="g-copy"><span data-zh="复制">Copy</span></button></li></ul>
+  <figure class="g-shot" data-focus="360,390,500,290">
+    <div class="g-view"><img src="/assets/guide/shots/26.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="Custom domain box marked 1 and Save button marked 2" data-zh-alt="域名栏标为 1，Save 按钮标为 2"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/26.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 28 of the setup guide (Tell GitHub your domain)." data-wa-msg-zh="您好杰，我在设置指南第 28 步（告诉 GitHub 您的域名）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 28 步卡住了？WhatsApp 问我">Stuck on step 28? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-29" data-part="4">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">29</span><span data-zh="开启 Enforce HTTPS">Turn on Enforce HTTPS</span></h3>
+  <p data-zh="出现 &lt;b&gt;DNS check successful&lt;/b&gt; 后，勾选 &lt;b&gt;Enforce HTTPS&lt;/b&gt;。" class="g-say">When you see <b>DNS check successful</b>, tick <b>Enforce HTTPS</b>.</p>
+  <figure class="g-shot" data-focus="370,420,500,260">
+    <div class="g-view"><img src="/assets/guide/shots/27.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="Enforce HTTPS box marked after a successful DNS check" data-zh-alt="DNS 检查成功后标出 Enforce HTTPS 选框"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/27.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <p data-zh="选框是灰色的？稍后再来。GitHub 表示最长可能需要 24 小时。" class="g-note">Box greyed out? Wait and come back. GitHub says it can take up to 24 hours.</p>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="下一步">Next step</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 29 of the setup guide (Turn on Enforce HTTPS)." data-wa-msg-zh="您好杰，我在设置指南第 29 步（开启 Enforce HTTPS）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 29 步卡住了？WhatsApp 问我">Stuck on step 29? WhatsApp me</span></a>
+</li>
+<li class="g-step" id="step-30" data-part="4">
+  <h3 class="g-title" tabindex="-1"><span class="g-num" aria-hidden="true">30</span><span data-zh="打开您的网站">Open your website</span></h3>
+  <p data-zh="点上方您域名的链接。" class="g-say">Click your domain link at the top.</p>
+  <figure class="g-shot" data-focus="360,150,500,290">
+    <div class="g-view"><img src="/assets/guide/shots/28.webp?v=20261128s" width="1280" height="692" loading="lazy" decoding="async" alt="GitHub Pages screen showing the website live on the custom domain" data-zh-alt="GitHub Pages 页面显示网站已在自定义域名上线"></div>
+    <figcaption><button type="button" class="g-zoom" hidden></button><a class="g-full" href="/assets/guide/shots/28.webp?v=20261128s" target="_blank" rel="noopener"><span data-zh="打开大图">Open large picture</span></a></figcaption>
+  </figure>
+  <p class="g-see"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b data-zh="您应该看到：">You should see:</b> <span data-zh="您的网站已用自己的域名打开，并带有小锁。">Your website on your own domain, with a padlock.</span></span></p>
+  <div class="g-nav" hidden><button type="button" class="btn g-prev"><span data-zh="上一步">Back</span></button><button type="button" class="btn g-fwd"><span data-zh="全部完成">Finish</span></button></div>
+  <a class="g-stuck" data-wa="contact" data-wa-msg="Hi Jie, I'm stuck at step 30 of the setup guide (Open your website)." data-wa-msg-zh="您好杰，我在设置指南第 30 步（打开您的网站）卡住了。" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="第 30 步卡住了？WhatsApp 问我">Stuck on step 30? WhatsApp me</span></a>
+</li>
         </ol>
+        <p class="g-done" id="g-done" role="status" tabindex="-1" hidden><span data-zh="全部完成，做得好！想让我检查的话，把网址 WhatsApp 给我。">All done. Well done! Send me your web address on WhatsApp if you want me to check it.</span></p>
       </div>
     </section>
 
-    <section class="section guide" id="domain" aria-labelledby="domain-title">
-      <div class="wrap">
-        <h2 class="section-title" id="domain-title" data-zh="第二部分：连接您的域名（可选）">Part 2: connect your domain (optional)</h2>
-        <ol class="guide-steps">
-          <li class="guide-step" id="step-1" data-reveal>
-            <h2 class="guide-h" data-zh="在 Netlify 添加您的域名">In Netlify, add your domain</h2>
-            <p class="guide-intro" data-zh="Netlify 是您网站所在的地方。先告诉它您拥有哪个域名。">Netlify is where your site lives. Tell it which domain you own.</p>
-            <figure class="guide-fig"><img src="/assets/guide/step1-netlify-login.webp" width="370" height="302" loading="lazy" decoding="async" alt="The Netlify log-in page with a blue box and the number 1 around the three buttons: Continue with Google, Continue with GitHub and Log in with email." data-zh-alt="Netlify 登录页面，蓝色框和数字 1 圈出三个按钮：用 Google 继续、用 GitHub 继续、用电邮登录。"><figcaption data-zh="第 1 步：用您注册时的方式登录 Netlify。">Step 1: log in to Netlify the same way you signed up.</figcaption></figure>
-            <ul class="guide-do"><li data-zh="登录 &lt;b&gt;app.netlify.com&lt;/b&gt;，打开您的网站。">Log in to <b>app.netlify.com</b> and open your site.</li><li data-zh="进入&lt;b&gt;域名管理（Domain management）&lt;/b&gt;，在&lt;b&gt;站点配置（Site configuration）&lt;/b&gt;下面。">Go to <b>Domain management</b> (under <b>Site configuration</b>).</li><li data-zh="点&lt;b&gt;添加域名（Add a domain）&lt;/b&gt;，输入 &lt;code&gt;YOURDOMAIN.com&lt;/code&gt;，再点&lt;b&gt;验证（Verify）&lt;/b&gt;和&lt;b&gt;添加（Add domain）&lt;/b&gt;。">Click <b>Add a domain</b>, type <code>YOURDOMAIN.com</code>, then click <b>Verify</b> and <b>Add domain</b>.</li><li data-zh="如果 Netlify 提供它自己的 DNS，请跳过。我们把 DNS 留在 Namecheap，下面几步在那里设置。">If Netlify offers its own DNS, skip it. We keep DNS at Namecheap, so the next steps set it up there.</li></ul>
-          </li>
-          <li class="guide-step" id="step-2" data-reveal>
-            <h2 class="guide-h" data-zh="在 Namecheap 打开 Advanced DNS">In Namecheap, open Advanced DNS</h2>
-            <p class="guide-intro" data-zh="在这个页面把域名指向您的网站。">This is the page where you point the domain at your site.</p>
-            <figure class="guide-fig"><a href="/assets/guide/step2-namecheap-manage.webp" target="_blank" rel="noopener"><img src="/assets/guide/step2-namecheap-manage.webp" width="551" height="98" loading="lazy" decoding="async" alt="The Namecheap Domain List with a blue box and the number 2 around the Manage button next to your domain." data-zh-alt="Namecheap 域名列表，蓝色框和数字 2 圈出域名旁边的“Manage”按钮。"></a><figcaption data-zh="第 2 步：点域名旁边的 Manage。截图来源：Namecheap。点击可放大。">Step 2: click Manage next to your domain. Screenshot: Namecheap. Tap to enlarge.</figcaption></figure>
-            <figure class="guide-fig"><a href="/assets/guide/step2-namecheap-advanced-dns.webp" target="_blank" rel="noopener"><img src="/assets/guide/step2-namecheap-advanced-dns.webp" width="804" height="80" loading="lazy" decoding="async" alt="The Namecheap domain tabs with a blue box and the number 2 around the Advanced DNS tab." data-zh-alt="Namecheap 域名页面的标签栏，蓝色框和数字 2 圈出“Advanced DNS”标签。"></a><figcaption data-zh="然后打开 Advanced DNS 标签。截图来源：Namecheap。点击可放大。">Then open the Advanced DNS tab. Screenshot: Namecheap. Tap to enlarge.</figcaption></figure>
-            <ul class="guide-do"><li data-zh="登录 &lt;b&gt;namecheap.com&lt;/b&gt;，点&lt;b&gt;域名列表（Domain List）&lt;/b&gt;。">Log in to <b>namecheap.com</b> and click <b>Domain List</b>.</li><li data-zh="点域名旁边的&lt;b&gt;管理（Manage）&lt;/b&gt;。">Click <b>Manage</b> next to your domain.</li><li data-zh="在&lt;b&gt;域名（Domain）&lt;/b&gt;标签里，确认域名服务器（Nameservers）显示 &lt;b&gt;Namecheap BasicDNS&lt;/b&gt;。">On the <b>Domain</b> tab, check that Nameservers says <b>Namecheap BasicDNS</b>.</li><li data-zh="打开 &lt;b&gt;Advanced DNS&lt;/b&gt; 标签。">Open the <b>Advanced DNS</b> tab.</li></ul>
-          </li>
-          <li class="guide-step" id="step-3" data-reveal>
-            <h2 class="guide-h" data-zh="删除默认的停放记录">Delete the parking records</h2>
-            <p class="guide-intro" data-zh="新域名自带两条会显示 Namecheap 停放页面的记录，它们会挡住您的网站。">A new domain comes with two records that show a Namecheap parking page. They block your site.</p>
-            <figure class="guide-fig"><a href="/assets/guide/step3-namecheap-records.webp" target="_blank" rel="noopener"><img src="/assets/guide/step3-namecheap-records.webp" width="900" height="181" loading="lazy" decoding="async" alt="The Namecheap Advanced DNS record list. A blue box and the number 3 mark the two bin icons that delete the parking records, and the number 4 marks the Add New Record button." data-zh-alt="Namecheap 的 Advanced DNS 记录列表。蓝色框和数字 3 圈出删除停放记录的两个垃圾桶图标，数字 4 圈出“Add New Record”按钮。"></a><figcaption data-zh="第 3 步：两条停放记录都点垃圾桶。第 4 步从 Add New Record 开始。截图来源：Namecheap。点击可放大。">Step 3: click the bin on both parking records. Step 4 starts at Add New Record. Screenshot: Namecheap. Tap to enlarge.</figcaption></figure>
-            <ul class="guide-do"><li data-zh="找到主机（Host）为 &lt;code&gt;www&lt;/code&gt;、值为 &lt;code&gt;parkingpage.namecheap.com.&lt;/code&gt; 的 &lt;b&gt;CNAME&lt;/b&gt; 记录，点垃圾桶图标。">Find the <b>CNAME</b> record with Host <code>www</code> and Value <code>parkingpage.namecheap.com.</code>. Click the bin icon.</li><li data-zh="找到主机为 &lt;code&gt;@&lt;/code&gt; 的 &lt;b&gt;URL Redirect Record&lt;/b&gt;，也删除。">Find the <b>URL Redirect Record</b> with Host <code>@</code>. Delete it too.</li><li data-zh="同样删除 &lt;b&gt;AAAA&lt;/b&gt;（IPv6）记录，以及 &lt;code&gt;@&lt;/code&gt; 或 &lt;code&gt;www&lt;/code&gt; 上其他的 A、CNAME 或跳转记录。Netlify 不支持 IPv6，旧记录会冲突。">Also delete any <b>AAAA</b> (IPv6) record, and any other A, CNAME or redirect record on <code>@</code> or <code>www</code>. Netlify does not support IPv6, so old records clash.</li><li data-zh="其他记录不要动，尤其是邮箱（MX）记录。">Leave any other records alone, especially email (MX) records.</li></ul>
-          </li>
-          <li class="guide-step" id="step-4" data-reveal>
-            <h2 class="guide-h" data-zh="添加两条记录">Add the two records</h2>
-            <p class="guide-intro" data-zh="点两次&lt;b&gt;添加新记录（Add New Record）&lt;/b&gt;，填写下面的内容。如果 Netlify 显示的值不同，以 Netlify 的为准。">Click <b>Add New Record</b> twice and fill in these. Use the values Netlify shows you if they differ from mine.</p>
-            <ul class="guide-do"><li data-zh="&lt;b&gt;A Record&lt;/b&gt;：主机 &lt;code&gt;@&lt;/code&gt;，值 &lt;code&gt;75.2.60.5&lt;/code&gt;，TTL 选 Automatic。"><b>A Record</b>: Host <code>@</code>, Value <code>75.2.60.5</code>, TTL Automatic.</li><li data-zh="&lt;b&gt;CNAME Record&lt;/b&gt;：主机 &lt;code&gt;www&lt;/code&gt;，值 &lt;code&gt;YOURSITE.netlify.app&lt;/code&gt;，TTL 选 Automatic。"><b>CNAME Record</b>: Host <code>www</code>, Value <code>YOURSITE.netlify.app</code>, TTL Automatic.</li><li data-zh="每一行都点绿色的勾保存。">Click the green tick on each row to save it.</li></ul>
-          </li>
-          <li class="guide-step" id="step-5" data-reveal>
-            <h2 class="guide-h" data-zh="回到 Netlify，开启 HTTPS">Back in Netlify, turn on HTTPS</h2>
-            <p class="guide-intro" data-zh="HTTPS 就是那把小锁。客户和谷歌都期待它。">HTTPS is the padlock. Customers and Google both expect it.</p>
-            <figure class="guide-fig"><a href="/assets/guide/step5-netlify-awaiting-dns.webp" target="_blank" rel="noopener"><img src="/assets/guide/step5-netlify-awaiting-dns.webp" width="900" height="74" loading="lazy" decoding="async" alt="The Netlify Domain management list with a blue box and the number 5 around the &quot;Awaiting External DNS&quot; notice next to a custom domain." data-zh-alt="Netlify 域名管理列表，蓝色框和数字 5 圈出自定义域名旁边的“Awaiting External DNS”提示。"></a><figcaption data-zh="第 5 步：出现这个提示，说明 DNS 还没有生效到 Netlify。点它可以看缺少什么。截图来源：Netlify 文档。点击可放大。">Step 5: while this notice shows, DNS has not reached Netlify yet. Click it to see what is missing. Screenshot: Netlify docs. Tap to enlarge.</figcaption></figure>
-            <ul class="guide-do"><li data-zh="等 30 分钟。有时 DNS 需要几个小时，最长可能要 48 小时。">Wait about 30 minutes. Sometimes DNS takes a few hours, and up to 48 at most.</li><li data-zh="在&lt;b&gt;域名管理&lt;/b&gt;里，点域名旁边的&lt;b&gt;验证 DNS 配置（Verify DNS configuration）&lt;/b&gt;。">In <b>Domain management</b>, click <b>Verify DNS configuration</b> next to your domain.</li><li data-zh="向下找到 &lt;b&gt;HTTPS&lt;/b&gt;，点&lt;b&gt;申请证书（Provision certificate）&lt;/b&gt;。">Scroll to <b>HTTPS</b> and click <b>Provision certificate</b>.</li><li data-zh="在&lt;b&gt;域名管理&lt;/b&gt;里，把 &lt;code&gt;www.YOURDOMAIN.com&lt;/code&gt; 设为主域名。DNS 留在别家（这里是 Namecheap）时，Netlify 建议这样做。">In <b>Domain management</b>, make <code>www.YOURDOMAIN.com</code> your primary domain. Netlify recommends this when DNS stays with another provider such as Namecheap.</li><li data-zh="用手机打开 &lt;code&gt;https://YOURDOMAIN.com&lt;/code&gt;，应该能看到您的网站和一把小锁。">Open <code>https://YOURDOMAIN.com</code> on your phone. You should see your site and a padlock.</li></ul>
-          </li>
-          <li class="guide-step" id="step-6" data-reveal>
-            <h2 class="guide-h" data-zh="把网站加入谷歌搜索控制台">Add the site to Google Search Console</h2>
-            <p class="guide-intro" data-zh="让谷歌知道您的网站存在，客户搜索时才找得到。">This tells Google your site exists, so customers can find it when they search.</p>
-            <figure class="guide-fig"><img src="/assets/guide/step6-search-console-start.webp" width="560" height="360" loading="lazy" decoding="async" alt="The Google Search Console welcome page with a blue box and the number 6 around the Start now button." data-zh-alt="谷歌搜索控制台欢迎页面，蓝色框和数字 6 圈出“Start now”按钮。"><figcaption data-zh="第 6 步：打开搜索控制台，点 Start now。">Step 6: open Search Console and click Start now.</figcaption></figure>
-            <ul class="guide-do"><li data-zh="打开 &lt;b&gt;search.google.com/search-console&lt;/b&gt;，用您的谷歌账号登录。">Go to <b>search.google.com/search-console</b> and sign in with your Google account.</li><li data-zh="点&lt;b&gt;添加资源（Add property）&lt;/b&gt;，选&lt;b&gt;域名（Domain）&lt;/b&gt;，输入 &lt;code&gt;YOURDOMAIN.com&lt;/code&gt;，点&lt;b&gt;继续（Continue）&lt;/b&gt;。">Click <b>Add property</b>, choose <b>Domain</b>, type <code>YOURDOMAIN.com</code> and click <b>Continue</b>.</li><li data-zh="谷歌会显示一条 &lt;b&gt;TXT&lt;/b&gt; 记录，复制它。">Google shows a <b>TXT</b> record. Copy it.</li><li data-zh="在 Namecheap 的 &lt;b&gt;Advanced DNS&lt;/b&gt; 点&lt;b&gt;添加新记录&lt;/b&gt;：&lt;b&gt;TXT Record&lt;/b&gt;，主机 &lt;code&gt;@&lt;/code&gt;，值粘贴您复制的文字，保存。">In Namecheap <b>Advanced DNS</b>, click <b>Add New Record</b>: <b>TXT Record</b>, Host <code>@</code>, Value the text you copied. Save it.</li><li data-zh="回到搜索控制台，点&lt;b&gt;验证（Verify）&lt;/b&gt;。如果失败，等 10 分钟再试。验证后请保留这条 TXT 记录，删除后谷歌可能取消验证。">Back in Search Console, click <b>Verify</b>. If it fails, wait 10 minutes and try again. Keep the TXT record afterwards: if you delete it, Google can un-verify you.</li><li data-zh="打开&lt;b&gt;站点地图（Sitemaps）&lt;/b&gt;，输入 &lt;code&gt;sitemap.xml&lt;/code&gt;，点&lt;b&gt;提交（Submit）&lt;/b&gt;。">Open <b>Sitemaps</b>, type <code>sitemap.xml</code> and click <b>Submit</b>.</li></ul>
-          </li>
-        </ol>
+    <section class="section g-more" aria-labelledby="later-title">
+      <div class="wrap g-more-grid">
+        <div>
+          <h2 data-zh="以后怎么修改" id="later-title">Change something later</h2>
+          <ol>
+            <li data-zh="在 GitHub 打开您的仓库。">Open your repository on GitHub.</li>
+            <li data-zh="点 &lt;b&gt;Add file&lt;/b&gt;，再点 &lt;b&gt;Upload files&lt;/b&gt;。">Click <b>Add file</b>, then <b>Upload files</b>.</li>
+            <li data-zh="拖入新文件。同名文件会替换旧的。">Drag in the new files. A file with the same name replaces the old one.</li>
+            <li data-zh="点 &lt;b&gt;Commit changes&lt;/b&gt;。等 &lt;b&gt;Actions&lt;/b&gt; 里出现绿色的勾。">Click <b>Commit changes</b>. Wait for the green tick under <b>Actions</b>.</li>
+          </ol>
+        </div>
+        <div>
+          <h2 data-zh="须知">Good to know</h2>
+          <ul>
+            <li data-zh="账号是您的，网站就一直是您的。">The account is yours, so the website stays yours.</li>
+            <li data-zh="GitHub 免费网站的文件是公开的，任何人都能看到。">Free GitHub websites use public files: anyone can see them.</li>
+            <li data-zh="GitHub 对 Pages 有&lt;a href=&quot;https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;限制和规定&lt;/a&gt;。GitHub 表示，不允许把 Pages 当作免费托管来经营网上生意或网店。使用前请先阅读规定。">GitHub has <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" target="_blank" rel="noopener">limits and rules for Pages</a>. GitHub says Pages is not allowed as free hosting for running an online business or online shop. Read the rules before you rely on it.</li>
+            <li data-zh="按钮名称和位置偶尔会变。找不到就 WhatsApp 我。">Button names and places change now and then. Can’t find one? WhatsApp me.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -198,9 +507,5 @@
     </div>
   </footer>
 
-  <!-- Floating WhatsApp button (phones and tablets) -->
-  <a class="wa-float" data-wa="floating" href="https://wa.me/6592778104" target="_blank" rel="noopener" aria-label="Chat with Jie on WhatsApp">
-    <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-  </a>
 </body>
 </html>

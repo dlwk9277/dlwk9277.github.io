@@ -22,7 +22,8 @@
         if (to === LANG) return;
         try { localStorage.setItem("lang", to); } catch (e) {}
         var u = location.pathname + (location.hash || "");
-        location.href = u + (u.indexOf("?") < 0 ? "" : "");
+        if (location.hash) { history.replaceState(null, "", u); location.reload(); }
+        else location.href = u;
       });
     });
   }

@@ -7,6 +7,7 @@ Plain HTML, CSS and JavaScript. There's no build step: what's in this folder is 
 ```
 index.html        The main page (all sections)
 privacy.html      Privacy notice (Meta Pixel + WhatsApp)
+connect-domain/   Setup guide for clients (see "Setup guide" below)
 404.html          "Page not found" page
 js/config.js      ← YOUR SETTINGS: WhatsApp, prices, Instagram, Pixel, portfolio
 js/site.js        Site behaviour (you normally don't need to touch this)
@@ -87,7 +88,7 @@ All in `js/config.js`:
 
 - **Prices:** four packages in the `packages` list: Starter, Business, Business + Tool (1 to 3 tools) and Business + Tools (4 to 7 tools; 8 or more is quoted on WhatsApp). The tool count rule is `calculator.toolTiers`. `price` is the sale price and `oldPrice` is the full price. Type plain numbers with no `S$` and no commas. Keep every price between S$500 and S$4400.
 - **Calculator options:** the `calculator` block. `groups` sets the headings (Get found, Tools, Automation); each option has a `group` and a `needs` (the package it belongs to). Options that need a bigger package show the difference live (e.g. "+S$1400"). `free: true` adds a small "free" tag (not used now: tools belong to the Business + Tool package). `extra: 250` is the complex n8n automation add-on: it is shown on its own line ("+ S$250"), never added into the big price.
-- **Monthly plans:** `calculator.plans` (the three cards under the site size: Self-host free, Hosting S$50/month, Full care S$150/month; `selected: true` is the default) and the options with `monthly: 50` in `calculator.extras` (the automations: WhatsApp auto-reply, chatbot, leave tracker, attendance clock-in, claims and commission, n8n automation; S$50 a month each on either plan). Hosting = hosting, SSL, basic backups, no edits. Full care = hosting, SSL, backups, updates, support and 2 edits a month. Extra edits are S$50 each on either plan. The monthly total (plan + S$50 per automation) shows on its own line under the quote, never in the big price, and goes into the WhatsApp message. The `hosting` block repeats the numbers for reference. The FAQ answers are in `index.html` and `js/i18n.js`; update all of them if a number changes. "Free to self-host" is the wording for the free option (clients own the site and can host it free with the setup guide at `/connect-domain/`, within Netlify's free plan limits).
+- **Monthly plans:** `calculator.plans` (the three cards under the site size: Self-host free, Hosting S$50/month, Full care S$150/month; `selected: true` is the default) and the options with `monthly: 50` in `calculator.extras` (the automations: WhatsApp auto-reply, chatbot, leave tracker, attendance clock-in, claims and commission, n8n automation; S$50 a month each on either plan). Hosting = hosting, SSL, basic backups, no edits. Full care = hosting, SSL, backups, updates, support and 2 edits a month. Extra edits are S$50 each on either plan. The monthly total (plan + S$50 per automation) shows on its own line under the quote, never in the big price, and goes into the WhatsApp message. The `hosting` block repeats the numbers for reference. The FAQ answers are in `index.html` and `js/i18n.js`; update all of them if a number changes. "Free to self-host" is the wording for the free option (clients own the site and can host it free with the setup guide at `/connect-domain/`, on GitHub Pages, whose limits and rules apply).
 - **Other WhatsApp messages:** the `whatsappMessages` block. `hero` is the top button, `contact` is the bottom section, and `floating` is the round phone button. Write them normally; the site handles the link encoding.
 - **WhatsApp number:** `whatsappNumber: "6592778104"`, as country code + number, digits only. This updates every button and the number shown on the page. If you ever change it, also find-and-replace `6592778104` and `+65 9277 8104` in `index.html`, `privacy.html` and `404.html` (fallback links and Google's business details). The comment in `config.js` lists the exact spots.
 
@@ -192,3 +193,14 @@ Scrolling turns a 3D phone to face you, three example notifications arrive, and 
 - **Turn it off:** in `index.html`, delete the line `h.classList.add("intro", "intro-playing");`.
 - **Who doesn't see it:** reduced motion, data saver, screens under 600 px tall, or no JavaScript. They get the normal page.
 - **Change the phone's shape or wallpaper:** edit `~/sites/models/jiebuilds-phone/src/index.js`, run `sh build.sh` there, then `node poster.js` to redo the still picture.
+
+## Setup guide (`/connect-domain/`)
+
+For clients who host their own site: a GitHub account, GitHub Pages, then a Namecheap domain and HTTPS. 30 steps with 28 real screenshots, one step at a time, in English and 中文, with a video of the whole setup on top.
+
+- **Words, steps and zoom areas:** `~/sites/video/connect-guide/steps.js`. After changing it run `node ~/sites/video/connect-guide/gen-page.js` to rewrite the page. Don't edit the steps in `connect-domain/index.html` by hand: it is overwritten.
+- **Screenshots:** `assets/guide/shots/01.webp` to `28.webp` (1280x692; `07-zh.webp` is step 7 without the English label). To replace one, keep the size and file name, then change `V` in `gen-page.js` so browsers fetch it again.
+- **Page script and styles:** `js/guide.js`, `css/guide.css`.
+- **Video:** `assets/guide/video-en.mp4` and `video-zh.mp4`. Chapter start times are in `steps.js` (`parts`).
+- The pictures and video use `jiebuilds` and `jiebuilds.com` as an example account and domain.
+- **Check now and then** that GitHub's and Namecheap's button names, and GitHub's [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), have not changed. Those limits say Pages is not meant for running an online business or shop.
