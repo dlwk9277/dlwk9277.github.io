@@ -1,6 +1,8 @@
-/* Intro: a 3D phone fills the first screen; scrolling turns it round, enquiries arrive,
-   and its screen opens into the website. Everything follows the scroll position, so
-   scrolling back plays it in reverse. Words are in index.html (Chinese in js/i18n.js).
+/* Intro: a 3D phone fills the first screen; one swipe (or scroll, tap or arrow key) turns
+   it round, enquiries arrive, and its screen opens into the website, about 4 seconds in
+   all. The page holds still while it plays; a second swipe finishes it straight away.
+   It plays once each time the page is opened. Words are in index.html (Chinese in js/i18n.js).
+   To change the speed, edit the times in TIMES below.
    To switch the intro off, delete the line that adds the "intro" class in index.html.
    The 3D model is js/phone3d.js (source: ~/sites/models/jiebuilds-phone). */
 (function () {
@@ -18,8 +20,14 @@
 
   /* Phone shape, matching js/phone3d.js */
   var PW = 1, PH = 2.08, EDGE = .035, RADIUS = .165;
-  /* Timeline, as a share of the scroll through the intro */
+  /* The story, as points from 0 to 1 */
   var TURN = .26, NOTE_AT = [.29, .41, .53], ZOOM = .70, OPEN = .93;
+  /* When each point is reached: [milliseconds after the swipe, point]. The phone turns,
+     three messages arrive half a second apart, a pause to read them, then it opens. */
+  var TIMES = [[0, 0], [900, TURN], [1000, NOTE_AT[0]], [1500, NOTE_AT[1]], [2000, NOTE_AT[2]], [3200, ZOOM], [4200, .95]];
+  var END = TIMES[TIMES.length - 1][0];
+  var FINISH_IN = 400;     /* a second swipe plays what's left in this long */
+  var NEW_SWIPE = 220;     /* a pause this long between wheel events means a new scroll */
 
   /* The headline is shown by this file here, not by the load-in animation */
   var mark = hero.querySelector(".mark"), h1 = hero.querySelector(".hero-title");
@@ -27,8 +35,10 @@
   if (mark) mark.removeAttribute("data-mark");
   Array.prototype.forEach.call(hero.querySelectorAll("[data-load]"), function (n) { n.removeAttribute("data-load"); });
 
-  var api = null, loading = false, W = 0, H = 0, box = null, length = 1;
-  var shown = null, raf = 0, last = 0, clone = null, cloneMark = null, opened = false, settle = 0;
+  var api = null, loading = false, noGL = false, W = 0, H = 0, box = null;
+  var raf = 0, clone = null, cloneMark = null, opened = false, settle = 0;
+  /* at: point in the story now · clock: milliseconds played · rate: playing speed */
+  var at = 0, clock = 0, rate = 1, last = 0, started = 0, playing = false, done = false;
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function mix(a, b, t) { return a + (b - a) * t; }
@@ -37,9 +47,7 @@
   function px(n) { return n.toFixed(2) + "px"; }
 
   function measure() {
-    root.style.setProperty("--top-h", top.offsetHeight + "px");
     W = stage.clientWidth; H = stage.clientHeight;
-    length = Math.max(1, sec.offsetHeight - H);
     var css = getComputedStyle(root), from = parseFloat(css.getPropertyValue("--from")), to = H - parseFloat(css.getPropertyValue("--to"));
     var h = Math.min(to - from, 660, W * 1.63);
     box = { x: W / 2, y: from + (to - from) / 2, h: h };
@@ -77,12 +85,12 @@
   /* "More enquiries": sweeps in as the website opens, then fades as you scroll on (as before) */
   function highlight() {
     if (!mark) return;
-    var y = window.pageYOffset, open = y >= length * (OPEN - .03);
+    var open = done || at >= OPEN - .03;
     if (open !== opened) {
       opened = open; mark.classList.remove("is-live"); clearTimeout(settle);
       if (open) settle = setTimeout(function () { mark.classList.add("is-live"); highlight(); }, 1100);
     }
-    var m = !open ? 0 : mark.classList.contains("is-live") ? clamp(1 - (y - length) / (window.innerHeight * .45)) : 1;
+    var m = !open ? 0 : mark.classList.contains("is-live") ? clamp(1 - window.pageYOffset / (window.innerHeight * .45)) : 1;
     mark.style.setProperty("--m", m.toFixed(3));
     if (cloneMark) cloneMark.style.setProperty("--m", open ? "1" : "0");
   }
@@ -147,38 +155,100 @@
     }
   }
 
-  function progress() { return clamp(window.pageYOffset / length); }
+  function point(ms) {
+    for (var i = 1; i < TIMES.length; i++) {
+      if (ms < TIMES[i][0]) return mix(TIMES[i - 1][1], TIMES[i][1], (ms - TIMES[i - 1][0]) / (TIMES[i][0] - TIMES[i - 1][0]));
+    }
+    return TIMES[TIMES.length - 1][1];
+  }
 
   function frame(now) {
     raf = 0;
-    var want = progress(), gap = now - last;
-    /* follow the scroll with a very short glide so touch scrolling doesn't judder */
-    if (shown === null || Math.abs(want - shown) > .3) shown = want;
-    else {
-      shown += (want - shown) * (1 - Math.exp(-Math.min(64, gap) / 70));
-      if (Math.abs(want - shown) < .0006) shown = want;
-    }
+    if (done) return;
+    var gap = last ? Math.min(100, Math.max(0, now - last)) : 0;
     last = now;
-    paint(shown);
-    if (shown !== want) queue();
+    /* swiped before the 3D arrived: give it a moment, so it doesn't swap in half way */
+    if (!clock && !api && !noGL && now - started < 900) { last = 0; queue(); return; }
+    clock = Math.min(END, clock + gap * rate);
+    at = point(clock);
+    paint(at); highlight();
+    if (clock >= END) finish(); else queue();
   }
   function queue() { if (!raf) raf = requestAnimationFrame(frame); }
 
-  function onScroll() {
-    var past = window.pageYOffset >= length - .5;
-    root.classList.toggle("intro-playing", !past);
-    highlight();
-    if (past) { shown = 1; return; }
-    load(); queue();
+  function play() {
+    if (playing || done) return;
+    playing = true; started = performance.now(); last = 0;
+    stage.classList.add("is-playing");
+    load(); makeClone(); queue();
   }
+  /* a second swipe: finish what's left quickly */
+  function hurry() {
+    if (performance.now() - started < 350) return;
+    rate = Math.max(rate, (END - clock) / FINISH_IN);
+  }
+  function swipe() { if (playing) hurry(); else play(); }
+
+  /* The website is underneath, exactly where the intro leaves it */
+  function finish() {
+    if (done) return;
+    done = true; at = 1;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    root.classList.remove("intro-playing");
+    highlight();
+    unlock();
+  }
+
+  /* ---------- Holding the page still: one swipe plays the intro, it doesn't scroll ----------
+     These listeners come off as soon as the intro is over and the swipe has ended, so
+     normal scrolling is never slowed down. */
+  var touchY = 0, fresh = false, touching = false, wheelAt = -1e9, locked = true;
+  function onTouchStart(e) { if (e.touches.length === 1) { touchY = e.touches[0].clientY; fresh = true; } }
+  function onTouchMove(e) {
+    /* leave pinch zoom, and moving around a zoomed page, alone */
+    if (e.touches.length > 1 || (window.visualViewport && window.visualViewport.scale > 1.01)) return;
+    if (done && !touching) return;
+    if (e.cancelable) e.preventDefault();
+    touching = true;
+    if (!done && fresh && touchY - e.touches[0].clientY > 10) { fresh = false; swipe(); }
+  }
+  function onTouchEnd(e) { if (!e.touches.length) { touching = false; if (done) unlock(); } }
+  function onWheel(e) {
+    if (e.ctrlKey) return;
+    var isNew = e.timeStamp - wheelAt > NEW_SWIPE;
+    /* after the intro, swallow only the rest of the scroll that was already going */
+    if (done && isNew) return;
+    wheelAt = e.timeStamp;
+    if (e.cancelable) e.preventDefault();
+    if (done || e.deltaY <= 0) return;
+    if (!playing) play(); else if (isNew && e.deltaY >= 4) hurry();
+  }
+  function onKey(e) {
+    if (done || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (["ArrowDown", "PageDown", "End", " "].indexOf(e.key) < 0) return;
+    if (e.key === " " && e.target.closest && e.target.closest("a, button, input, select, textarea, summary")) return;
+    e.preventDefault();
+    if (!e.repeat) swipe();
+  }
+  var LISTEN = [["touchstart", onTouchStart, true], ["touchmove", onTouchMove, false], ["touchend", onTouchEnd, true],
+                ["touchcancel", onTouchEnd, true], ["wheel", onWheel, false], ["keydown", onKey, false]];
+  function unlock() {
+    if (!locked || touching) return;
+    var left = NEW_SWIPE - (performance.now() - wheelAt);
+    if (left > 0) { setTimeout(unlock, left + 20); return; }
+    locked = false;
+    LISTEN.forEach(function (l) { window.removeEventListener(l[0], l[1]); });
+  }
+  LISTEN.forEach(function (l) { window.addEventListener(l[0], l[1], { passive: l[2] }); });
 
   /* The 3D arrives on the first touch or scroll, or shortly after the page has loaded */
   function load() {
-    if (loading) return;
+    if (loading || done) return;
     loading = true;
     /* no 3D graphics on this device: the still picture and a flat phone carry the story */
     var gl = doc.createElement("canvas").getContext("webgl2");
-    if (!gl) return;
+    if (!gl) { noGL = true; return; }
     var drop = gl.getExtension("WEBGL_lose_context"); if (drop) drop.loseContext();
     var zh = window.SITE_LANG === "zh", now = new Date(), loc = zh ? "zh-CN" : "en-SG";
     var time = now.getHours() + ":" + ("0" + now.getMinutes()).slice(-2);
@@ -187,33 +257,53 @@
     Promise.all([import(new URL("js/phone3d.js?v=20261127a", doc.baseURI).href), fonts])
       .then(function (r) {
         var scene = r[0].createPhone(canvas, { time: time, date: date });
-        api = scene; size(); paint(shown === null ? progress() : shown);
+        api = scene;
+        if (done) return;
+        size(); paint(at);
         sec.classList.add("ready");
       })
-      .catch(function (e) { if (window.console) console.warn("3D phone unavailable, keeping the flat one", e); });
+      .catch(function (e) { noGL = true; if (window.console) console.warn("3D phone unavailable, keeping the flat one", e); });
   }
 
   /* "Skip", the logo and "Skip to content" go to the website itself */
-  function toSite(focus) {
-    window.scrollTo({ top: Math.ceil(length), behavior: "instant" });
-    onScroll();
-    if (focus && h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
+  function toSite() {
+    finish();
+    window.scrollTo({ top: 0, behavior: "instant" });
+    highlight();
+    if (h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
   }
   doc.addEventListener("click", function (ev) {
-    var a = ev.target.closest && ev.target.closest('a[href="#top"], a[href="#main"]');
-    if (!a) return;
-    ev.preventDefault(); toSite(true);
+    if (!ev.target.closest) return;
+    var a = ev.target.closest("a[href]");
+    if (a) {
+      var href = a.getAttribute("href");
+      if (href === "#top" || href === "#main") { ev.preventDefault(); toSite(); }
+      /* the sale banner and menu go to their section, so get the intro out of the way */
+      else if (href.charAt(0) === "#") finish();
+      /* going to another page: Back should return to the same spot */
+      else if (a.target !== "_blank" && "scrollRestoration" in history) history.scrollRestoration = "auto";
+      return;
+    }
+    /* a tap on the phone plays it too */
+    if (stage.contains(ev.target)) play();
   });
   /* keyboard users who tab into the website get taken to it */
-  hero.addEventListener("focusin", function () { if (window.pageYOffset < length - 1) toSite(false); });
+  hero.addEventListener("focusin", finish);
 
-  canvas.addEventListener("webglcontextlost", function (ev) { ev.preventDefault(); api = null; sec.classList.remove("ready"); queue(); });
-  window.addEventListener("scroll", onScroll, { passive: true });
+  canvas.addEventListener("webglcontextlost", function (ev) { ev.preventDefault(); api = null; sec.classList.remove("ready"); if (!done) paint(at); });
+  window.addEventListener("scroll", function () {
+    /* the page moved some other way (scrollbar, find in page, a link): show it */
+    if (!done && window.pageYOffset > 2) finish(); else highlight();
+  }, { passive: true });
   ["pointerdown", "touchstart", "wheel"].forEach(function (n) { window.addEventListener(n, load, { passive: true, once: true }); });
-  window.addEventListener("load", function () { setTimeout(load, 1800); });
+  window.addEventListener("load", function () { setTimeout(load, 1200); });
   function refit() {
+    /* the real first screen is sized from the top bar too, so this stays up to date */
+    root.style.setProperty("--top-h", top.offsetHeight + "px");
+    if (done) return;
     measure(); portal.textContent = ""; clone = cloneMark = null;
-    shown = progress(); paint(shown); onScroll();
+    if (playing) makeClone();
+    paint(at); highlight();
   }
   var pending;
   window.addEventListener("resize", function () { clearTimeout(pending); pending = setTimeout(function () { if (stage.clientWidth !== W || stage.clientHeight !== H) refit(); }, 150); });
@@ -222,11 +312,7 @@
 
   window.__introReady = true;
   refit();
+  if (window.pageYOffset > 2) finish();
   /* all scripts have run: the top bar has its real height */
   doc.addEventListener("DOMContentLoaded", function () { root.classList.add("top-ready"); refit(); });
-  /* links to a section (jiebuilds.com/#work) still land on it */
-  window.addEventListener("load", function () {
-    var to = location.hash.length > 1 && location.hash !== "#top" && doc.getElementById(location.hash.slice(1));
-    if (to) to.scrollIntoView({ behavior: "instant" });
-  });
 })();

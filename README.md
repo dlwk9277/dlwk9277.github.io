@@ -186,12 +186,14 @@ All links are relative, so the site also works at `username.github.io/repo-name/
 
 ## Phone intro (first screen of the home page)
 
-Scrolling turns a 3D phone to face you, three example notifications arrive, and the screen opens into the website.
+One swipe (or scroll, tap or arrow key) turns a 3D phone to face you, three example notifications arrive, and the screen opens into the website, about 4 seconds in all. The page holds still while it plays; a second swipe finishes it straight away. It plays once each time the page is opened.
+
+- **Speed:** edit the times in `TIMES` near the top of `js/intro.js` (milliseconds after the swipe).
 
 - **Words:** English is in `index.html` (search for `id="intro"`). Chinese is in `js/i18n.js` (search for `intro`).
 - **The notifications are examples**, and the screen says so. Keep that label.
 - **Turn it off:** in `index.html`, delete the line `h.classList.add("intro", "intro-playing");`.
-- **Who doesn't see it:** reduced motion, data saver, screens under 600 px tall, or no JavaScript. They get the normal page.
+- **Who doesn't see it:** reduced motion, data saver, screens under 600 px tall, links to a section (such as `/#work`), going Back to the page, or no JavaScript. They get the normal page.
 - **Change the phone's shape or wallpaper:** edit `~/sites/models/jiebuilds-phone/src/index.js`, run `sh build.sh` there, then `node poster.js` to redo the still picture.
 
 ## Setup guide (`/connect-domain/`)
