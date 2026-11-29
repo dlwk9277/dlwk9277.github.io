@@ -28,7 +28,8 @@ window.SITE_CONFIG = {
     packages: "Hi Jie, I saw your packages. Can you help me choose the right one for my business?",
     contact:  "Hi Jie, I saw your website. I'd like to chat about a website for my business.",
     floating: "Hi Jie, I saw your website. I'm interested in a website for my business.",
-    preview:  "Hi Jie, I'd like a free design preview for my business."
+    preview:  "Hi Jie, I'd like a free design preview for my business.",
+    tools:    "Hi Jie, I'd like a quote for a tool for my business. What I need: "
   },
 
   /* ---------- Instagram -------------------------------------------------
@@ -81,81 +82,45 @@ window.SITE_CONFIG = {
   ],
 
 
-  /* ---------- PRICE CALCULATOR + PACKAGES -------------------------------
-     Four packages: Starter, Business, Business + Tool (1 to 3 tools) and Business + Tools (4 to 7).
+  /* ---------- THE PACKAGE + "SEE YOUR PRICE" --------------
+     One package: a static website. The sale banner, "Websites from" and the
+     price result all use it.
      - price: the price during a sale. oldPrice: the full price (no sale).
        Prices are plain numbers in S$ (no "S$", no commas).
-     - The calculator shows the LOWEST package that covers what the visitor
-       picked. "needs" is the package id. Packages count as bigger the
-       further down the list they are.
-     - free: true shows a small "free" tag. Simple tools and chatbots are
-       built free inside either package.
-     - extra: a fixed add-on in S$ (complex n8n automation). It is shown on
-       its own line, never added into the big number, so the headline price
-       stays between S$500 and S$4400.                                    */
+     - If you change a price or a promise, also update the text copies listed
+       in README.md section 4 (FAQ, search descriptions, share image).      */
   packages: [
-    { id: "starter",  name: "Starter",          price: 500,  oldPrice: 700 },
-    { id: "business", name: "Business",         price: 600,  oldPrice: 800 },
-    { id: "tool",     name: "Business + Tool",  price: 2000, oldPrice: 3000 },   /* 1 to 3 tools */
-    { id: "tools",    name: "Business + Tools", price: 3000, oldPrice: 4400 }    /* 4 to 7 tools */
+    { id: "web", name: "Website", price: 500, oldPrice: 700 }
   ],
 
+  /* The visitor answers one question (what happens after launch) and sees the
+     price. Every text has an English field and a Chinese field ending in "Zh". */
   calculator: {
-    /* The site sizes. Each shows its price.
-       selected: true = picked when the page opens (only one). */
-    sizes: [
-      { label: "One page",                hint: "Services, prices, photos, WhatsApp", needs: "starter" },
-      { label: "A page for each service", hint: "4 to 6 pages",                       needs: "business", selected: true },
-      { label: "Business site + tools",   hint: "Pick your tools below",              needs: "tool" }
-    ],
-    /* Price by number of tools picked in the group below: 1 to 3 tools = "tool" package,
-       4 to 7 = "tools" package, 8 or more = quoted on WhatsApp (shown at the top price). */
-    toolTiers: {
-      group: "tools",
-      tiers: [ { max: 3, needs: "tool" }, { max: 7, needs: "tools" } ],
-      overNote: "8 or more tools: I quote the extra on WhatsApp"
-    },
-    /* Option groups, in the order shown. hint = small line under the group name. */
-    groups: [
-      { id: "found", label: "Get found" },
-      { id: "tools", label: "Tools that answer customers", hint: "Up to 3 tools {tool} · up to 7 tools {tools}" }   /* {tool}, {tools} = today's package price */
-    ],
-    /* After launch: the customer picks one plan (or self-host). Shown as three cards under the site size.
-       monthly = S$ per month. selected: true = picked when the page opens (only one).
-       The monthly total = the plan + the "monthly" price of every automation ticked below. It is
-       shown on its own line under the quote, never added into the big price. Extra edits are
-       hosting.extraEditPrice on either plan. */
-    plansLabel: "After launch",
-    plansHint: "Extra edits are S$50 each on either plan",
+    extraRoundPrice: 100,     /* 2 change rounds are included; the price of one more */
+
+    /* The question: after launch. monthly = S$ per month. */
     plans: [
-      { label: "Self-host", hint: "Free. You host it with my setup guide", monthly: 0 },
-      { label: "Hosting",   hint: "Hosting, SSL and basic backups. No edits included", monthly: 50 },
-      { label: "Full care", hint: "Hosting, updates, support and 2 edits a month, all handled by me", monthly: 150, selected: true }
+      { id: "self", label: "Self-host", labelZh: "自行托管", monthly: 0,
+        hint: "You host it with my setup guide.", hintZh: "按我的设置指南自行托管。" },
+      { id: "hosting", label: "Hosting", labelZh: "托管", monthly: 50,
+        hint: "Hosting, SSL and basic backups. No edits included.", hintZh: "托管、SSL 和基本备份。不含修改。" },
+      { id: "care", label: "Full care", labelZh: "全面维护", monthly: 150,
+        hint: "Hosting, updates, support and 2 edits a month.", hintZh: "托管、更新、支持，每月 2 次修改。" }
     ],
-    /* Each option: group, needs (package id), optional monthly (S$ per month).
-       Options that need a bigger package show the price difference, e.g. "+S$700".
-       monthly: 50 marks an automation (S$50 a month on either plan). */
-    extras: [
-      { label: "Photo gallery",          group: "found", needs: "starter" },
-      { label: "Google Maps",            group: "found", needs: "business" },
-      { label: "Google SEO",             group: "found", needs: "business" },
-      { label: "Quote calculator",       group: "tools", needs: "tool" },
-      { label: "Booking form",           group: "tools", needs: "tool" },
-      { label: "Job roster for your team", group: "tools", needs: "tool",
-        hint: "Who goes to which job, and when" },
-      { label: "WhatsApp auto-reply",    group: "tools", needs: "tool", monthly: 50 },
-      { label: "Chatbot",                group: "tools", needs: "tool", monthly: 50 },
-      { label: "Staff leave tracker",    group: "tools", needs: "tool", monthly: 50,
-        hint: "HR: leave requests and balances" },
-      { label: "Attendance clock-in",    group: "tools", needs: "tool", monthly: 50,
-        hint: "HR: staff clock in from their phone" },
-      { label: "Claims and commission",  group: "tools", needs: "tool", monthly: 50,
-        hint: "HR: staff claims, commission and payslip sums" },
-      { label: "Complex n8n automation", group: "tools", needs: "tool", monthly: 50,
-        hint: "Leads into Google Sheets, invoices, reminders, AI replies" }
+
+    /* The result's "What's included" list. {pages} {rounds} are filled in by the site. */
+    maxPages: 6,
+    included: [
+      { text: "Up to {pages} pages",                            textZh: "最多 {pages} 页" },
+      { text: "1 quote calculator",                             textZh: "1 个报价计算器" },
+      { text: "Booking form that sends to WhatsApp",            textZh: "发送到 WhatsApp 的预约表单" },
+      { text: "Photo gallery, Google Maps and Google SEO",      textZh: "照片库、谷歌地图和谷歌搜索优化" },
+      { text: "2 change rounds (an extra round is S${rounds})", textZh: "2 轮修改（额外一轮 S${rounds}）" }
     ],
-    extraNote: "quoted on its own, confirmed on WhatsApp",
-    message: "Hi Jie, I used your price calculator. I'd like the {package} package (from S${price}) with: {items}.{plan} Can we chat?"
+
+    /* First line of the WhatsApp message the visitor sends you */
+    greeting: "Hi Jie, I used the price guide on your website.",
+    greetingZh: "您好杰，我用了您网站上的价格指南。"
   },
 
   /* Monthly plans, for reference (the calculator reads calculator.plans above; the FAQ text in
@@ -164,8 +129,7 @@ window.SITE_CONFIG = {
     hostingPerMonth: 50,          /* hosting, SSL, basic backups, no edits */
     fullCarePerMonth: 150,        /* hosting, SSL, backups, updates, support, 2 edits a month */
     editsIncludedInFullCare: 2,
-    extraEditPrice: 50,           /* on either plan */
-    perAutomationPerMonth: 50     /* on either plan */
+    extraEditPrice: 50            /* on either plan */
   },
 
   /* ---------- PORTFOLIO (your real projects) ----------------------------

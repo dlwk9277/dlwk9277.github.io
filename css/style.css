@@ -200,7 +200,6 @@ a { color: inherit; }
 .refer-bar u { text-underline-offset: 3px; font-weight: 600; }
 @media (min-width: 720px) { .refer-bar { font-size: .86rem; } }
 .faq-list details#referral { scroll-margin-top: 40px; }
-.calc-refer { color: var(--ink); font-size: .85rem; font-weight: 700; }
 
 /* ---------- Drag to compare: a small browser window ---------- */
 .hero-visual { margin: 0 auto; width: 100%; max-width: 640px; }
@@ -265,109 +264,78 @@ a { color: inherit; }
 .nb-gallery i:nth-child(3) { background: linear-gradient(150deg, #CBD2EA, #A3ADD0); }
 .nb-gallery i:nth-child(4) { background: linear-gradient(150deg, #D8DCE4, #AEB6C4); }
 
-/* ---------- Price calculator: options on the left, a printed-style quote on the right ---------- */
-.calc-grid { display: grid; gap: 16px; align-items: start; margin-top: 32px; }
-@media (min-width: 980px) { .calc-grid { grid-template-columns: 1.3fr .7fr; gap: 24px; } .calc-result { position: sticky; top: 124px; } }
-.calc-form { display: grid; gap: 26px; }
-.calc-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-.calc-form legend { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-family: var(--f-display); font-weight: 780; font-size: 1.12rem; margin-bottom: 12px; padding: 0; }
-.calc-form legend span { font-family: var(--f-body); font-weight: 600; font-size: .86rem; color: var(--accent-2); }
-.calc-groups { display: grid; gap: 22px; }
+/* ---------- "See your price": one question, then the price ---------- */
+.section.calc { overflow-x: clip; }   /* steps slide in from the side */
+.pg-wrap { display: grid; gap: 20px; }
+@media (min-width: 980px) { .pg-wrap { grid-template-columns: .6fr 1.4fr; gap: 20px 64px; align-items: start; } .pg-wrap noscript { grid-column: 2; } }
+.pg-from { margin-top: 10px; color: var(--muted); font-size: 1.1rem; }
+.pg-from b { color: var(--text); font-family: var(--f-display); font-weight: 850; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.pg-was { white-space: nowrap; }
+.pg { width: 100%; max-width: 640px; min-width: 0; }
+.js .pg:empty { min-height: 360px; }   /* room held until js/site.js builds the question */
 
-/* Site size: two cards, each with its price */
-.calc-sizes { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
-.calc-opt { position: relative; display: block; cursor: pointer; }
-.calc-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.calc-opt .box {
-  display: grid; gap: 3px; height: 100%; padding: 13px 14px; border-radius: var(--r-md);
-  background: var(--bg-3); border: 1.5px solid var(--line-2); color: var(--text);
+.pg-q { margin: 8px 0 14px; font-size: clamp(1.35rem, 5.4vw, 1.85rem); line-height: 1.15; text-wrap: balance; }
+.pg-q:focus { outline: none; }
+.pg-options { display: grid; gap: 10px; }
+
+/* One-choice answers: name and plain line on the left, price on the right */
+.pg-option {
+  display: grid; grid-template-columns: 1fr auto; column-gap: 14px; row-gap: 4px; align-items: center;
+  width: 100%; min-height: 76px; padding: 14px 16px; text-align: left; font: inherit; cursor: pointer;
+  background: var(--bg-3); color: var(--text); border: 1.5px solid var(--line-2); border-radius: var(--r-md);
   transition: border-color .2s var(--ease), background-color .2s var(--ease), color .2s var(--ease);
 }
-.calc-opt .box b { font-family: var(--f-display); font-size: 1.02rem; line-height: 1.2; }
-.calc-opt .box small { color: var(--muted); font-size: .84rem; line-height: 1.35; }
-.opt-price { margin-top: 6px; font-family: var(--f-display); font-weight: 800; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
-.opt-price s { font-weight: 600; font-size: .85em; color: var(--muted); margin-right: 2px; }
-.calc-opt:hover .box { border-color: #4A4A50; }
-.calc-opt input:checked + .box { background: var(--accent); border-color: var(--accent); color: var(--ink); }
-.calc-opt input:checked + .box small, .calc-opt input:checked + .box s { color: var(--ink-2); }
-.calc-opt input:focus-visible + .box { outline: 3px solid var(--accent); outline-offset: 3px; }
+.pg-option:hover { border-color: var(--muted); }
+.pg-option b { grid-column: 1; font-family: var(--f-display); font-weight: 780; font-size: 1.1rem; line-height: 1.2; }
+.pg-line { grid-column: 1; color: var(--muted); font-size: .9rem; line-height: 1.4; }
+.pg-option .pg-price { grid-column: 2; grid-row: 1 / span 2; display: grid; justify-items: end; font-family: var(--f-display); font-weight: 850; font-size: 1.15rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pg-option .pg-price s { font-weight: 600; font-size: .78em; color: var(--muted); }
+.pg-option[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.pg-option[aria-pressed="true"] .pg-line, .pg-option[aria-pressed="true"] s { color: var(--ink-2); }
 
-/* Options: toggles with a live price tag */
-.calc-extras { display: flex; flex-wrap: wrap; gap: 8px; }
-.calc-chip { position: relative; cursor: pointer; }
-.calc-chip.has-hint { flex: 1 1 100%; }
-.calc-chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.calc-chip > span {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 42px; padding: 8px 10px 8px 12px; border-radius: var(--r-md);
-  background: var(--bg-3); border: 1.5px solid var(--line-2); font-size: .93rem;
-  transition: border-color .2s var(--ease), background-color .2s var(--ease), color .2s var(--ease);
-}
-.calc-chip b { font-weight: 650; }
-.calc-chip > span::before {
-  content: ""; width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid #5C5C62; flex: none;
-  background: center / 12px no-repeat;
-  transition: background-color .2s var(--ease), border-color .2s var(--ease);
-}
-.calc-chip small { flex-basis: 100%; padding-left: 24px; color: var(--muted); font-size: .84rem; line-height: 1.35; }
-.calc-chip:hover > span { border-color: #4A4A50; }
-.calc-chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--ink); }
-.calc-chip input:checked + span small { color: var(--ink-2); }
-.calc-chip input:checked + span::before {
-  background-color: var(--ink); border-color: var(--ink);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23AFC6EE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
-}
-.calc-chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
-.tag {
-  font-style: normal; font-size: .74rem; font-weight: 750; font-variant-numeric: tabular-nums;
-  padding: 1px 7px; border-radius: var(--r-sm); color: var(--muted); border: 1px solid var(--line-2);
-}
-.tag-free { color: var(--accent-2); border-color: rgba(175, 198, 238, .45); }
-.tag-plus { color: var(--text); border-color: #55555B; }
-.calc-chip input:checked + span .tag { color: var(--ink); border-color: rgba(12, 12, 13, .35); }
+.pg-note { margin-top: 12px; color: var(--muted); font-size: .9rem; line-height: 1.45; }
 
-/* The quote: solid soft blue, ink text, like a printed quotation */
-.calc-result {
-  display: grid; gap: 14px; padding: clamp(20px, 4vw, 28px); border-radius: var(--r-lg);
-  background: var(--accent); color: var(--ink);
-  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .7);
+/* The result: solid soft blue, ink text, like a printed quotation */
+.pg-quote {
+  display: grid; gap: 12px; margin-top: 4px; padding: clamp(18px, 4vw, 28px); border-radius: var(--r-lg);
+  background: var(--accent); color: var(--ink); box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .7);
 }
-.quote-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 12px; border-bottom: 1.5px solid var(--ink); }
-.quote-head > span:first-child { font-family: var(--f-display); font-weight: 850; font-size: 1.2rem; }
-.quote-pkg { font-weight: 700; font-size: .92rem; color: var(--ink-2); }
-.quote-pkg span { display: inline-block; color: var(--ink); }
-.quote-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; font-size: .95rem; }
-.quote-lines li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
-.ql-label { display: grid; gap: 2px; min-width: 0; }
-.ql-label small { color: var(--ink-2); font-size: .82rem; line-height: 1.35; }
-.ql-amt { flex: none; font-weight: 750; font-variant-numeric: tabular-nums; }
-.ql-sale .ql-amt { color: var(--ink); }
-.ql-free { color: var(--ink-2); }
-.ql-free .ql-amt { color: var(--ink); }
-.quote-total { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 12px; border-top: 1.5px dashed rgba(12, 12, 13, .45); }
-.quote-total-label { display: grid; font-family: var(--f-display); font-weight: 850; font-size: 1.15rem; line-height: 1.15; }
-.quote-total-label small { font-family: var(--f-body); font-weight: 500; font-size: .8rem; color: var(--ink-2); }
-.calc-price { font-family: var(--f-display); font-weight: 900; font-stretch: 112%; font-size: clamp(3rem, 9vw, 3.9rem); line-height: .9; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.calc-price .cur { font-size: .4em; vertical-align: .95em; margin-right: 3px; }
-.calc-extra { font-size: .88rem; color: var(--ink); background: rgba(12, 12, 13, .08); border: 1px solid rgba(12, 12, 13, .25); border-radius: var(--r-sm); padding: 8px 11px; }
-.calc-result .btn { width: 100%; }
-.calc-note { color: var(--ink-2); font-size: .82rem; }
-
-/* Phones: a small price bar that follows you while you pick */
-.calc-mini {
-  position: sticky; bottom: 12px; z-index: 5; margin-bottom: -72px;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 8px 8px 8px 16px; border-radius: var(--r-md);
-  background: var(--accent); color: var(--ink); box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .8);
-  transition: opacity .25s var(--ease), transform .3s var(--ease-out);
+.pg-quote .pg-q { margin: 0; padding-bottom: 10px; border-bottom: 1.5px solid var(--ink); font-size: 1.3rem; }
+.pg-total { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.pg-amount { font-family: var(--f-display); font-weight: 900; font-stretch: 112%; font-size: clamp(2.7rem, 12vw, 3.9rem); line-height: .95; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.pg-sale { display: grid; color: var(--ink-2); font-size: .85rem; font-weight: 700; line-height: 1.35; }
+.pg-monthly { display: grid; gap: 2px; padding: 10px 0; border-block: 1.5px dashed rgba(12, 12, 13, .45); }
+.pg-monthly p { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 700; }
+.pg-monthly b { font-family: var(--f-display); font-weight: 850; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.pg-monthly small { color: var(--ink-2); font-size: .82rem; line-height: 1.4; }
+.pg-send { width: 100%; padding-inline: 14px; }
+.pg-fine { color: var(--ink-2); font-size: .85rem; line-height: 1.45; }
+.pg-quote h4 { margin: 6px 0 -4px; font-family: var(--f-display); font-weight: 850; font-size: 1.02rem; }
+:lang(zh) .pg-quote h4 { font-family: var(--f-body), "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+.pg-incl { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: .94rem; line-height: 1.4; }
+.pg-incl li { display: grid; grid-template-columns: auto 1fr; gap: 9px; }
+.pg-incl .icon { margin-top: .12em; }
+.pg-when { font-weight: 800; font-size: .94rem; line-height: 1.4; }
+.pg-refer { font-weight: 700; font-size: .85rem; line-height: 1.45; }
+.pg-quote :focus-visible { outline-color: var(--ink); }
+.pg-change {
+  display: block; min-height: 48px; margin: 8px auto 0; padding: 0 12px; background: transparent; border: 0;
+  color: var(--text); font: inherit; font-weight: 700; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px;
 }
-.calc-mini > span { display: grid; line-height: 1.2; }
-.calc-mini small { color: var(--ink-2); font-size: .8rem; }
-.calc-mini b { font-family: var(--f-display); font-size: 1.2rem; font-variant-numeric: tabular-nums; }
-.calc-mini .btn { background: var(--ink); color: var(--text); }
-.calc-mini.is-gone { opacity: 0; transform: translateY(10px); pointer-events: none; }
-@media (min-width: 980px) { .calc-mini { display: none; } }
-.calc-bump { animation: bump .45s var(--ease-out); }
-@keyframes bump { 30% { transform: translateY(-4px) scale(1.04); } }
+.pg-noscript { display: grid; gap: 10px; max-width: 640px; color: var(--muted); }
+.pg-noscript b { color: var(--text); }
+.pg-noscript a { color: var(--accent-2); font-weight: 700; }
+/* Tools, quoted on WhatsApp: a quiet block under the price */
+.pg-ask { display: grid; justify-items: start; gap: 10px; width: 100%; max-width: 640px; margin-top: 12px; padding-top: 22px; border-top: 1px solid var(--line-2); }
+.pg-ask h3 { font-size: 1.2rem; line-height: 1.25; }
+.pg-ask p { color: var(--muted); font-size: .95rem; line-height: 1.5; max-width: 60ch; }
+@media (min-width: 980px) { .pg-ask { grid-column: 2; } }
+/* each step slides in from the side you're heading to */
+.motion .pg-step.is-fwd { animation: pg-fwd .34s var(--ease-out) both; }
+.motion .pg-step.is-back { animation: pg-back .34s var(--ease-out) both; }
+@keyframes pg-fwd { from { opacity: 0; transform: translate3d(28px, 0, 0); } }
+@keyframes pg-back { from { opacity: 0; transform: translate3d(-28px, 0, 0); } }
 
 /* ---------- Sections ---------- */
 .section { position: relative; padding: var(--section-y) 0; }
@@ -623,23 +591,6 @@ a { color: inherit; }
   .section.contact { contain-intrinsic-size: auto none auto 600px; }
 }
 
-
-/* Monthly hosting / automation costs in the quote */
-.tag-mo { color: var(--text); border-color: #55555B; margin-left: 4px; }
-.calc-chip input:checked + span .tag-mo { color: var(--ink); border-color: rgba(12, 12, 13, .35); }
-.calc-monthly { display: grid; gap: 2px; font-size: .88rem; color: var(--ink); background: rgba(12, 12, 13, .08); border: 1px solid rgba(12, 12, 13, .25); border-radius: var(--r-sm); padding: 8px 11px; }
-.calc-monthly small { font-size: .8rem; opacity: .8; }
-
-/* Site size and monthly plan cards: one per row on phones (name left, price right), three across on wider screens */
-.calc-sizes { grid-template-columns: 1fr; }
-.calc-opt .box { grid-template-columns: 1fr auto; align-items: center; column-gap: 14px; row-gap: 2px; }
-.calc-opt .box b, .calc-opt .box small { grid-column: 1; }
-.calc-opt .box .opt-price { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; text-align: right; white-space: nowrap; }
-@media (min-width: 700px) {
-  .calc-sizes { grid-template-columns: repeat(3, 1fr); }
-  .calc-opt .box { grid-template-columns: 1fr; align-content: start; }
-  .calc-opt .box .opt-price { grid-column: 1; grid-row: auto; margin-top: 6px; text-align: left; }
-}
 
 /* =====================================================================
    INTRO: the 3D phone (js/intro.js). Shown only when <html> has "intro".

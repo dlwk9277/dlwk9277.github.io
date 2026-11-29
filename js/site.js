@@ -128,225 +128,171 @@
   doc.addEventListener("click", function (e) { if (e.target.closest && e.target.closest('a[href$="#referral"]')) setTimeout(openReferral, 0); });
   openReferral();
 
-  /* ---------- Price calculator (config: packages, calculator) ----------
-     Always shows the LOWEST package that covers everything picked.
-     An "extra" (complex automation) is shown on its own line, never in the big number. */
-  var sizesBox = doc.getElementById("calc-sizes"), extrasBox = doc.getElementById("calc-extras");
-  if (calc && sizesBox && extrasBox && pkgs.length) {
-    var rank = {};
-    pkgs.forEach(function (p, i) { rank[p.id] = i; });
-    function pkgOf(id) { return pkgs[rank[id] || 0]; }
+  /* ---------- "See your price" (config: packages, calculator) ----------
+     One package, one question (what happens after launch), then the price.
+     Nothing is picked for the visitor. */
+  var pgBox = doc.getElementById("price-guide");
+  if (calc && pgBox && pkgs.length) priceGuide(pgBox);
 
-    /* Site size: each option shows its own price */
-    var pickSize = Math.max(0, (calc.sizes || []).findIndex(function (o) { return o.selected; }));
-    (calc.sizes || []).forEach(function (o, i) {
-      var lab = el("label", "calc-opt");
-      var inp = el("input"); inp.type = "radio"; inp.name = "calc-size"; inp.value = String(i);
-      if (i === pickSize) inp.checked = true;
-      var box = el("span", "box");
-      box.appendChild(el("b", null, o.label));
-      if (o.hint) box.appendChild(el("small", null, o.hint));
-      var pr = el("span", "opt-price");
-      var p = pkgOf(o.needs);
-      if (onSale(p)) { var w = el("s", null, "S$" + money(p.oldPrice)); pr.appendChild(w); pr.appendChild(doc.createTextNode(" ")); }
-      pr.appendChild(el("span", null, "S$" + money(nowPrice(p))));
-      box.appendChild(pr);
-      lab.appendChild(inp); lab.appendChild(box);
-      sizesBox.appendChild(lab);
-    });
+  function priceGuide(box) {
+    var pack = pkgs[0], plans = calc.plans || [];
+    var ROUND = money(calc.extraRoundPrice || 0);
+    var EDIT = money((C.hosting || {}).extraEditPrice || 50);
+    var MOTION_ON = doc.documentElement.classList.contains("motion");
 
-    /* After launch: Self-host / Hosting / Full care, three cards under the site size */
-    var plans = calc.plans || [];
-    if (plans.length) {
-      var pfs = el("fieldset"), plg = el("legend", null, calc.plansLabel || "");
-      if (calc.plansHint) plg.appendChild(el("span", null, calc.plansHint));
-      pfs.appendChild(plg);
-      var pbox = el("div", "calc-sizes calc-plans");
-      var pickPlan = Math.max(0, plans.findIndex(function (o) { return o.selected; }));
-      plans.forEach(function (o, i) {
-        var lab = el("label", "calc-opt");
-        var inp = el("input"); inp.type = "radio"; inp.name = "calc-plan"; inp.value = String(i);
-        if (i === pickPlan) inp.checked = true;
-        var box = el("span", "box");
-        box.appendChild(el("b", null, o.label));
-        if (o.hint) box.appendChild(el("small", null, o.hint));
-        var pr = el("span", "opt-price", o.monthly ? "S$" + money(o.monthly) + (ZH ? "/月" : "/mo") : (ZH ? "免费" : "Free"));
-        box.appendChild(pr);
-        lab.appendChild(inp); lab.appendChild(box);
-        pbox.appendChild(lab);
-      });
-      pfs.appendChild(pbox);
-      var sizeFs = sizesBox.closest("fieldset");
-      sizeFs.parentNode.insertBefore(pfs, sizeFs.nextSibling);
-    }
-
-    /* Options, in groups */
-    var chips = [];
-    (calc.groups || [{ id: "", label: ZH ? "添加您需要的" : "Add what you need" }]).forEach(function (g) {
-      var items = (calc.extras || []).map(function (o, i) { return [o, i]; }).filter(function (x) { return (x[0].group || "") === g.id || (!g.id && !x[0].group); });
-      if (!items.length) return;
-      var fs = el("fieldset", "calc-group");
-      var lg = el("legend", null, g.label);
-      /* a group hint may hold {packageid}: replaced by that package's price today */
-      if (g.hint) lg.appendChild(el("span", null, g.hint.replace(/\{(\w+)\}/g, function (m, id) { return id in rank ? "S$" + money(nowPrice(pkgOf(id))) : m; })));
-      fs.appendChild(lg);
-      var wrap = el("div", "calc-extras");
-      items.forEach(function (x) {
-        var o = x[0];
-        var lab = el("label", "calc-chip" + (o.hint ? " has-hint" : ""));
-        var inp = el("input"); inp.type = "checkbox"; inp.value = String(x[1]);
-        var txt = el("span");
-        var name = el("b", null, o.label);
-        txt.appendChild(name);
-        var tag = el("em", "tag");
-        txt.appendChild(tag);
-        var mo = null;
-        if (o.monthly) { mo = el("em", "tag tag-mo"); txt.appendChild(mo); }
-        if (o.hint) txt.appendChild(el("small", null, o.hint));
-        lab.appendChild(inp); lab.appendChild(txt);
-        wrap.appendChild(lab);
-        chips.push({ o: o, inp: inp, tag: tag, mo: mo });
-      });
-      fs.appendChild(wrap);
-      extrasBox.appendChild(fs);
-    });
-
-    var out = {
-      pkg: doc.getElementById("calc-pkg"), price: doc.getElementById("calc-price"),
-      lines: doc.getElementById("calc-lines"), extra: doc.getElementById("calc-extra"), monthly: doc.getElementById("calc-monthly"), send: doc.getElementById("calc-send")
+    /* A config text in the page's language: L(o, "label") reads o.labelZh in Chinese */
+    function L(o, key) { return (ZH && o[key + "Zh"]) || o[key] || ""; }
+    function S(v) { return "S$" + money(v); }
+    var perMonth = ZH ? "/月" : "/mo";
+    var T = ZH ? {
+      from: "网站", usual: "原价",
+      after: "上线后由谁打理？",
+      editNote: "选托管或全面维护，额外修改每次 S$" + EDIT + "。",
+      free: "免费",
+      saleUntil: function (n, d) { return n + "，至 " + d; },
+      monthly: "每月费用", noMonthly: "没有每月费用。",
+      send: "把报价 WhatsApp 给杰",
+      confirm: "开工前，我会在 WhatsApp 上确认最终价格。",
+      incl: "包含内容",
+      when: "资料齐全后 3 个工作天上线。",
+      extra: "需要更多页面、第二个计算器或第二种语言？在 WhatsApp 上报价。",
+      refer: "朋友推荐？再减 S$" + money(REF) + "。请在 WhatsApp 消息里写上朋友的名字。",
+      change: "修改答案"
+    } : {
+      from: "Websites from", usual: "usual",
+      after: "After launch, who looks after it?",
+      editNote: "Extra edits are S$" + EDIT + " each on Hosting or Full care.",
+      free: "Free",
+      saleUntil: function (n, d) { return n + ", until " + d; },
+      monthly: "Monthly", noMonthly: "No monthly fee.",
+      send: "WhatsApp Jie this quote",
+      confirm: "I confirm the final price on WhatsApp before any work starts.",
+      incl: "What's included",
+      when: "Live in 3 working days after I get all the necessary info.",
+      extra: "More pages, a second calculator or a second language? Quoted on WhatsApp.",
+      refer: "Referred by a friend? Take another S$" + money(REF) + " off. Add their name to the WhatsApp message.",
+      change: "Change answer"
     };
-    var mini = { pkg: doc.getElementById("calc-mini-pkg"), price: doc.getElementById("calc-mini-price"), send: doc.getElementById("calc-mini-send") };
-    var shown = null, tween = 0;
-    var animate = doc.documentElement.classList.contains("motion");
-    function showPrice(v) {
-      if (shown === null || !animate) { out.price.textContent = money(v); shown = v; return; }
-      var from = shown, start = null; shown = v;
-      cancelAnimationFrame(tween);
-      (function step(t) {
-        if (start === null) start = t;
-        var k = Math.min(1, (t - start) / 450), e = 1 - Math.pow(1 - k, 3);
-        out.price.textContent = money(Math.round((from + (v - from) * e) / 10) * 10);
-        if (k < 1) tween = requestAnimationFrame(step); else out.price.textContent = money(v);
-      })(performance.now());
-    }
-    function line(label, amount, cls, sub) {
-      var li = el("li", cls || "");
-      var l = el("span", "ql-label", label);
-      if (sub) l.appendChild(el("small", null, sub));
-      li.appendChild(l);
-      li.appendChild(el("span", "ql-amt", amount));
-      out.lines.appendChild(li);
-    }
-    var TT = calc.toolTiers;
-    /* Package needed for a set of picked options: biggest "needs", then the tool-count tier */
-    function needOf(size, set) {
-      var n = rank[size.needs] || 0;
-      set.forEach(function (c) { if (c.o.needs && rank[c.o.needs] > n) n = rank[c.o.needs]; });
-      if (TT) {
-        var tc = set.filter(function (c) { return c.o.group === TT.group; }).length;
-        if (tc) {
-          var t = TT.tiers.filter(function (x) { return tc <= x.max; })[0] || TT.tiers[TT.tiers.length - 1];
-          if (rank[t.needs] > n) n = rank[t.needs];
-        }
-      }
-      return n;
-    }
-    if (REF && out.send) {
-      out.send.parentNode.insertBefore(el("p", "calc-refer", ZH
-        ? "朋友推荐？再减 S$" + money(REF) + "。请在 WhatsApp 消息里写上朋友的名字。"
-        : "Referred by a friend? Take another S$" + money(REF) + " off. Add their name to the WhatsApp message."), out.send);
-    }
-    function update(e) {
-      var sizeInp = sizesBox.querySelector("input:checked");
-      var size = calc.sizes[Number(sizeInp ? sizeInp.value : 0)];
-      var picked = chips.filter(function (c) { return c.inp.checked; });
-      var need = needOf(size, picked);
-      var p = pkgs[need];
-      var toolCount = TT ? picked.filter(function (c) { return c.o.group === TT.group; }).length : 0;
-      var overTools = TT && toolCount > TT.tiers[TT.tiers.length - 1].max;
 
-      /* Live tags: Free, Included, +S$ difference, or the add-on price */
-      chips.forEach(function (c) {
-        var o = c.o, t = "";
-        if (o.extra) t = "+S$" + money(o.extra);
-        else if (o.free) t = ZH ? "免费" : "Free";
-        else if (o.needs) {
-          var withIt = c.inp.checked ? need : needOf(size, picked.concat(c));
-          var diff = num(nowPrice(pkgs[withIt])) - num(nowPrice(p));
-          t = diff > 0 ? "+S$" + money(diff) : (ZH ? "已包含" : "Included");
-        }
-        c.tag.textContent = t;
-        c.tag.hidden = !t;
-        c.tag.className = "tag" + (o.extra || t.charAt(0) === "+" ? " tag-plus" : o.free ? " tag-free" : "");
-        if (c.mo) c.mo.textContent = "S$" + money(o.monthly) + (ZH ? "/月" : "/mo");
+    var picked = null, movedAt = -1000;
+
+    /* "Websites from [today's price]", above the question */
+    var fromEl = doc.getElementById("price-from");
+    if (fromEl) {
+      fromEl.textContent = "";
+      fromEl.appendChild(doc.createTextNode(T.from + " "));
+      fromEl.appendChild(el("b", null, S(nowPrice(pack)) + (ZH ? " 起" : "")));
+      if (onSale(pack)) {
+        fromEl.appendChild(doc.createTextNode(" "));
+        var fw = el("span", "pg-was", T.usual + " ");
+        fw.appendChild(el("s", null, S(pack.oldPrice)));
+        fromEl.appendChild(fw);
+      }
+      fromEl.hidden = false;
+    }
+
+    function heading(text) { var h = el("h3", "pg-q", text); h.tabIndex = -1; return h; }
+
+    /* The question: each answer is a button that shows the price */
+    var ask = el("div", "pg-step"); ask.setAttribute("data-step", "after");
+    var askH = heading(T.after);
+    var group = el("div", "pg-options"); group.setAttribute("role", "group"); group.setAttribute("aria-labelledby", "pg-after"); askH.id = "pg-after";
+    var cards = plans.map(function (pl) {
+      var b = el("button", "pg-option"); b.type = "button"; b.setAttribute("aria-pressed", "false");
+      b.appendChild(el("b", null, L(pl, "label")));
+      b.appendChild(el("span", "pg-line", L(pl, "hint")));
+      b.appendChild(el("span", "pg-price", num(pl.monthly) ? S(pl.monthly) + perMonth : T.free));
+      b.addEventListener("click", function () { picked = pl; show("result", 1); });
+      group.appendChild(b);
+      return { pl: pl, b: b };
+    });
+    ask.appendChild(askH); ask.appendChild(group); ask.appendChild(el("p", "pg-note", T.editNote));
+
+    /* The result */
+    var res = el("div", "pg-step"); res.setAttribute("data-step", "result"); res.hidden = true;
+    var quote = el("div", "pg-quote");
+    var change = el("button", "pg-change", T.change); change.type = "button";
+    change.addEventListener("click", function () { show("after", -1); });
+    res.appendChild(quote); res.appendChild(change);
+    var resH;
+
+    function buildResult() {
+      var monthly = num(picked.monthly);
+      quote.textContent = "";
+      resH = heading(pack.name); resH.setAttribute("aria-describedby", "pg-total"); quote.appendChild(resH);
+
+      var pr = el("p", "pg-total"); pr.id = "pg-total";
+      pr.appendChild(el("span", "pg-amount", S(nowPrice(pack))));
+      if (onSale(pack)) {
+        var sale = el("span", "pg-sale");
+        var was = el("span", "pg-was", T.usual + " ");
+        was.appendChild(el("s", null, S(pack.oldPrice)));
+        sale.appendChild(was);
+        sale.appendChild(el("span", null, T.saleUntil(SALE.name, niceDate(SALE.to))));
+        pr.appendChild(sale);
+      }
+      quote.appendChild(pr);
+
+      var mo = el("div", "pg-monthly");
+      var line = el("p"); line.appendChild(el("span", null, T.monthly)); line.appendChild(el("b", null, S(monthly) + perMonth));
+      mo.appendChild(line);
+      mo.appendChild(el("small", null, monthly ? L(picked, "label") + (ZH ? "：" : ": ") + L(picked, "hint") : L(picked, "label") + (ZH ? "：" : ": ") + T.noMonthly));
+      quote.appendChild(mo);
+
+      quote.appendChild(waButton(T.send, message(), "btn-big btn-ink pg-send"));
+      quote.appendChild(el("p", "pg-fine", T.confirm));
+
+      quote.appendChild(el("h4", null, T.incl));
+      var ul = el("ul", "pg-incl");
+      (calc.included || []).forEach(function (i) {
+        var li = el("li"); li.appendChild(icon("i-check"));
+        li.appendChild(el("span", null, L(i, "text").replace("{pages}", calc.maxPages || 6).replace("{rounds}", ROUND)));
+        ul.appendChild(li);
       });
-
-      var old = out.pkg.textContent;
-      out.pkg.textContent = p.name;
-      if (e && old !== p.name && animate) { out.pkg.classList.remove("calc-bump"); void out.pkg.offsetWidth; out.pkg.classList.add("calc-bump"); }
-
-      /* The quote */
-      out.lines.textContent = "";
-      var incl = [size.label].concat(picked.filter(function (c) { return !c.o.free && !c.o.extra && c.o.needs; }).map(function (c) { return c.o.label; }));
-      line(p.name + (ZH ? "套餐" : " package"), "S$" + money(onSale(p) ? p.oldPrice : nowPrice(p)), "", incl.join(" · "));
-      if (onSale(p)) line(SALE.name, "−S$" + money(num(p.oldPrice) - num(p.price)), "ql-sale");
-      picked.filter(function (c) { return c.o.free; }).forEach(function (c) { line(c.o.label, ZH ? "免费" : "Free", "ql-free"); });
-      showPrice(num(nowPrice(p)));
-
-      var extras = picked.filter(function (c) { return c.o.extra; });
-      var extraCost = extras.reduce(function (a, c) { return a + num(c.o.extra); }, 0);
-      if (extraCost) {
-        out.extra.textContent = "+ S$" + money(extraCost) + " " + extras.map(function (c) { return c.o.label; }).join(", ") + ", " + (calc.extraNote || "");
-        out.extra.hidden = false;
-      } else if (overTools) {
-        out.extra.textContent = TT.overNote;
-        out.extra.hidden = false;
-      } else out.extra.hidden = true;
-
-      /* Monthly costs: the chosen plan + S$50 per automation ticked. Own line, never in the big number. */
-      var planInp = plans.length ? doc.querySelector("input[name=calc-plan]:checked") : null;
-      var plan = planInp ? plans[Number(planInp.value)] : null;
-      var monthly = picked.filter(function (c) { return c.o.monthly; });
-      var planCost = plan ? num(plan.monthly) : 0;
-      var monthlyTotal = planCost + monthly.reduce(function (a, c) { return a + num(c.o.monthly); }, 0);
-      if (out.monthly) {
-        if (monthlyTotal) {
-          var parts = [];
-          if (planCost) parts.push(plan.label + " S$" + money(planCost));
-          monthly.forEach(function (c) { parts.push(c.o.label + " S$" + money(c.o.monthly)); });
-          out.monthly.textContent = "";
-          out.monthly.appendChild(el("b", null, (ZH ? "每月 S$" : "Every month: S$") + money(monthlyTotal) + (ZH ? "" : "/month")));
-          out.monthly.appendChild(el("small", null, parts.join(" · ")));
-          out.monthly.hidden = false;
-        } else out.monthly.hidden = true;
-      }
-
-      var items = [size.label].concat(picked.map(function (c) {
-        return c.o.extra ? c.o.label + " (+S$" + money(c.o.extra) + ")" : c.o.monthly ? c.o.label + " (S$" + money(c.o.monthly) + (ZH ? "/月)" : "/month)") : c.o.label;
-      }));
-      var msg = (calc.message || "Hi Jie, I'd like the {package} package.")
-        .replace("{package}", p.name).replace("{price}", money(nowPrice(p)))
-        .replace("{items}", items.join(", "));
-      var planText = "";
-      if (plan) {
-        planText = ZH
-          ? "托管方案：" + plan.label + (planCost ? "（S$" + money(planCost) + "/月）" : "") + "。"
-          : " Hosting: " + plan.label + (planCost ? " (S$" + money(planCost) + "/month)" : "") + ".";
-        if (monthlyTotal) planText += ZH ? "每月合计 S$" + money(monthlyTotal) + "。" : " Monthly total: S$" + money(monthlyTotal) + ".";
-      }
-      msg = msg.indexOf("{plan}") >= 0 ? msg.replace("{plan}", planText) : msg + planText;
-      if (REF) msg += ZH ? "\n推荐人（如有）：" : "\nReferred by (if anyone): ";
-      out.send.href = waLink(msg);
-      if (mini.pkg) { mini.pkg.textContent = p.name; mini.price.textContent = money(nowPrice(p)); mini.send.href = out.send.href; }
+      quote.appendChild(ul);
+      quote.appendChild(el("p", "pg-when", T.when));
+      quote.appendChild(el("p", "pg-fine", T.extra));
+      if (REF) quote.appendChild(el("p", "pg-refer", T.refer));
     }
-    /* hide the little bar once the full quote is on screen */
-    var miniBox = doc.getElementById("calc-mini");
-    if (miniBox && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (en) { miniBox.classList.toggle("is-gone", en[0].isIntersecting); }, { threshold: 0.25 })
-        .observe(doc.getElementById("calc-result"));
+
+    /* The pre-filled WhatsApp message: the package and the answer, one per line */
+    function message() {
+      var price = S(nowPrice(pack)), monthly = num(picked.monthly);
+      if (onSale(pack)) price += ZH ? "（" + SALE.name + "，原价 " + S(pack.oldPrice) + "）" : " (" + SALE.name + ", usual " + S(pack.oldPrice) + ")";
+      var lines = [L(calc, "greeting"), (ZH ? "套餐：" : "Package: ") + pack.name + (ZH ? "，" : ", ") + price];
+      lines.push((ZH ? "上线之后：" : "After launch: ") + L(picked, "label") + (monthly ? (ZH ? "（" + S(monthly) + "/月）" : " (" + S(monthly) + "/month)") : ""));
+      lines.push((ZH ? "每月费用：" : "Monthly total: ") + S(monthly));
+      if (REF) lines.push(ZH ? "推荐人（如有）：" : "Referred by (if anyone): ");
+      return lines.join("\n");
     }
-    doc.getElementById("calc-form").addEventListener("change", update);
-    update();
+
+    /* Show one step. dir: 1 forward, -1 back (moves focus and keeps the step in view) */
+    function show(id, dir) {
+      cards.forEach(function (c) { c.b.setAttribute("aria-pressed", picked === c.pl ? "true" : "false"); });
+      if (id === "result") buildResult();
+      var step = id === "result" ? res : ask;
+      [ask, res].forEach(function (s) { s.hidden = s !== step; s.classList.remove("is-fwd", "is-back"); });
+      movedAt = performance.now();
+      if (MOTION_ON) { void step.offsetWidth; step.classList.add(dir > 0 ? "is-fwd" : "is-back"); }
+      (id === "result" ? resH : askH).focus({ preventScroll: true });
+      keepInView(step);
+    }
+    /* Put the step just under the sticky header, if it isn't all visible */
+    function keepInView(step) {
+      var head = doc.querySelector(".top"), off = (head ? head.offsetHeight : 0) + 4;
+      var r = box.getBoundingClientRect();
+      if (r.top >= off && step.getBoundingClientRect().bottom <= window.innerHeight) return;
+      window.scrollTo({ top: Math.max(0, window.scrollY + r.top - off), behavior: MOTION_ON ? "smooth" : "auto" });
+    }
+
+    /* A double tap must not press whatever appears next (say, the WhatsApp button): ignore taps
+       for a moment after each move. Keyboard presses (e.detail 0) are never held back. */
+    box.addEventListener("click", function (e) {
+      if (e.detail && performance.now() - movedAt < 350) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+
+    box.textContent = "";
+    box.appendChild(ask); box.appendChild(res);
   }
 
   /* ---------- Drag to compare ---------- */
@@ -473,7 +419,7 @@
       entries.forEach(function (en) { en.isIntersecting ? visible.add(en.target) : visible.delete(en.target); });
       float.classList.toggle("is-hidden", visible.size > 0);
     }, { threshold: 0.4 });
-    doc.querySelectorAll(".hero-actions .btn, .contact-copy .btn, .site-footer, .calc-form").forEach(function (n) { io.observe(n); });
+    doc.querySelectorAll(".hero-actions .btn, .contact-copy .btn, .site-footer, .pg").forEach(function (n) { io.observe(n); });
 
     /* Never sit on top of a price or a call-to-action: watch a strip at the
        bottom of the screen, as tall as the button, and hide the button

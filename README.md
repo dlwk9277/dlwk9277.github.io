@@ -86,29 +86,30 @@ When you set up an ad campaign aimed at messages or leads, choose this Pixel and
 
 All in `js/config.js`:
 
-- **Prices:** four packages in the `packages` list: Starter, Business, Business + Tool (1 to 3 tools) and Business + Tools (4 to 7 tools; 8 or more is quoted on WhatsApp). The tool count rule is `calculator.toolTiers`. `price` is the sale price and `oldPrice` is the full price. Type plain numbers with no `S$` and no commas. Keep every price between S$500 and S$4400.
-- **Calculator options:** the `calculator` block. `groups` sets the headings (Get found, Tools, Automation); each option has a `group` and a `needs` (the package it belongs to). Options that need a bigger package show the difference live (e.g. "+S$1400"). `free: true` adds a small "free" tag (not used now: tools belong to the Business + Tool package). `extra: 250` is the complex n8n automation add-on: it is shown on its own line ("+ S$250"), never added into the big price.
-- **Monthly plans:** `calculator.plans` (the three cards under the site size: Self-host free, Hosting S$50/month, Full care S$150/month; `selected: true` is the default) and the options with `monthly: 50` in `calculator.extras` (the automations: WhatsApp auto-reply, chatbot, leave tracker, attendance clock-in, claims and commission, n8n automation; S$50 a month each on either plan). Hosting = hosting, SSL, basic backups, no edits. Full care = hosting, SSL, backups, updates, support and 2 edits a month. Extra edits are S$50 each on either plan. The monthly total (plan + S$50 per automation) shows on its own line under the quote, never in the big price, and goes into the WhatsApp message. The `hosting` block repeats the numbers for reference. The FAQ answers are in `index.html` and `js/i18n.js`; update all of them if a number changes. "Free to self-host" is the wording for the free option (clients own the site and can host it free with the setup guide at `/connect-domain/`, on GitHub Pages, whose limits and rules apply).
+- **Price:** one package, **Website**, in the `packages` list. `price` is the sale price and `oldPrice` is the full price. Type plain numbers with no `S$` and no commas.
+- **"See your price":** the `calculator` block. `plans` are the three answers to "after launch" (Self-host S$0, Hosting S$50/month, Full care S$150/month; nothing is picked for the visitor); `included` is the list on the result; `extraRoundPrice` is the price of a third change round. Every text has an English field and a Chinese field ending in `Zh`. The `hosting` block holds the extra-edit price (S$50) and repeats the other numbers for reference.
 - **Other WhatsApp messages:** the `whatsappMessages` block. `hero` is the top button, `contact` is the bottom section, and `floating` is the round phone button. Write them normally; the site handles the link encoding.
 - **WhatsApp number:** `whatsappNumber: "6592778104"`, as country code + number, digits only. This updates every button and the number shown on the page. If you ever change it, also find-and-replace `6592778104` and `+65 9277 8104` in `index.html`, `privacy.html` and `404.html` (fallback links and Google's business details). The comment in `config.js` lists the exact spots.
 
-> If you change the starting price, also update the starting price (currently `S$500`) in the `<meta name="description">` line, the `priceRange` near the top of `index.html`, the `S$500 to S$4,400` price range text (home, aircon and plumber pages, and `js/i18n.js`), and the FAQ answers that mention the monthly plans. The share image `assets/og-image.png` also shows the Starter price; its source is kept outside this repo (`~/sites/brand/og/`), so ask for a re-render. After changing the image, bump `?v=` on the `og:image` and `twitter:image` lines so WhatsApp and Facebook fetch the new one.
+> If you change a price or a promise, also update the text copies: the `<meta name="description">` line and `priceRange` / `lowPrice` / `highPrice` near the top of the home, aircon and plumber pages; the `S$500 to S$700` range there and in `js/i18n.js`; the `<noscript>` block under "See your price" on those three pages; the FAQ answers (English in the pages, 中文 in `js/i18n.js` and `data-zh`); and the "how it works" steps. The share image `assets/og-image.png` also shows the range; its source is kept outside this repo (`~/sites/brand/og/`), so ask for a re-render. After changing the image, bump `?v=` on the `og:image` and `twitter:image` lines so WhatsApp and Facebook fetch the new one.
 
 ### Sale calendar (the discount changes by itself)
 
-The discount is shown as the current Singapore sale: "Christmas sale: from S$500 (usual S$700) · until 31 Dec", in the blue bar that floats at the top of the page while visitors scroll, and as the crossed-out price in the calculator. The site picks the sale from today's date (Singapore time), so you don't need to change anything when a sale ends.
+The discount is shown as the current Singapore sale: "Christmas sale: from S$500 (usual S$700) · until 31 Dec", in the blue bar that floats at the top of the page while visitors scroll, and as the crossed-out price in "See your price". The site picks the sale from today's date (Singapore time), so you don't need to change anything when a sale ends.
 
 - The list is `saleEvents` in `js/config.js`. Each line has a name, a first day and a last day.
 - It runs to the end of 2027. **Before it runs out, add next year's sales** (copy a line, change the name and dates).
 - Chinese New Year, Hari Raya and Deepavali move every year: check the dates on mom.gov.sg ("public holidays").
 - Between sales the banner names the next sale and its start date.
-- **Refer a friend:** `referral.amount` in `js/config.js` (0 hides the strip and calculator note). The terms are the last FAQ question on the home, aircon and plumber pages (EN in the page, 中文 in `data-zh`).
+- **Refer a friend:** `referral.amount` in `js/config.js` (0 hides the strip and the note on the price result). The terms are the last FAQ question on the home, aircon and plumber pages (EN in the page, 中文 in `data-zh`).
 - **Sale lengths:** big events (Christmas, Chinese New Year, Hari Raya, Great Singapore Sale, National Day) run about a month; small events run one week. Keep gaps between them.
 - **Days not on the list show full prices** (about 150 days in 2027, including all of July). Charge the full price on those days, on WhatsApp too, so the "was" price stays real.
 
-### Price calculator
+### "See your price"
 
-Visitors pick what they need and see the lowest package that covers it, with the sale price. The button sends their picks to you on WhatsApp. The options are `calculator` in `js/config.js` (see section 4).
+On the home, aircon and plumber pages: one question (what happens after launch), then the package, today's price, the monthly total and what's included. The button sends the answer to you on WhatsApp. The options are `calculator` in `js/config.js` (see section 4); the other words (headings, notes) are near the top of `priceGuide` in `js/site.js`. Without JavaScript, visitors see the `<noscript>` price list in each page.
+
+Under it, "Need a staff tool or chatbot?" asks visitors to WhatsApp for a quote (no prices). Its words are in the three pages (`pg-ask`, 中文 in `data-zh`); its message is `whatsappMessages.tools`.
 
 ## 5. Turn on testimonials (when you have real ones)
 
