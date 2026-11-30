@@ -68,11 +68,9 @@
     Tn(".intro-text", t, i); Tn(".intro-meta b", "新客户", i); Tn(".intro-meta small", "现在", i);
   });
   Tn(".intro-label", "示例通知");
-  Tn(".intro-actions .btn span", "WhatsApp 联系杰");
   Tn(".intro-skip", "跳过");
   Tn(".intro-hint-text", "向下滑动看看效果");
   A(".showcase", "aria-label", "改版前后示例");
-  Tn(".hero-actions .btn span", "WhatsApp 联系杰");
   Tn(".btn-ghost", "查看价格");
   ["免费设计预览", "现在付 50%，满意后再付 50%", "网站归您所有"].forEach(function (t, i) { Tn(".hero-terms li", t, i); });
   if (!PAGE) Tn(".hero-visual figcaption", "拖动对比。仅为示例，并非真实客户。");
@@ -100,7 +98,7 @@
 
   }
   Tn("#how-title", "流程");
-  [["WhatsApp 联系我", "告诉我您做什么生意。"], ["免费预览", "付款前，先看您的首页。"],
+  [["填写表格", "告诉我您的生意，大约 5 分钟。"], ["免费预览", "付款前，先看您的首页。"],
    ["付 50%，我来制作", "包含 2 轮修改，额外一轮 S$100。"], ["3 个工作天上线", "从收齐所需资料起算。付清另外 50%。网站归您所有。"]]
     .forEach(function (p, i) { var li = $$(".how-steps li")[i]; if (li) { li.querySelector("b").textContent = p[0]; li.querySelector("span").textContent = p[1]; } });
 
@@ -141,10 +139,8 @@
   (C.saleEvents || []).forEach(function (e) { e.name = tr(e.name); });
   if (C.whatsappMessages) {
     var wm = C.whatsappMessages, a = "您好杰，我看到了您的网站，我想为我的生意做一个网站。";
-    wm.general = a; wm.hero = a; wm.floating = a;
-    wm.packages = "您好杰，我看到了您的套餐，可以帮我选一个适合我生意的吗？";
+    wm.general = a; wm.floating = a;
     wm.contact = "您好杰，我看到了您的网站，想和您聊聊为我的生意做网站。";
-    wm.preview = "您好杰，我想为我的生意要一个免费的设计预览。";
     wm.tools = "您好杰，我想为我的生意问一个工具的报价。我需要：";
   }
 })();

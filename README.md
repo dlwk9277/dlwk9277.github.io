@@ -89,7 +89,7 @@ All in `js/config.js`:
 
 - **Price:** one package, **Website**, in the `packages` list. `price` is the sale price and `oldPrice` is the full price. Type plain numbers with no `S$` and no commas.
 - **"See your price":** the `calculator` block. `plans` are the three answers to "after launch" (Self-host S$0, Hosting S$50/month, Full care S$150/month; nothing is picked for the visitor); `included` is the list on the result; `extraRoundPrice` is the price of a third change round. Every text has an English field and a Chinese field ending in `Zh`. The `hosting` block holds the extra-edit price (S$50) and repeats the other numbers for reference.
-- **Other WhatsApp messages:** the `whatsappMessages` block. `hero` is the top button, `contact` is the bottom section, and `floating` is the round phone button. Write them normally; the site handles the link encoding.
+- **Other WhatsApp messages:** the `whatsappMessages` block. `contact` is the bottom section and `floating` is the round button. Write them normally; the site handles the link encoding.
 - **WhatsApp number:** `whatsappNumber: "6592778104"`, as country code + number, digits only. This updates every button and the number shown on the page. If you ever change it, also find-and-replace `6592778104` and `+65 9277 8104` in `index.html`, `privacy.html`, `404.html` and `start/index.html` (fallback links and Google's business details). The comment in `config.js` lists the exact spots.
 
 > If you change a price or a promise, also update the text copies: the `<meta name="description">` line and `priceRange` / `lowPrice` / `highPrice` near the top of the home, aircon and plumber pages; the `S$500 to S$700` range there and in `js/i18n.js`; the `<noscript>` block under "See your price" on those three pages; the FAQ answers (English in the pages, 中文 in `js/i18n.js` and `data-zh`); and the "how it works" steps. The share image `assets/og-image.png` also shows the range; its source is kept outside this repo (`~/sites/brand/og/`), so ask for a re-render. After changing the image, bump `?v=` on the `og:image` and `twitter:image` lines so WhatsApp and Facebook fetch the new one.
@@ -108,9 +108,9 @@ The discount is shown as the current Singapore sale: "Christmas sale: from S$500
 
 ### "See your price"
 
-On the home, aircon and plumber pages: one question (what happens after launch), then the package, today's price, the monthly total and what's included. The button sends the answer to you on WhatsApp. The options are `calculator` in `js/config.js` (see section 4); the other words (headings, notes) are near the top of `priceGuide` in `js/site.js`. Without JavaScript, visitors see the `<noscript>` price list in each page.
+On the home, aircon and plumber pages: one question (what happens after launch), then the package, today's price, the monthly total and what's included. The button, **Get my free preview**, opens the intake form (`/start/?plan=…`), which keeps the answer and the price shown; there is no WhatsApp button here on purpose. The options are `calculator` in `js/config.js` (see section 4); the other words (headings, notes) are near the top of `priceGuide` in `js/site.js`. Without JavaScript, visitors see the `<noscript>` price list in each page.
 
-Under it, "Need a staff tool or chatbot?" asks visitors to WhatsApp for a quote (no prices). Its words are in the three pages (`pg-ask`, 中文 in `data-zh`); its message is `whatsappMessages.tools`.
+Near the bottom of those pages, "Need a staff tool or chatbot?" asks visitors to WhatsApp for a quote (no prices). Its words are in the three pages (`pg-ask`, 中文 in `data-zh`); its message is `whatsappMessages.tools`.
 
 ## 5. Turn on testimonials (when you have real ones)
 
@@ -203,9 +203,12 @@ One swipe (or scroll, tap or arrow key) turns a 3D phone to face you, three exam
 Send clients **https://jiebuilds.com/start**. One question per screen, then "Check your answers", then **Send on WhatsApp** (to `whatsappNumber` in `js/config.js`) with **Copy message** as a backup. It uses a `wa.me` link, except when the answers contain emoji (`wa.me` damages them), when it uses `api.whatsapp.com/send`. The client still has to press send, and send their photos in the chat.
 
 - **Questions:** the `QUESTIONS` list at the top of `js/start.js`, English and Chinese side by side. `msg` is the label in the WhatsApp message. The last question (hosting) takes its plans and prices from `calculator.plans` in `js/config.js`.
+- **"I will send…" boxes:** a question with `promise` (logo "Yes", photos) can't be passed until the box is ticked. The last two screens list what to send.
 - **Styles:** `css/start.css`. After changing either file, bump its `?v=` in `start/index.html`.
 - **Saved answers:** kept only in the visitor's browser (nothing goes to a server). "Start over" clears them.
-- The page is hidden from Google (`noindex`) and linked from the footers as "Start your website".
+- The page is hidden from Google (`noindex`). The header, top and "See your price" buttons on the home, aircon and plumber pages lead here, as does "Start your website" in the footers.
+- **Where WhatsApp is offered:** the form's last screen, the round button bottom right, the "Talk to Jie" section, the tools block and the footer. Keep it off the price result and the form's questions, so visitors finish the form.
+- From "See your price" the hosting question is skipped (already answered) and the message adds the price shown. The Meta Pixel doesn't load here, so form sends aren't counted as `Contact` events.
 
 ## Setup guide (`/connect-domain/`)
 

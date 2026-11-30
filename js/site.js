@@ -41,15 +41,6 @@
     var num = WA_NUM;
     return "https://wa.me/" + num + (message ? "?text=" + encodeURIComponent(message) : "");
   }
-  function waButton(label, message, extraCls) {
-    var a = el("a", "btn" + (extraCls ? " " + extraCls : ""));
-    a.href = waLink(message);
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.appendChild(icon("i-wa"));
-    a.appendChild(el("span", null, label));
-    return a;
-  }
 
   /* ---------- WhatsApp links (data-wa="hero" etc.) ---------- */
   var msgs = C.whatsappMessages || {};
@@ -84,6 +75,12 @@
   function num(v) { return Number(String(v).replace(/[^\d.]/g, "")); }
   function onSale(p) { return !!(SALE && p.oldPrice && p.oldPrice > p.price); }
   function nowPrice(p) { return SALE || !p.oldPrice ? p.price : p.oldPrice; }
+  /* Today's price in words, for the intake form's message (js/start.js) */
+  window.SITE_QUOTE = function () {
+    var p = (C.packages || [])[0];
+    if (!p) return "";
+    return "S$" + money(nowPrice(p)) + (onSale(p) ? " (" + SALE.name + ", usual S$" + money(p.oldPrice) + ")" : "") + ", seen " + today;
+  };
 
   var calc = C.calculator, pkgs = C.packages || [];
 
@@ -151,12 +148,12 @@
       free: "免费",
       saleUntil: function (n, d) { return n + "，至 " + d; },
       monthly: "每月费用", noMonthly: "没有每月费用。",
-      send: "把报价 WhatsApp 给杰",
-      confirm: "开工前，我会在 WhatsApp 上确认最终价格。",
+      send: "获取免费设计预览",
+      confirm: "填一份简短表格，大约 5 分钟。开工前，我会在 WhatsApp 上确认最终价格。",
       incl: "包含内容",
       when: "资料齐全后 3 个工作天上线。",
       extra: "需要更多页面、第二个计算器或第二种语言？在 WhatsApp 上报价。",
-      refer: "朋友推荐？再减 S$" + money(REF) + "。请在 WhatsApp 消息里写上朋友的名字。",
+      refer: "朋友推荐？再减 S$" + money(REF) + "。请在表格里写上朋友的名字。",
       change: "修改答案"
     } : {
       from: "Websites from", usual: "usual",
@@ -165,12 +162,12 @@
       free: "Free",
       saleUntil: function (n, d) { return n + ", until " + d; },
       monthly: "Monthly", noMonthly: "No monthly fee.",
-      send: "WhatsApp Jie this quote",
-      confirm: "I confirm the final price on WhatsApp before any work starts.",
+      send: "Get my free preview",
+      confirm: "A short form, about 5 minutes. I confirm the final price on WhatsApp before any work starts.",
       incl: "What's included",
       when: "Live in 3 working days after I get all the necessary info.",
       extra: "More pages, a second calculator or a second language? Quoted on WhatsApp.",
-      refer: "Referred by a friend? Take another S$" + money(REF) + " off. Add their name to the WhatsApp message.",
+      refer: "Referred by a friend? Take another S$" + money(REF) + " off. Add their name in the form.",
       change: "Change answer"
     };
 
@@ -239,7 +236,9 @@
       mo.appendChild(el("small", null, monthly ? L(picked, "label") + (ZH ? "：" : ": ") + L(picked, "hint") : L(picked, "label") + (ZH ? "：" : ": ") + T.noMonthly));
       quote.appendChild(mo);
 
-      quote.appendChild(waButton(T.send, message(), "btn-big btn-ink pg-send"));
+      var go = el("a", "btn btn-big btn-ink pg-send", T.send);   /* the form already knows the answer above */
+      go.href = "/start/?plan=" + encodeURIComponent(picked.id);
+      quote.appendChild(go);
       quote.appendChild(el("p", "pg-fine", T.confirm));
 
       quote.appendChild(el("h4", null, T.incl));
@@ -253,17 +252,6 @@
       quote.appendChild(el("p", "pg-when", T.when));
       quote.appendChild(el("p", "pg-fine", T.extra));
       if (REF) quote.appendChild(el("p", "pg-refer", T.refer));
-    }
-
-    /* The pre-filled WhatsApp message: the package and the answer, one per line */
-    function message() {
-      var price = S(nowPrice(pack)), monthly = num(picked.monthly);
-      if (onSale(pack)) price += ZH ? "（" + SALE.name + "，原价 " + S(pack.oldPrice) + "）" : " (" + SALE.name + ", usual " + S(pack.oldPrice) + ")";
-      var lines = [L(calc, "greeting"), (ZH ? "套餐：" : "Package: ") + pack.name + (ZH ? "，" : ", ") + price];
-      lines.push((ZH ? "上线之后：" : "After launch: ") + L(picked, "label") + (monthly ? (ZH ? "（" + S(monthly) + "/月）" : " (" + S(monthly) + "/month)") : ""));
-      lines.push((ZH ? "每月费用：" : "Monthly total: ") + S(monthly));
-      if (REF) lines.push(ZH ? "推荐人（如有）：" : "Referred by (if anyone): ");
-      return lines.join("\n");
     }
 
     /* Show one step. dir: 1 forward, -1 back (moves focus and keeps the step in view) */
@@ -412,7 +400,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   requestAnimationFrame(onScroll);   /* after first paint: reading scrollY at load forced an early layout */
 
-  /* ---------- Floating WhatsApp: hide when a big WhatsApp button is on screen ---------- */
+  /* ---------- Floating WhatsApp: hide over the price and the contact buttons ---------- */
   var float = doc.querySelector(".wa-float");
   if (float && "IntersectionObserver" in window) {
     var visible = new Set();
@@ -420,20 +408,19 @@
       entries.forEach(function (en) { en.isIntersecting ? visible.add(en.target) : visible.delete(en.target); });
       float.classList.toggle("is-hidden", visible.size > 0);
     }, { threshold: 0.4 });
-    doc.querySelectorAll(".hero-actions .btn, .contact-copy .btn, .site-footer, .pg").forEach(function (n) { io.observe(n); });
+    doc.querySelectorAll(".contact-copy .btn, .site-footer, .pg").forEach(function (n) { io.observe(n); });
 
-    /* Never sit on top of a price or a call-to-action: watch a strip at the
-       bottom of the screen, as tall as the button, and hide the button
-       while any price row or button is inside that strip. */
+    /* Never sit on top of a call-to-action: watch the bottom right corner,
+       where the button floats, and hide it while another button is there. */
     var under = new Set(), strip;
     function watchStrip() {
       if (strip) strip.disconnect();
       under.clear();
-      var top = Math.max(0, window.innerHeight - 100);
+      var top = Math.max(0, window.innerHeight - 100), left = Math.max(0, window.innerWidth - 90);
       strip = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) { en.isIntersecting ? under.add(en.target) : under.delete(en.target); });
         float.classList.toggle("is-covering", under.size > 0);
-      }, { rootMargin: "-" + top + "px 0px 0px 0px" });
+      }, { rootMargin: "-" + top + "px 0px 0px -" + left + "px" });
       doc.querySelectorAll(".btn").forEach(function (n) { strip.observe(n); });
     }
     watchStrip();

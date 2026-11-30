@@ -34,8 +34,8 @@
   var QUESTIONS = [
     { id: "name", type: "text", required: true, max: 80, msg: "Name",
       en: "What's your name?", zh: "您怎么称呼？",
-      hintEn: "A few short questions about your business. Your answers are saved on this device as you go.",
-      hintZh: "几个关于您生意的简短问题。回答会随时保存在这台设备上。",
+      hintEn: "Fill this in so I can build your free design preview. It takes about 5 minutes, and your answers are saved on this device as you go.",
+      hintZh: "填好这份表格，我就能为您制作免费设计预览。大约需要 5 分钟，回答会随时保存在这台设备上。",
       errEn: "Please type your name, so I know who I'm talking to.", errZh: "请输入您的姓名，让我知道怎么称呼您。",
       autocomplete: "name", capitalize: "words" },
     { id: "business", type: "text", required: true, max: 120, msg: "Business name",
@@ -52,13 +52,22 @@
     { id: "prices", type: "prices", max: 2000, msg: "Prices",
       en: "What do you charge for each service?", zh: "每项服务收费多少？",
       hintEn: "One per line, or tick the box to send a photo instead.", hintZh: "每行一项；也可以勾选下面，改为发照片。",
-      photoEn: "I'll send a photo of my price list", photoZh: "我会发价目表照片" },
+      photoEn: "I will send a photo of my price list in the WhatsApp chat", photoZh: "我会在 WhatsApp 对话里发价目表照片" },
     { id: "logo", type: "radio", msg: "Logo",
       en: "Do you have a logo?", zh: "您有 logo 吗？",
       options: [
         { id: "yes", en: "Yes", zh: "有", msg: "Yes" },
         { id: "no", en: "No", zh: "没有", msg: "No" }
-      ] },
+      ],
+      promise: { key: "sendLogo", when: function () { return answers.logo === "yes"; },
+        en: "I will send my logo in the WhatsApp chat", zh: "我会在 WhatsApp 对话里发送 logo",
+        yesEn: "I'll send it in the chat", yesZh: "我会在对话里发送", msg: "I'll send it in this chat" } },
+    { id: "photos", type: "promise", required: true, msg: "Photos",
+      en: "Photos for your website", zh: "网站要用的照片",
+      hintEn: "Your work, team and shop. You send them in the WhatsApp chat after this form.", hintZh: "作品、团队和店面的照片。填完表格后在 WhatsApp 对话里发送。",
+      promise: { key: "sendPhotos", when: function () { return true; },
+        en: "I will send photos of my work (and my team and shop, if I have them) in the WhatsApp chat", zh: "我会在 WhatsApp 对话里发送作品照片（如有，也发团队和店面照片）",
+        yesEn: "I'll send them in the chat", yesZh: "我会在对话里发送", msg: "I'll send them in this chat" } },
     { id: "extras", type: "checks", msg: "Wants",
       en: "Do you want any of these?", zh: "您需要以下功能吗？",
       hintEn: "Tick any you want.", hintZh: "可多选。",
@@ -85,26 +94,30 @@
   var T = ZH ? {
     count: function (n, t) { return "第 " + n + " 题，共 " + t + " 题"; },
     full: "这个框已经写满了。其余内容请直接在 WhatsApp 对话里发送。",
+    tick: "请先勾选方框再继续。", remindReview: "别忘了在对话里发送：", remindDone: "最后提醒，请在对话里发送：",
+    itemLogo: "您的 logo", itemPhotos: "作品、团队和店面的照片", itemPrices: "价目表照片", price: "您在网站上看到的价格：",
     progress: "进度", next: "下一步", save: "保存并核对", back: "返回", skip: "跳过",
     review: "核对您的回答", reviewHint: "有需要修改的，按“修改”。", edit: "修改", editOf: "修改：", empty: "未填写",
     send: "用 WhatsApp 发送", copy: "复制信息", copied: "已复制。请贴到与杰的 WhatsApp 对话中：",
     copyFail: "无法自动复制。信息已选中，请长按复制。",
-    photos: "记得在对话里发送您的照片：logo、团队、作品、店面。", priceList: "还有您的价目表照片。",
     doneTitle: "快完成了。",
     doneText: "请在 WhatsApp 对话中同时发送您的照片（logo、团队、作品、店面）。资料齐全后我才能开始制作。",
+    doneNoLogo: "请在 WhatsApp 对话中同时发送您的照片（团队、作品、店面）。资料齐全后我才能开始制作。",
     doneHow: "在 WhatsApp 里按“发送”。如果 WhatsApp 没有打开，请再按一次下面的按钮，或复制信息。",
     open: "打开 WhatsApp", yourMsg: "您的信息", long: "信息较长。如果 WhatsApp 里显示不完整，请复制信息再贴上。",
     toReview: "返回我的回答", reset: "重新填写", resetSure: "再按一次清除所有回答"
   } : {
     count: function (n, t) { return n + " of " + t; },
     full: "This box is full, so some text may be missing. Send the rest in the WhatsApp chat.",
+    tick: "Please tick the box to continue.", remindReview: "Don't forget to send these in the chat:", remindDone: "Last reminder, send these in the chat:",
+    itemLogo: "Your logo", itemPhotos: "Photos of your work, team and shop", itemPrices: "The photo of your price list", price: "Price you saw on the website: ",
     progress: "Progress", next: "Next", save: "Save and check answers", back: "Back", skip: "Skip",
     review: "Check your answers", reviewHint: "Tap Edit to change anything.", edit: "Edit", editOf: "Edit: ", empty: "Not answered",
     send: "Send on WhatsApp", copy: "Copy message", copied: "Copied. Paste it into your WhatsApp chat with Jie: ",
     copyFail: "Couldn't copy by itself. The message is selected: press and hold to copy it.",
-    photos: "In the chat, also send your photos: logo, team, work, shop.", priceList: "And the photo of your price list.",
     doneTitle: "Almost done.",
     doneText: "In the WhatsApp chat, also send your photos (logo, team, work, shop). I can't start building until I have everything.",
+    doneNoLogo: "In the WhatsApp chat, also send your photos (team, work, shop). I can't start building until I have everything.",
     doneHow: "Press send in WhatsApp. If WhatsApp didn't open, tap the button below again, or copy the message.",
     open: "Open WhatsApp", yourMsg: "Your message", long: "This is a long message. If it looks cut off in WhatsApp, copy it and paste it there.",
     toReview: "Back to my answers", reset: "Start over", resetSure: "Tap again to clear all answers"
@@ -114,12 +127,17 @@
   function L(o, key) { return o[key ? key + (ZH ? "Zh" : "En") : (ZH ? "zh" : "en")] || ""; }
   function question(id) { return QUESTIONS.filter(function (q) { return q.id === id; })[0]; }
 
-  var TOTAL = QUESTIONS.length;
+  var REF = Number((C.referral || {}).amount) || 0;
+  if (REF) QUESTIONS.forEach(function (q) {
+    if (q.id === "other") { q.hintEn = "Referred by a friend? Add their name here."; q.hintZh = "朋友推荐？请在这里写上朋友的名字。"; }
+  });
+
+  var TOTAL = QUESTIONS.length;   /* the hosting question is the last one */
   var REVIEW = TOTAL, DONE = TOTAL + 1;
 
   /* ---------- Saved answers (storage can be blocked: the form still works) ---------- */
   function blank() {
-    var a = { pricePhoto: false };
+    var a = { pricePhoto: false, sendLogo: false, sendPhotos: false, fromPrice: false, quote: "" };
     QUESTIONS.forEach(function (q) { a[q.id] = q.type === "checks" ? [] : ""; });
     return a;
   }
@@ -134,6 +152,10 @@
         else if (typeof v === "string") answers[q.id] = q.options ? (option(q, v) ? v : "") : v;
       });
       answers.pricePhoto = saved.a.pricePhoto === true;
+      answers.fromPrice = saved.a.fromPrice === true;
+      answers.sendLogo = saved.a.sendLogo === true;
+      answers.sendPhotos = saved.a.sendPhotos === true;
+      if (typeof saved.a.quote === "string") answers.quote = saved.a.quote;
       savedStep = Number(saved.step) || 0;
     }
   } catch (e) {}
@@ -141,6 +163,12 @@
     try { window.localStorage.setItem(KEY, JSON.stringify({ a: answers, step: current })); } catch (e) {}
   }
   function option(q, id) { return (q.options || []).filter(function (o) { return o.id === id; })[0]; }
+  /* Came from "See your price": hosting is already answered, so it isn't asked again
+     (it can still be changed on "Check your answers") */
+  /* A "I will send..." box that applies to this answer and isn't ticked yet */
+  function unmet(q) { return !!q.promise && q.promise.when() && !answers[q.promise.key]; }
+  function incomplete(q) { return unmet(q) || (!!q.required && !answerText(q)); }
+  function total() { return answers.fromPrice && answers.plan ? TOTAL - 1 : TOTAL; }
 
   /* ---------- Helpers ---------- */
   function el(tag, cls, text) {
@@ -180,7 +208,14 @@
   function answerText(q, forMessage) {
     var name = function (o) { return forMessage ? o.msg : L(o); };
     var v = answers[q.id];
-    if (q.type === "radio") { var o = option(q, v); return o ? name(o) : ""; }
+    var pr = q.promise, sent = pr && pr.when() && answers[pr.key];
+    var yes = sent ? (forMessage ? pr.msg : L(pr, "yes")) : "";
+    if (q.type === "promise") return yes;
+    if (q.type === "radio") {
+      var o = option(q, v);
+      if (!o) return "";
+      return name(o) + (yes ? (ZH && !forMessage ? "（" + yes + "）" : " (" + yes + ")") : "");
+    }
     if (q.type === "checks") return q.options.filter(function (o) { return v.indexOf(o.id) > -1; }).map(name).join(", ");
     if (q.type === "prices") {
       var parts = [lines(v)];
@@ -200,6 +235,7 @@
       if (text.indexOf("\n") > -1 || q.id === "services" || q.id === "prices") out.push("", q.msg + ":", text, "");
       else out.push(q.msg + ": " + text);
     });
+    if (answers.quote) out.push("Price on website: " + answers.quote);
     return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
   }
   /* wa.me turns emoji into "\uFFFD" when it forwards the message (checked Nov 2026), so a
@@ -216,7 +252,7 @@
 
   function missingBefore(step) {
     for (var i = 0; i < Math.min(step, TOTAL); i++) {
-      if (QUESTIONS[i].required && !answerText(QUESTIONS[i])) return i;
+      if (incomplete(QUESTIONS[i])) return i;
     }
     return -1;
   }
@@ -225,7 +261,7 @@
   var progress = el("div", "st-progress");
   var count = el("p", "st-count"); count.id = "st-count";
   var bar = el("div", "st-bar"); bar.setAttribute("role", "progressbar"); bar.setAttribute("aria-label", T.progress);
-  bar.setAttribute("aria-valuemin", "1"); bar.setAttribute("aria-valuemax", String(TOTAL));
+  bar.setAttribute("aria-valuemin", "1");
   var fill = el("i"); bar.appendChild(fill);
   progress.appendChild(count); progress.appendChild(bar);
   var stage = el("div");
@@ -250,7 +286,7 @@
   function goBack() {
     var s = state();
     if (s.depth > 0) window.history.back();
-    else go(s.edit ? REVIEW : Math.max(0, current - 1), { replace: true, dir: -1 });
+    else go(s.edit ? REVIEW : current === REVIEW ? total() - 1 : Math.max(0, current - 1), { replace: true, dir: -1 });
   }
   window.addEventListener("popstate", function (e) {
     var s = e.state;
@@ -258,9 +294,12 @@
     render(s.step, s.step < current ? -1 : 1, !!s.edit, true);
   });
 
-  var kept = null;   /* a required answer as it was before "Edit" */
+  var kept = null;   /* a complete answer as it was before "Edit" */
   function render(step, dir, editing, moved) {
-    if (kept && !answerText(question(kept.id))) answers[kept.id] = kept.value;
+    if (kept && incomplete(question(kept.id))) {   /* left half-changed: put it back */
+      answers[kept.id] = kept.value;
+      if (kept.key) answers[kept.key] = kept.tick;
+    }
     kept = null;
     step = Math.max(0, Math.min(DONE, step));
     var miss = missingBefore(step);
@@ -273,12 +312,13 @@
     save();
 
     progress.hidden = step === DONE;
-    var shown = Math.min(step + 1, TOTAL);
-    count.textContent = step === REVIEW ? "" : T.count(shown, TOTAL);
+    var all = total(), shown = Math.min(step + 1, all);
+    bar.setAttribute("aria-valuemax", String(all));
+    count.textContent = step === REVIEW ? "" : T.count(shown, all);
     count.hidden = step === REVIEW;
     bar.setAttribute("aria-valuenow", String(shown));
-    bar.setAttribute("aria-valuetext", step === REVIEW ? T.review : T.count(shown, TOTAL));
-    fill.style.transform = "scaleX(" + (step >= REVIEW ? 1 : shown / TOTAL) + ")";
+    bar.setAttribute("aria-valuetext", step === REVIEW ? T.review : T.count(shown, all));
+    fill.style.transform = "scaleX(" + (step >= REVIEW ? 1 : shown / all) + ")";
 
     var view = step === REVIEW ? reviewScreen() : step === DONE ? doneScreen() : questionScreen(step, editing);
     view.node.classList.add("st-step");
@@ -302,7 +342,10 @@
   /* ---------- A question ---------- */
   function questionScreen(i, editing) {
     var q = QUESTIONS[i];
-    if (editing && q.required && answerText(q)) kept = { id: q.id, value: answers[q.id] };
+    if (editing && (q.required || q.promise) && !incomplete(q)) {
+      var key = q.promise && q.promise.key;
+      kept = { id: q.id, value: answers[q.id], key: key, tick: key ? answers[key] : false };
+    }
     var form = el("form"); form.noValidate = true; form.setAttribute("data-q", q.id);
     var h = heading(L(q));
     h.setAttribute("aria-describedby", "st-count");
@@ -311,12 +354,16 @@
     if (hint) { var p = el("p", "st-hint", hint); p.id = "st-hint"; form.appendChild(p); }
 
     var input = null, error = el("p", "st-error"); error.id = "st-error"; error.setAttribute("role", "alert");
-    var skip = null;
+    var skip = null, tick = null, tickWrap = null;
     var full = el("p", "st-full"); full.setAttribute("role", "status");
     function changed() {
       var isFull = !!input && input.value.length >= q.max;
       if (full.textContent !== (isFull ? T.full : "")) full.textContent = isFull ? T.full : "";
       if (input && input.getAttribute("aria-invalid") && answerText(q)) { input.removeAttribute("aria-invalid"); error.textContent = ""; }
+      if (tick) {
+        tickWrap.hidden = !q.promise.when();
+        if (!unmet(q)) { tick.removeAttribute("aria-invalid"); error.textContent = ""; }
+      }
       /* Skip only shows while the answer is empty, so it can never throw away typing */
       if (skip) skip.style.visibility = answerText(q) ? "hidden" : "";
       save();
@@ -373,6 +420,17 @@
       form.appendChild(set);
     }
 
+    if (q.promise) {
+      tickWrap = el("div");
+      var box1 = el("div", "st-choices");
+      var c1 = choice("checkbox", q.promise.key, "yes", L(q.promise), "", "", answers[q.promise.key], function (c) { answers[q.promise.key] = c.checked; changed(); });
+      tick = c1.querySelector("input");
+      tick.setAttribute("aria-required", "true");
+      tick.setAttribute("aria-describedby", "st-error");
+      box1.appendChild(c1); tickWrap.appendChild(box1); tickWrap.appendChild(error);
+      form.appendChild(tickWrap);
+    }
+
     var actions = el("div", "st-actions");
     var next = el("button", "btn btn-big st-next", editing ? T.save : T.next); next.type = "submit";
     actions.appendChild(next);
@@ -387,13 +445,19 @@
     changed();
 
     function advance(edit) {
-      if (!edit) return go(i + 1);
+      if (!edit) return go(i + 1 < total() ? i + 1 : REVIEW);
       /* came from "Check your answers": go straight back there */
       if (state().depth > 0) window.history.back();
       else go(REVIEW, { replace: true });
     }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (unmet(q)) {
+        error.textContent = T.tick;
+        tick.setAttribute("aria-invalid", "true");
+        tick.focus();
+        return;
+      }
       if (q.required && !answerText(q)) {
         error.textContent = L(q, "err");
         input.setAttribute("aria-invalid", "true");
@@ -493,6 +557,19 @@
     return b;
   }
 
+  /* What they promised to send in the chat */
+  function reminder(lead, intro) {
+    var wrap = el("div", "st-note");
+    if (intro) wrap.appendChild(el("p", "st-done-text", intro));
+    wrap.appendChild(el("p", null, lead));
+    var ul = el("ul");
+    if (answers.logo === "yes") ul.appendChild(el("li", null, T.itemLogo));
+    ul.appendChild(el("li", null, T.itemPhotos));
+    if (answers.pricePhoto) ul.appendChild(el("li", null, T.itemPrices));
+    wrap.appendChild(ul);
+    return wrap;
+  }
+
   /* ---------- Check your answers ---------- */
   function reviewScreen() {
     var node = el("div"); node.setAttribute("data-q", "review");
@@ -513,10 +590,11 @@
       list.appendChild(item);
     });
     node.appendChild(list);
+    if (answers.quote) node.appendChild(el("p", "st-small st-quote", T.price + answers.quote));
 
     var message = buildMessage();
     var send = el("div", "st-send");
-    send.appendChild(el("p", "st-note", T.photos + (answers.pricePhoto ? (ZH ? "" : " ") + T.priceList : "")));
+    send.appendChild(reminder(T.remindReview));
     var wa = waAnchor(T.send, message);
     wa.addEventListener("click", function (e) {
       if (e.defaultPrevented) return;
@@ -548,7 +626,7 @@
     node.appendChild(h);
     var message = buildMessage();
     var send = el("div", "st-send");
-    send.appendChild(el("p", "st-note", T.doneText + (answers.pricePhoto ? (ZH ? "" : " ") + T.priceList : "")));
+    send.appendChild(reminder(T.remindDone, answers.logo === "no" ? T.doneNoLogo : T.doneText));
     send.appendChild(el("p", "st-small", T.doneHow));
     send.appendChild(waAnchor(T.open, message));
     var status = el("p", "st-status"); status.setAttribute("role", "status");
@@ -574,8 +652,18 @@
     if (e.detail && performance.now() - movedAt < 350) { e.preventDefault(); e.stopPropagation(); }
   }, true);
 
-  /* Chinese page: spoken names of the header links */
+  /* Chinese page: the home link's spoken name */
   if (ZH) doc.querySelectorAll("[data-zh-label]").forEach(function (n) { n.setAttribute("aria-label", n.getAttribute("data-zh-label")); });
+
+  /* Arriving from "See your price" (/start/?plan=self): keep that answer and the price shown */
+  var picked = /[?&]plan=([a-z]+)\b/.exec(location.search);
+  if (picked && picked[1] !== "unsure" && option(question("plan"), picked[1])) {
+    answers.plan = picked[1];
+    answers.fromPrice = true;
+    answers.quote = window.SITE_QUOTE ? window.SITE_QUOTE() : "";
+    if (savedStep >= TOTAL - 1) savedStep = REVIEW;
+    try { window.history.replaceState(null, "", location.pathname); } catch (e) {}
+  }
 
   /* Start where they left off (a refresh keeps its place) */
   var s = window.history.state;

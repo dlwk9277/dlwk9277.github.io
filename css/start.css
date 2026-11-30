@@ -97,8 +97,12 @@ input[type="radio"] + .st-card .st-mark { border-radius: 50%; }
 .st-item dd.st-empty { color: var(--muted); font-style: italic; }
 :lang(zh) .st-item dd.st-empty { font-style: normal; }
 .st-item dd.st-edit { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.st-quote { margin-top: 12px; }
 .st-send { display: grid; gap: 10px; margin-top: 24px; }
 .st-note { margin-top: 6px; padding: 14px 16px; border-radius: var(--r-md); background: var(--accent); color: var(--ink); font-weight: 700; line-height: 1.5; }
+.st-note ul { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.st-done-text { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1.5px solid var(--ink); }
+.st-choice input[aria-invalid="true"] + .st-card { border-color: var(--st-error); }
 .st-status { min-height: 1.6em; font-weight: 700; line-height: 1.5; }
 .st-status:empty { min-height: 0; }
 .st-small { color: var(--muted); font-size: .92rem; line-height: 1.5; }

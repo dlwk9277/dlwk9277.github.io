@@ -57,13 +57,13 @@
       }
     })(document);
   </script>
-  <link rel="stylesheet" href="css/style.css?v=20261130d">
+  <link rel="stylesheet" href="css/style.css?v=20261201a">
 
   <!-- Settings first (prices, WhatsApp, Pixel ID), then site behaviour -->
-  <script src="js/config.js?v=20261130d" defer></script>
-  <script src="js/i18n.js?v=20261130d" defer></script>
+  <script src="js/config.js?v=20261201a" defer></script>
+  <script src="js/i18n.js?v=20261201a" defer></script>
   <script src="js/intro.js?v=20261128b" defer></script>
-  <script src="js/site.js?v=20261130d" defer></script>
+  <script src="js/site.js?v=20261201a" defer></script>
 
   <script type="application/ld+json">
   {
@@ -119,10 +119,7 @@
           <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
           <button type="button" data-lang="zh" lang="zh" aria-pressed="false">中文</button>
         </div>
-        <a class="btn btn-small" aria-label="WhatsApp Jie" data-wa="general" href="https://wa.me/6592778104" target="_blank" rel="noopener">
-          <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-          <span>WhatsApp</span>
-        </a>
+        <a class="btn btn-small head-cta" href="start/"><span data-zh="免费预览">Free preview</span></a>
       </div>
     </header>
   </div>
@@ -143,7 +140,7 @@
         </ul>
         <div class="intro-foot">
           <div class="intro-actions">
-            <a class="btn btn-small" data-wa="hero" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp Jie</span></a>
+            <a class="btn btn-small" href="start/"><span data-zh="获取免费设计预览">Get my free preview</span></a>
             <a class="intro-skip" href="#top">Skip</a>
           </div>
           <div class="intro-cue">
@@ -164,10 +161,7 @@
           <h1 class="hero-title" data-split><span class="mark" data-mark>More enquiries</span> for your business.</h1>
           <p class="hero-sub" data-load="2">Websites for Singapore businesses, from aircon and plumbing to renovation, with your prices and WhatsApp one tap away. <strong>Live in 3 working days after I get all the necessary info. Free to self-host.</strong></p>
           <div class="hero-actions" data-load="3">
-            <a class="btn btn-big" data-wa="hero" href="https://wa.me/6592778104" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-              <span>WhatsApp Jie</span>
-            </a>
+            <a class="btn btn-big" href="start/"><span data-zh="获取免费设计预览">Get my free preview</span></a>
             <a class="btn-ghost" href="#calculator">See your price</a>
           </div>
           <ul class="hero-terms" data-load="4">
@@ -244,12 +238,6 @@
             <p><a href="https://wa.me/6592778104" target="_blank" rel="noopener">WhatsApp +65 9277 8104 for a price</a></p>
           </div>
         </noscript>
-        <!-- Tools are not part of the package: quoted one by one -->
-        <div class="pg-ask">
-          <h3 data-zh="需要员工工具或聊天机器人？">Need a staff tool or chatbot?</h3>
-          <p data-zh="工作排班、员工请假、考勤打卡、报销和佣金，或网站聊天机器人。告诉我您的需要，我会在 WhatsApp 上给您建议方案、价格、月费和日期。这些工具由我托管和管理。">Job roster, leave tracker, clock-in, claims and commission, or a website chatbot. Tell me what you need and I'll suggest a solution on WhatsApp, with the price, monthly fee and date. I host and manage these for you.</p>
-          <a class="btn btn-dark" data-wa="tools" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="WhatsApp 问报价">WhatsApp me for a quote</span></a>
-        </div>
       </div>
     </section>
 
@@ -301,7 +289,7 @@
       <div class="wrap">
         <h2 class="section-title" id="how-title">How it works</h2>
         <ol class="how-steps" data-stagger>
-          <li data-reveal><b>WhatsApp me</b><span>Tell me what you do.</span></li>
+          <li data-reveal><b>Fill in the form</b><span>Tell me about your business. About 5 minutes.</span></li>
           <li data-reveal><b>See a free preview</b><span>Your homepage, before you pay.</span></li>
           <li data-reveal><b>Pay 50%, I build</b><span>2 rounds of changes included. An extra round is S$100.</span></li>
           <li data-reveal><b>Live in 3 working days</b><span>After I get all the necessary info. Pay the other 50%. You own it.</span></li>
@@ -352,6 +340,17 @@
             <summary data-zh="推荐朋友怎么算？">How does refer a friend work?</summary>
             <div class="faq-a"><p data-zh="推荐朋友购买网站套餐：朋友减 S$100，朋友付清全款后，我用 PayNow 转 S$100 给您。朋友需在付订金前告诉我您的名字。可与任何特惠叠加。只适用于网站套餐，不包括月费。每个订单限一次推荐优惠，推荐人数不限，不能推荐自己的生意。">Refer a friend who buys a website package: they get S$100 off, and I send you S$100 by PayNow after they pay in full. Your friend gives me your name before paying the deposit. It stacks with any sale. It covers website packages only, not monthly fees. One referral discount per order, no limit on how many friends you refer, and you can't refer your own business.</p></div>
           </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools are not part of the package: quoted one by one, on WhatsApp -->
+    <section class="ask-sec" aria-label="Staff tools and chatbots">
+      <div class="wrap">
+        <div class="pg-ask">
+          <h2 data-zh="需要员工工具或聊天机器人？">Need a staff tool or chatbot?</h2>
+          <p data-zh="工作排班、员工请假、考勤打卡、报销和佣金，或网站聊天机器人。告诉我您的需要，我会在 WhatsApp 上给您建议方案、价格、月费和日期。这些工具由我托管和管理。">Job roster, leave tracker, clock-in, claims and commission, or a website chatbot. Tell me what you need and I'll suggest a solution on WhatsApp, with the price, monthly fee and date. I host and manage these for you.</p>
+          <a class="btn btn-dark" data-wa="tools" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="WhatsApp 问报价">WhatsApp me for a quote</span></a>
         </div>
       </div>
     </section>

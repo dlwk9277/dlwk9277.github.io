@@ -326,11 +326,11 @@ a { color: inherit; }
 .pg-noscript { display: grid; gap: 10px; max-width: 640px; color: var(--muted); }
 .pg-noscript b { color: var(--text); }
 .pg-noscript a { color: var(--accent-2); font-weight: 700; }
-/* Tools, quoted on WhatsApp: a quiet block under the price */
-.pg-ask { display: grid; justify-items: start; gap: 10px; width: 100%; max-width: 640px; margin-top: 12px; padding-top: 22px; border-top: 1px solid var(--line-2); }
-.pg-ask h3 { font-size: 1.2rem; line-height: 1.25; }
+/* Tools, quoted on WhatsApp: a quiet block above "Talk to Jie" */
+.ask-sec { padding: 0 0 var(--section-y); }
+.pg-ask { display: grid; justify-items: start; gap: 10px; width: 100%; max-width: 640px; padding-top: 22px; border-top: 1px solid var(--line-2); }
+.pg-ask h2 { font-size: 1.2rem; line-height: 1.25; }
 .pg-ask p { color: var(--muted); font-size: .95rem; line-height: 1.5; max-width: 60ch; }
-@media (min-width: 980px) { .pg-ask { grid-column: 2; } }
 /* each step slides in from the side you're heading to */
 .motion .pg-step.is-fwd { animation: pg-fwd .34s var(--ease-out) both; }
 .motion .pg-step.is-back { animation: pg-back .34s var(--ease-out) both; }
@@ -476,7 +476,6 @@ a { color: inherit; }
   border: 2px solid var(--text); opacity: 0; pointer-events: none;
 }
 .wa-float.is-hidden, .wa-float.is-covering { opacity: 0; transform: scale(.6); pointer-events: none; }
-@media (min-width: 1100px) { .wa-float { display: none; } }
 
 /* ---------- Privacy page ---------- */
 .page { padding: 56px 0 88px; }
@@ -553,7 +552,8 @@ a { color: inherit; }
   .lang button { min-width: 40px; padding: 0 9px; }
   .header-inner .btn-small { padding: 8px 12px; gap: 6px; }
 }
-@media (max-width: 410px) { .header-inner .btn-small span { display: none; } .header-inner .btn-small { padding: 8px 12px; } }
+@media (max-width: 410px) { .header-inner .btn-small:not(.head-cta) span { display: none; } .header-inner .btn-small { padding: 8px 12px; } }
+.head-cta { white-space: nowrap; }
 
 /* ---------- Aircon / plumber pages ---------- */
 .vp-hero .hero-grid { grid-template-columns: 1fr; }

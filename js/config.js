@@ -25,11 +25,8 @@ window.SITE_CONFIG = {
      Write them normally; the site handles the link encoding for you.  */
   whatsappMessages: {
     general:  "Hi Jie, I saw your website. I'm interested in a website for my business.",
-    hero:     "Hi Jie, I saw your website. I'm interested in a website for my business.",
-    packages: "Hi Jie, I saw your packages. Can you help me choose the right one for my business?",
     contact:  "Hi Jie, I saw your website. I'd like to chat about a website for my business.",
     floating: "Hi Jie, I saw your website. I'm interested in a website for my business.",
-    preview:  "Hi Jie, I'd like a free design preview for my business.",
     tools:    "Hi Jie, I'd like a quote for a tool for my business. What I need: "
   },
 
@@ -117,11 +114,7 @@ window.SITE_CONFIG = {
       { text: "Booking form that sends to WhatsApp",            textZh: "发送到 WhatsApp 的预约表单" },
       { text: "Photo gallery, Google Maps and Google SEO",      textZh: "照片库、谷歌地图和谷歌搜索优化" },
       { text: "2 change rounds (an extra round is S${rounds})", textZh: "2 轮修改（额外一轮 S${rounds}）" }
-    ],
-
-    /* First line of the WhatsApp message the visitor sends you */
-    greeting: "Hi Jie, I used the price guide on your website.",
-    greetingZh: "您好杰，我用了您网站上的价格指南。"
+    ]
   },
 
   /* Monthly plans, for reference (the calculator reads calculator.plans above; the FAQ text in
