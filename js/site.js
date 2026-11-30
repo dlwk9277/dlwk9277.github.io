@@ -383,7 +383,8 @@
 
   /* ---------- Meta Pixel (only loads with a real ID) ---------- */
   var pixelId = String(C.metaPixelId || "").trim();
-  var pixelOn = /^\d{6,20}$/.test(pixelId);
+  /* never on /start/: its WhatsApp link carries the client's answers */
+  var pixelOn = /^\d{6,20}$/.test(pixelId) && doc.body.getAttribute("data-page") !== "start";
   if (pixelOn) {
     /* Standard Meta Pixel base code */
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?

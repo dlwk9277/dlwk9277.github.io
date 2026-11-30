@@ -15,6 +15,7 @@ window.SITE_CONFIG = {
      If you CHANGE your number, also replace 6592778104 / +65 9277 8104 in:
        - index.html  (the links' fallback addresses, and "telephone" +
                       "url" in the JSON-LD block near the top)
+       - start/index.html (the intake form's links)
        - privacy.html (fallback link)
        - 404.html     (its WhatsApp link)
      Tip: use your editor's "Find and replace" for 6592778104.        */

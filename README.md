@@ -7,6 +7,7 @@ Plain HTML, CSS and JavaScript. There's no build step: what's in this folder is 
 ```
 index.html        The main page (all sections)
 privacy.html      Privacy notice (Meta Pixel + WhatsApp)
+start/            Client intake form: jiebuilds.com/start (see "Intake form" below)
 connect-domain/   Setup guide for clients (see "Setup guide" below)
 404.html          "Page not found" page
 js/config.js      ← YOUR SETTINGS: WhatsApp, prices, Instagram, Pixel, portfolio
@@ -89,7 +90,7 @@ All in `js/config.js`:
 - **Price:** one package, **Website**, in the `packages` list. `price` is the sale price and `oldPrice` is the full price. Type plain numbers with no `S$` and no commas.
 - **"See your price":** the `calculator` block. `plans` are the three answers to "after launch" (Self-host S$0, Hosting S$50/month, Full care S$150/month; nothing is picked for the visitor); `included` is the list on the result; `extraRoundPrice` is the price of a third change round. Every text has an English field and a Chinese field ending in `Zh`. The `hosting` block holds the extra-edit price (S$50) and repeats the other numbers for reference.
 - **Other WhatsApp messages:** the `whatsappMessages` block. `hero` is the top button, `contact` is the bottom section, and `floating` is the round phone button. Write them normally; the site handles the link encoding.
-- **WhatsApp number:** `whatsappNumber: "6592778104"`, as country code + number, digits only. This updates every button and the number shown on the page. If you ever change it, also find-and-replace `6592778104` and `+65 9277 8104` in `index.html`, `privacy.html` and `404.html` (fallback links and Google's business details). The comment in `config.js` lists the exact spots.
+- **WhatsApp number:** `whatsappNumber: "6592778104"`, as country code + number, digits only. This updates every button and the number shown on the page. If you ever change it, also find-and-replace `6592778104` and `+65 9277 8104` in `index.html`, `privacy.html`, `404.html` and `start/index.html` (fallback links and Google's business details). The comment in `config.js` lists the exact spots.
 
 > If you change a price or a promise, also update the text copies: the `<meta name="description">` line and `priceRange` / `lowPrice` / `highPrice` near the top of the home, aircon and plumber pages; the `S$500 to S$700` range there and in `js/i18n.js`; the `<noscript>` block under "See your price" on those three pages; the FAQ answers (English in the pages, 中文 in `js/i18n.js` and `data-zh`); and the "how it works" steps. The share image `assets/og-image.png` also shows the range; its source is kept outside this repo (`~/sites/brand/og/`), so ask for a re-render. After changing the image, bump `?v=` on the `og:image` and `twitter:image` lines so WhatsApp and Facebook fetch the new one.
 
@@ -196,6 +197,15 @@ One swipe (or scroll, tap or arrow key) turns a 3D phone to face you, three exam
 - **Turn it off:** in `index.html`, delete the line `h.classList.add("intro", "intro-playing");`.
 - **Who doesn't see it:** reduced motion, data saver, screens under 600 px tall, links to a section (such as `/#work`), going Back to the page, or no JavaScript. They get the normal page.
 - **Change the phone's shape or wallpaper:** edit `~/sites/models/jiebuilds-phone/src/index.js`, run `sh build.sh` there, then `node poster.js` to redo the still picture.
+
+## Intake form (`/start/`)
+
+Send clients **https://jiebuilds.com/start**. One question per screen, then "Check your answers", then **Send on WhatsApp** (to `whatsappNumber` in `js/config.js`) with **Copy message** as a backup. It uses a `wa.me` link, except when the answers contain emoji (`wa.me` damages them), when it uses `api.whatsapp.com/send`. The client still has to press send, and send their photos in the chat.
+
+- **Questions:** the `QUESTIONS` list at the top of `js/start.js`, English and Chinese side by side. `msg` is the label in the WhatsApp message. The last question (hosting) takes its plans and prices from `calculator.plans` in `js/config.js`.
+- **Styles:** `css/start.css`. After changing either file, bump its `?v=` in `start/index.html`.
+- **Saved answers:** kept only in the visitor's browser (nothing goes to a server). "Start over" clears them.
+- The page is hidden from Google (`noindex`) and linked from the footers as "Start your website".
 
 ## Setup guide (`/connect-domain/`)
 
