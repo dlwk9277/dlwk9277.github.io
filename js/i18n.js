@@ -48,7 +48,7 @@
   var PAGE = doc.body.getAttribute("data-page");   /* set on the aircon / plumber pages: they carry their own Chinese in data-zh */
   if (PAGE && window.PAGE_ZH) { doc.title = window.PAGE_ZH.title; A('meta[name="description"]', "content", window.PAGE_ZH.desc); }
   if (!PAGE) doc.title = "新加坡企业网站设计 | 杰 Builds";
-  if (!PAGE) A('meta[name="description"]', "content", "为新加坡各行各业的生意制作网站，从冷气到装修。资料齐全后 3 个工作天上线，可免费自行托管，S$500 至 S$700。付款前先看免费设计预览。");
+  if (!PAGE) A('meta[name="description"]', "content", "为新加坡各行各业的生意制作网站，从冷气到装修。资料齐全后 3 个工作天上线，可免费自行托管，S$280 至 S$500。付款前先看免费设计预览。");
   Tn(".skip-link", "跳到内容");
   var hp = $(".hero-proof-text"); if (hp) hp.textContent = "我的作品";
   ["价格", "流程", "常见问题"].forEach(function (t, i) { Tn(".site-nav a", t, i); });
@@ -99,7 +99,7 @@
   }
   Tn("#how-title", "流程");
   [["填写表格", "告诉我您的生意，大约 5 分钟。"], ["免费预览", "付款前，先看您的首页。"],
-   ["付 50%，我来制作", "包含 2 轮修改，额外一轮 S$100。"], ["3 个工作天上线", "从收齐所需资料起算。付清另外 50%。网站归您所有。"]]
+   ["付 50%，我来制作", "包含 2 轮修改，额外一轮 S$50。"], ["3 个工作天上线", "从收齐所需资料起算。付清另外 50%。网站归您所有。"]]
     .forEach(function (p, i) { var li = $$(".how-steps li")[i]; if (li) { li.querySelector("b").textContent = p[0]; li.querySelector("span").textContent = p[1]; } });
 
   Tn("#faq-title", "常见问题");
@@ -108,7 +108,7 @@
    ["怎么付款？", "用 PayNow。看过免费预览并确认后付 50%，网站完成、您满意后再付 50%。没有隐藏费用。"],
    ["网站归我所有吗？", "是的。付清尾款后，网站和所有文件都归您所有，以后也可以找别人接手。"],
    ["什么是免费的？托管和域名呢？", "网站归您所有，您可以按我的设置指南免费自行托管。代管是可选的：托管 每月 S$50（托管、SSL、基本备份，不含修改），或全面维护 每月 S$150（托管、更新、支持，每月含 2 次修改，全部由我处理）。您自己的域名，例如 yourbusiness.sg，也是可选的：每年约 S$20 到 S$60，用您的名字购买。我会帮您选择并连接。"],
-   ["以后需要修改怎么办？", "全面维护（每月 S$150）每月含 2 次修改：文字、照片或价格。无论哪个方案，额外修改每次 S$50；托管方案（每月 S$50）不含修改。上线前包含 2 轮修改，额外一轮 S$100。或者直接 WhatsApp 我，动手前我会先为这一项修改报价。"]]
+   ["以后需要修改怎么办？", "全面维护（每月 S$150）每月含 2 次修改：文字、照片或价格。无论哪个方案，额外修改每次 S$50；托管方案（每月 S$50）不含修改。上线前包含 2 轮修改，额外一轮 S$50。或者直接 WhatsApp 我，动手前我会先为这一项修改报价。"]]
     .forEach(function (p, i) { var d = $$(".faq-list details")[i]; if (d) { d.querySelector("summary").textContent = p[0]; d.querySelector(".faq-a p").textContent = p[1]; } });
 
   Tn("#contact-title", "联系杰");

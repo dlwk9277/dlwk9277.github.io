@@ -45,7 +45,7 @@ window.SITE_CONFIG = {
      Stacks with any sale. 0 hides the banner strip and the calculator note.
      The terms are in the FAQ (index.html and the aircon / plumber pages):
      update them there if the amount or rules change.                    */
-  referral: { amount: 100 },
+  referral: { amount: 30 },
 
   /* ---------- SALE CALENDAR ---------------------------------------------
      The discount is shown as the current Singapore sale, picked by date
@@ -88,13 +88,13 @@ window.SITE_CONFIG = {
      - If you change a price or a promise, also update the text copies listed
        in README.md section 4 (FAQ, search descriptions, share image).      */
   packages: [
-    { id: "web", name: "Website", price: 500, oldPrice: 700 }
+    { id: "web", name: "Website", price: 280, oldPrice: 500 }
   ],
 
   /* The visitor answers one question (what happens after launch) and sees the
      price. Every text has an English field and a Chinese field ending in "Zh". */
   calculator: {
-    extraRoundPrice: 100,     /* 2 change rounds are included; the price of one more */
+    extraRoundPrice: 50,      /* 2 change rounds are included; the price of one more */
 
     /* The question: after launch. monthly = S$ per month. */
     plans: [
