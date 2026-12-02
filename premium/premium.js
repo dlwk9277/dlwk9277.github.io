@@ -53,7 +53,7 @@
     remember(lang);
   });
 
-  /* ---------- the film: loops the whole time. Still picture only when "reduce motion" or data saver is on.
+  /* ---------- the film: loops the whole time, also with "reduce motion" or data saver on.
      If the phone refuses to play video (iPhone Low Power Mode), the same loop is drawn from frames. ---------- */
   var film = doc.getElementById("film"), wrap = doc.getElementById("film-wrap");
   var FPS = 15, SIZE = 480, canvasOn = false;
