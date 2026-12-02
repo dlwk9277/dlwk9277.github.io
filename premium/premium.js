@@ -58,6 +58,15 @@
   var film = doc.getElementById("film"), wrap = doc.getElementById("film-wrap");
   var FPS = 15, SIZE = 480, canvasOn = false;
 
+  function decode(blob) {
+    if (window.createImageBitmap) return createImageBitmap(blob);
+    return new Promise(function (yes, no) {
+      var img = new Image(), url = URL.createObjectURL(blob);
+      img.onload = function () { URL.revokeObjectURL(url); yes(img); };
+      img.onerror = no; img.src = url;
+    });
+  }
+
   function frameFilm() {
     if (canvasOn) return; canvasOn = true;
     fetch("/premium/video/loop-frames.bin")
@@ -70,7 +79,7 @@
         function need(k) {
           k = k % n;
           if (asked[k]) return;
-          asked[k] = createImageBitmap(list[k]).then(function (b) { got[k] = b; });
+          asked[k] = decode(list[k]).then(function (b) { got[k] = b; });
         }
         function tick(now) {
           var idx = Math.floor(((now - t0) / 1000) * FPS) % n, k;
@@ -88,21 +97,17 @@
   }
 
   if (film) {
-    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var lean = navigator.connection && navigator.connection.saveData;
-    if (calm || lean) {
-      film.removeAttribute("autoplay"); film.pause();
-    } else {
-      var going = false;
-      film.muted = true; film.loop = true;
-      film.addEventListener("playing", function () { going = true; });
-      var tryPlay = function () { var p = film.play(); if (p && p.catch) p.catch(function () { if (!going) frameFilm(); }); };
-      tryPlay();
-      /* if the system pauses it (power saving), start it again; if it never starts, draw the frames */
-      film.addEventListener("pause", function () { if (!canvasOn) setTimeout(function () { if (film.paused && !canvasOn) tryPlay(); }, 400); });
-      doc.addEventListener("visibilitychange", function () { if (!doc.hidden && !canvasOn && film.paused) tryPlay(); });
-      setTimeout(function () { if (!going && !canvasOn) frameFilm(); }, 1800);
-    }
+    /* The film plays for everyone, also with "Reduce motion" or data saver on (Jie's rule: it always loops).
+       It is a slow, dark, gentle loop; the text animation on the first screen still respects "Reduce motion". */
+    var going = false;
+    film.muted = true; film.loop = true;
+    film.addEventListener("playing", function () { going = true; });
+    var tryPlay = function () { var p = film.play(); if (p && p.catch) p.catch(function () { if (!going) frameFilm(); }); };
+    tryPlay();
+    /* if the system pauses it (power saving), start it again; if it never starts, draw the frames */
+    film.addEventListener("pause", function () { if (!canvasOn) setTimeout(function () { if (film.paused && !canvasOn) tryPlay(); }, 400); });
+    doc.addEventListener("visibilitychange", function () { if (!doc.hidden && !canvasOn && film.paused) tryPlay(); });
+    setTimeout(function () { if (!going && !canvasOn) frameFilm(); }, 1800);
   }
 
   /* ---------- floating WhatsApp button: shows once the first screen's button has scrolled away ---------- */
