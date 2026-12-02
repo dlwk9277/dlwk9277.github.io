@@ -220,3 +220,16 @@ For clients who host their own site: a GitHub account, GitHub Pages, then a Name
 - **Video:** `assets/guide/video-en.mp4` and `video-zh.mp4`. Chapter start times are in `steps.js` (`parts`).
 - The pictures and video use `jiebuilds` and `jiebuilds.com` as an example account and domain.
 - **Check now and then** that GitHub's and Namecheap's button names, and GitHub's [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), have not changed. Those limits say Pages is not meant for running an online business or shop.
+
+## Premium page (`/premium/`)
+
+The premium tier for construction, lift and other high-value companies: a custom intro video plus an interactive 3D scene, from S$3,000. **https://jiebuilds.com/premium/**. It is not linked from the home page yet (the home page shows the S$280 / S$500 website). To link it, add one link in the footer of `index.html`.
+
+- **Own files only:** `premium/index.html`, `premium/premium.css`, `premium/premium.js`, `premium/config.js`. It never loads `css/style.css`, `js/config.js` or `js/site.js`, so the sale banner, the calculator and the basic prices cannot appear here. Do not add them.
+- **Price and words:** written in `premium/index.html` (search for `S$3,000`; it also sits in the description, the share-preview lines and the JSON-LD block near the top). Chinese is the `data-zh` attribute on each element. Have a Chinese speaker proof it. After changing text or prices also check the share image `premium/img/share.jpg` (1200x630) and change `?v=` in the two `og:image` links.
+- **WhatsApp:** number and the two pre-filled messages (English, 中文) are in `premium/config.js`. The floating button appears once the first screen's button has scrolled away.
+- **Film:** `premium/video/blob-loop.mp4` (11.6 s, no sound, loops, plays at normal speed with about half a second of rest at the join) and `blob-poster.jpg` (first frame, shown while it loads and when "reduce motion" or data saver is on). It pauses when off screen. Its black is `#0a0b04`, the page's black, so the edges disappear. To swap the film keep the same file names and, if the background colour differs, change `--black` in `premium.css`.
+- **Showcase:** the Eletec concept demo at `/eletec-lift-preview/` (made by the studio agent, lives in its own repo). The card says "Concept demo" and that the demo has no intro video. Its picture is `premium/img/eletec-concept.webp`.
+- **Industries list:** the "Who it's for" section lists ideas for what a 3D scene could show, not past projects. Add real clients only when they exist and agree.
+- **Never** add invented clients, numbers or testimonials, a sale banner, a discount, a referral offer or the basic package price to this page.
+- **Check after changes:** open it at 375 px wide, in 中文 (`?lang=zh`), with "reduce motion" on, and tap both WhatsApp buttons.
