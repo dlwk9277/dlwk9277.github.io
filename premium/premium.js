@@ -5,7 +5,7 @@
   var doc = document, root = doc.documentElement;
   var cfg = window.PREMIUM_CONFIG || { whatsappNumber: "6592778104", whatsappMessages: { en: "", zh: "" } };
   var zhTitle = "高端网站：定制视频与 3D | Jie Builds";
-  var zhDesc = "为您的公司定制开场视频和可互动的 3D 场景。适合新加坡的建筑、电梯及其他高价值行业公司。S$3,000 起。";
+  var zhDesc = "为您的公司定制开场视频和可互动的 3D 场景。适合新加坡的建筑、电梯及其他高价值行业公司。S$2,000 起。";
   var enTitle = doc.title;
   var descTag = doc.querySelector('meta[name="description"]');
   var enDesc = descTag ? descTag.getAttribute("content") : "";
@@ -53,24 +53,55 @@
     remember(lang);
   });
 
-  /* ---------- the film: still picture when motion is off or data saver is on; paused when off screen ---------- */
-  var film = doc.getElementById("film");
+  /* ---------- the film: loops the whole time. Still picture only when "reduce motion" or data saver is on.
+     If the phone refuses to play video (iPhone Low Power Mode), the same loop is drawn from frames. ---------- */
+  var film = doc.getElementById("film"), wrap = doc.getElementById("film-wrap");
+  var FPS = 15, SIZE = 480, canvasOn = false;
+
+  function frameFilm() {
+    if (canvasOn) return; canvasOn = true;
+    fetch("/premium/video/loop-frames.bin")
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(function (buf) {
+        var head = new DataView(buf), n = head.getUint32(0, true), at = 4 + 4 * n, list = [], i, size;
+        for (i = 0; i < n; i++) { size = head.getUint32(4 + 4 * i, true); list.push(new Blob([new Uint8Array(buf, at, size)], { type: "image/webp" })); at += size; }
+        var canvas = doc.createElement("canvas"); canvas.width = SIZE; canvas.height = SIZE;
+        var g = canvas.getContext("2d"), got = {}, asked = {}, shown = -1, t0 = performance.now(), AHEAD = 8;
+        function need(k) {
+          k = k % n;
+          if (asked[k]) return;
+          asked[k] = createImageBitmap(list[k]).then(function (b) { got[k] = b; });
+        }
+        function tick(now) {
+          var idx = Math.floor(((now - t0) / 1000) * FPS) % n, k;
+          for (k = 0; k < AHEAD; k++) need(idx + k);
+          if (got[idx] && idx !== shown) {
+            g.drawImage(got[idx], 0, 0, SIZE, SIZE); shown = idx;
+            for (k in got) { var d = (idx - +k + n) % n; if (d > 3 && d < n - AHEAD - 1) { if (got[k].close) got[k].close(); delete got[k]; delete asked[k]; } }
+          }
+          requestAnimationFrame(tick);
+        }
+        need(0);
+        asked[0].then(function () { wrap.replaceChild(canvas, film); requestAnimationFrame(tick); });
+      })
+      .catch(function () { canvasOn = false; });
+  }
+
   if (film) {
     var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     var lean = navigator.connection && navigator.connection.saveData;
     if (calm || lean) {
       film.removeAttribute("autoplay"); film.pause();
     } else {
-      film.muted = true;
-      var go = film.play && film.play(); if (go && go.catch) go.catch(function () {});
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (es) {
-          es.forEach(function (en) {
-            if (en.isIntersecting) { var p = film.play(); if (p && p.catch) p.catch(function () {}); }
-            else film.pause();
-          });
-        }, { threshold: 0.05 }).observe(film);
-      }
+      var going = false;
+      film.muted = true; film.loop = true;
+      film.addEventListener("playing", function () { going = true; });
+      var tryPlay = function () { var p = film.play(); if (p && p.catch) p.catch(function () { if (!going) frameFilm(); }); };
+      tryPlay();
+      /* if the system pauses it (power saving), start it again; if it never starts, draw the frames */
+      film.addEventListener("pause", function () { if (!canvasOn) setTimeout(function () { if (film.paused && !canvasOn) tryPlay(); }, 400); });
+      doc.addEventListener("visibilitychange", function () { if (!doc.hidden && !canvasOn && film.paused) tryPlay(); });
+      setTimeout(function () { if (!going && !canvasOn) frameFilm(); }, 1800);
     }
   }
 

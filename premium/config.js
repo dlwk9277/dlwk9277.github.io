@@ -2,7 +2,7 @@
    PREMIUM PAGE SETTINGS (jiebuilds.com/premium/)
    ---------------------------------------------------------------------
    Only the WhatsApp details live here. The price and the package text are
-   written in premium/index.html (search for "S$3,000" and change it in
+   written in premium/index.html (search for "S$2,000" and change it in
    index.html, and in the description lines at the top of that file).
    This page has no sale banner and never shows the basic website price.
    Keep the quotes "" and the commas.
