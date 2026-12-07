@@ -228,7 +228,8 @@ The premium tier: a 3D website for construction, lift and engineering companies,
 - **`premium/` holds built files only. Do not edit them here.** The source belongs to the studio agent:
   studio's `jiebuilds-premium` project (`app/`) (words and price in `src/copy.js`). Studio builds it and copies the
   result into `premium/`.
-- **The two pages link to each other:** the home page has a "Premium" menu link, a short section under the prices and a
-  footer link; the premium page has "Standard websites" links back here. Both share the EN / 中文 choice.
+- **Standard | Premium switch:** at the top of both pages. On the home page it is the `<nav class="tier">` in
+  `index.html`, styled in `css/style.css` (`.tier`; below 1100 px it sits on its own header row, which is why
+  `<html>` has `class="has-tier"`). Both pages share the EN / 中文 choice.
 - `premium/classic.html` is the plain (no 3D) version of the premium page.
 - Never add invented clients, numbers or testimonials, or the basic package price, to the premium page.

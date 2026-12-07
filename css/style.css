@@ -555,6 +555,20 @@ a { color: inherit; }
 @media (max-width: 410px) { .header-inner .btn-small:not(.head-cta) span { display: none; } .header-inner .btn-small { padding: 8px 12px; } }
 .head-cta { white-space: nowrap; }
 
+/* ---------- Standard | Premium switch (home page): same look as the EN / 中文 switch ---------- */
+.tier { display: inline-flex; flex: none; padding: 2px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--bg-2); }
+.tier a { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; min-width: 96px; padding: 0 14px; border-radius: 999px; color: var(--muted); font-weight: 700; font-size: .86rem; text-decoration: none; white-space: nowrap; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.tier a:hover { color: var(--text); }
+.tier a[aria-current] { background: var(--accent); color: var(--ink); }
+/* narrower screens: the switch gets its own row under the logo, so the header is one row taller */
+@media (max-width: 1099px) {
+  html.has-tier { --head-h: 104px; scroll-padding-top: 156px; }
+  @media (min-width: 720px) { html.has-tier { --head-h: 116px; } }
+  .has-tier .header-inner { flex-wrap: wrap; align-content: center; row-gap: 0; }
+  .has-tier .header-inner::after { content: ""; order: 4; flex-basis: 100%; height: 0; }   /* forces the switch onto its own row */
+  .has-tier .tier { order: 5; margin: 6px auto 0; }
+}
+
 /* ---------- Aircon / plumber pages ---------- */
 .vp-hero .hero-grid { grid-template-columns: 1fr; }
 .vp-hero .hero-copy { max-width: 46rem; }

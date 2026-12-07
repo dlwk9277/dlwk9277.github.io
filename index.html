@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-SG">
+<html lang="en-SG" class="has-tier">
 <head>
   <meta charset="utf-8">
   <meta name="google-site-verification" content="2xer0mkSP5VUdhM2R_G-a2jgA3SitdXtqtMEsazaQb0" />
@@ -57,7 +57,7 @@
       }
     })(document);
   </script>
-  <link rel="stylesheet" href="css/style.css?v=20261201a">
+  <link rel="stylesheet" href="css/style.css?v=20261207a">
 
   <!-- Settings first (prices, WhatsApp, Pixel ID), then site behaviour -->
   <script src="js/config.js?v=20261201a" defer></script>
@@ -110,11 +110,12 @@
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="wordmark" href="#top" aria-label="Jie Builds, back to top"><img src="assets/logo.svg" alt="" width="26" height="42"></a>
+        <!-- Standard | Premium switch (premium/ is built by studio) -->
+        <nav class="tier" aria-label="Website type"><a href="#top" aria-current="page" data-zh="普通版">Standard</a><a href="premium/" data-zh="高端版">Premium</a></nav>
         <nav class="site-nav" aria-label="Main">
           <a href="#calculator">Prices</a>
           <a href="#how">How it works</a>
           <a href="#faq">FAQ</a>
-          <a href="premium/" data-zh="高端版">Premium</a>
         </nav>
         <div class="lang" role="group" aria-label="Language / 语言">
           <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
@@ -239,17 +240,6 @@
             <p><a href="https://wa.me/6592778104" target="_blank" rel="noopener">WhatsApp +65 9277 8104 for a price</a></p>
           </div>
         </noscript>
-      </div>
-    </section>
-
-    <!-- Premium: the 3D websites for construction, lift and engineering firms (premium/, built by studio) -->
-    <section class="ask-sec" aria-label="Premium 3D websites">
-      <div class="wrap">
-        <div class="pg-ask">
-          <h2 data-zh="建筑、电梯或工程公司？">Construction, lift or engineering firm?</h2>
-          <p data-zh="看看高端 3D 网站：大楼逐层建起、电梯透视、机器运作。S$1,500 起。">See the premium 3D website: buildings going up, a lift in x-ray and machines at work. From S$1,500.</p>
-          <a class="btn btn-dark" href="premium/"><span data-zh="看高端 3D 网站">See premium 3D websites</span></a>
-        </div>
       </div>
     </section>
 
@@ -399,7 +389,6 @@
       <ul class="footer-links">
         <li><a data-wa="general" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a></li>
         <li data-instagram hidden><a href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a></li>
-        <li><a href="premium/" data-zh="高端 3D 网站">Premium 3D websites</a></li>
         <li><a href="aircon-website-design-singapore/" data-zh="冷气网站">Aircon websites</a></li>
         <li><a href="plumber-website-design-singapore/" data-zh="水管网站">Plumber websites</a></li>
         <li><a href="connect-domain/" data-zh="设置指南">Setup guide</a></li>
