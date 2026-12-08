@@ -6,3 +6,7 @@ skills-lock.json
 .DS_Store
 *.swp
 node_modules/
+
+# Cloudflare build output
+dist/
+.wrangler/

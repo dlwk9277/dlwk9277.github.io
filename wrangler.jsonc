@@ -1,0 +1,16 @@
+// Cloudflare Workers settings for jiebuilds.com. Steps: cloudflare/README.md
+// No "routes" on purpose: deploying only publishes to the temporary *.workers.dev address.
+{
+  "name": "jiebuilds",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-11-20",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": { "command": "bash cloudflare/build.sh" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // keep the same addresses as GitHub Pages (/privacy.html stays /privacy.html); worker.js does the rest
+    "html_handling": "none"
+  }
+}
