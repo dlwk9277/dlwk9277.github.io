@@ -1,0 +1,48 @@
+/* "Ask about setup" chat box (js/chat.js). Colours and sizes come from style.css. */
+.chat-open {
+  position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 60;
+  min-height: 52px; padding: 12px 20px; border: 0; border-radius: 999px; cursor: pointer;
+  font: inherit; font-weight: 700; color: var(--ink); background: var(--accent);
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, .7);
+}
+.chat-open.is-covering { visibility: hidden; }
+html[data-guide] .site-footer { padding-bottom: 80px; }
+
+.chat {
+  width: min(420px, 100%); max-width: 100%; height: min(640px, 100%); max-height: 100%; padding: 0;
+  margin: auto 0 0 auto; color: var(--text); background: var(--bg-2);
+  border: 1px solid var(--line-2); border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+.chat[open] { display: flex; flex-direction: column; }
+.chat::backdrop { background: rgba(0, 0, 0, .6); }
+@supports (height: 100dvh) { .chat { height: min(640px, 92dvh); } }
+@media (min-width: 720px) { .chat { margin: auto 18px 18px auto; border-radius: var(--r-lg); } }
+
+.chat-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.chat-head h2 { margin: 0; font-family: var(--f-display); font-size: 1.15rem; }
+.chat-close, .chat-send { min-height: 44px; padding: 8px 16px; font: inherit; font-weight: 700; border-radius: var(--r-sm); cursor: pointer; }
+.chat-close { color: var(--text); background: var(--bg-3); border: 1px solid var(--line-2); }
+.chat-send { color: var(--ink); background: var(--accent); border: 0; }
+.chat-send:disabled { opacity: .5; cursor: default; }
+
+.chat-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.chat-msg { flex: none; margin: 0; max-width: 92%; padding: 10px 14px; border-radius: var(--r-md); overflow-wrap: anywhere; }
+.chat-msg p { margin: 0 0 8px; white-space: pre-line; }
+.chat-msg p:last-child { margin-bottom: 0; }
+.chat-them { align-self: flex-start; background: var(--bg-3); }
+.chat-me { align-self: flex-end; background: var(--accent); color: var(--ink); }
+.chat-wait { color: var(--muted); }
+.chat-msg .chat-tag { font-size: .85rem; color: var(--accent-2); }
+.chat-src { display: block; margin-top: 8px; padding: 8px 10px; background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--r-sm); font-size: .92rem; }
+.chat-src summary { cursor: pointer; font-weight: 700; min-height: 28px; }
+.chat-src p { margin-top: 8px; }
+.chat-src img { display: block; width: 100%; height: auto; margin: 8px 0; border-radius: var(--r-sm); }
+.chat a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.chat-go, .chat-wa { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+
+.chat-form { padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.chat-warn { margin: 0 0 8px; font-size: .82rem; line-height: 1.4; color: var(--muted); }
+.chat-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.chat-row { display: flex; gap: 8px; }
+/* 16px stops iPhone zooming in when the box is tapped */
+.chat-row input { flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px; font: inherit; font-size: max(16px, 1rem); color: var(--text); background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--r-sm); }
