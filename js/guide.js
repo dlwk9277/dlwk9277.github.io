@@ -15,18 +15,18 @@
   };
 
   /* ---------- Chinese: pictures and video (the words are swapped by i18n.js) ---------- */
-  var video = $("g-video");
   if (zh) {
     $$("img[data-zh-src]", list).forEach(function (n) { n.src = n.getAttribute("data-zh-src"); });
     $$("[data-zh-href]", list).forEach(function (n) { n.href = n.getAttribute("data-zh-href"); });
     $$("[data-zh-label]").forEach(function (n) { n.label = n.getAttribute("data-zh-label"); });
-    if (video) {
+    $$(".g-video video").forEach(function (video) {
       video.poster = video.getAttribute("data-zh-poster");
       video.src = video.getAttribute("data-zh-src");   // setting src (not load()) swaps language without downloading the film
       video.setAttribute("aria-label", video.getAttribute("data-zh-aria"));
-    }
+    });
   }
   $$("[data-time]").forEach(function (b) {
+    var video = b.closest(".g-video").querySelector("video");
     b.addEventListener("click", function () {
       var at = Number(b.getAttribute(zh ? "data-time-zh" : "data-time"));
       var go = function () { video.currentTime = at; video.play(); };

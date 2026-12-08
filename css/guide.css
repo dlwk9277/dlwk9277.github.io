@@ -11,6 +11,11 @@
 .g-video { margin: 0; width: 100%; max-width: 760px; justify-self: center; min-width: 0; }
 .g-video video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 692; border-radius: var(--r-md); border: 1px solid var(--line-2); background: var(--bg-2); }
 .g-video figcaption { margin-top: 10px; color: var(--muted); font-size: .92rem; }
+.g-search { border-top: 1px solid var(--line); }
+.g-search h2 { margin: 0 0 10px; font-family: var(--f-display); font-size: 1.6rem; }
+.g-search .g-video { margin-inline: auto; }
+.g-search p { margin: 0 0 14px; }
+.g-done a { text-decoration: underline; text-underline-offset: 3px; }
 .g-chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr)); gap: 8px; margin-top: 10px; }
 .g-chapters button { display: grid; align-content: space-between; gap: 4px; min-height: 56px; padding: 8px 10px; font: inherit; font-size: .92rem; font-weight: 700; line-height: 1.25; text-align: left; color: var(--text); background: var(--bg-2); border: 1px solid var(--line-2); border-radius: var(--r-sm); cursor: pointer; }
 .g-chapters button:hover { border-color: var(--accent); }
