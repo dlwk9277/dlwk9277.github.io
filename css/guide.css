@@ -109,3 +109,25 @@
   .g-hero .hero-title { font-size: clamp(2.5rem, 4.4vw, 3.6rem); }
 }
 @media (prefers-reduced-motion: reduce) { .g-progress b { transition: none; } }
+
+/* Two guides on one page: ask first, then show only the chosen one (no JavaScript: both are listed) */
+html[data-guide="ask"] .g-self, html[data-guide="ask"] .g-receive, html[data-guide="self"] .g-receive, html[data-guide="receive"] .g-self { display: none; }
+html[data-guide="ask"] .g-hero-grid, html[data-guide="receive"] .g-hero-grid { grid-template-columns: minmax(0, 1fr); }
+html[data-guide="receive"] .g-hero { padding-bottom: 40px; }
+.g-choose { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin-top: 24px; max-width: 640px; }
+.g-choose a { text-decoration: none; display: grid; align-content: start; gap: 4px; padding: 18px 20px; color: var(--text); background: var(--bg-2); border: 2px solid var(--accent); border-radius: var(--r-md); }
+.g-choose b { font-family: var(--f-display); font-size: 1.3rem; line-height: 1.2; }
+.g-choose span { color: var(--muted); }
+.g-choose a[aria-current="true"] { background: var(--accent); color: var(--ink); }
+.g-choose a[aria-current="true"] span { color: var(--ink); }
+.g-receive { border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+.g-receive-wrap { max-width: 808px; }
+.g-receive h2 { margin: 0 0 10px; font-family: var(--f-display); font-size: 1.6rem; }
+.g-receive h2.g-parthead { margin: 40px 0 20px; font-size: 1.15rem; }
+.g-receive h3 { margin: 0 0 8px; font-family: var(--f-display); font-size: 1.25rem; }
+.g-receive p { margin: 0 0 12px; max-width: 68ch; }
+.g-receive .g-note { margin: 14px 0; }
+.g-receive a:not(.g-stuck) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.g-hand { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; margin: 0; padding-left: 1.5em; }
+.g-hand > li::marker { font-family: var(--f-display); font-weight: 800; font-size: 1.25rem; color: var(--accent-2); }
+.g-hand .g-video { margin-top: 12px; }

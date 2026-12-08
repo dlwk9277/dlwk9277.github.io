@@ -35,6 +35,24 @@
     });
   });
 
+  /* ---------- Which guide? "Set up yourself" or "Receive your website" ---------- */
+  function choose() {
+    var h = location.hash, which = h === "#receive" ? "receive" : /^#(yourself|steps|google|step-\d+)$/.test(h) ? "self" : "ask";
+    doc.documentElement.setAttribute("data-guide", which);
+    $$("[data-choose]").forEach(function (a) {
+      if (a.getAttribute("data-choose") === which) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  }
+  function reveal() {   // the target was hidden when the browser tried to jump to it
+    var to = /^#(yourself|steps|google|receive)$/.test(location.hash) && $(location.hash.slice(1));
+    if (to) to.scrollIntoView({ block: "start" });
+  }
+  choose();
+  window.addEventListener("hashchange", function () { choose(); reveal(); });
+  $$("[data-choose]").forEach(function (a) {
+    a.addEventListener("click", function () { if (location.hash === a.hash) reveal(); });
+  });
+
   /* ---------- The visitor's username and domain ---------- */
   function cleanUser(s) { return String(s || "").trim().toLowerCase().replace(/^@/, "").replace(/\.github\.io.*$/, "").replace(/[^a-z0-9-]/g, "").slice(0, 39); }
   function cleanDomain(s) {
@@ -149,10 +167,11 @@
   mode();
   var linked = /^#step-(\d+)$/.exec(location.hash);
   show((linked ? Number(linked[1]) : Number(store.get("guide-step")) || 1) - 1, !!linked);
+  reveal();
 
   jump.addEventListener("change", function () { show(Number(jump.value) - 1, true); });
   allButton.addEventListener("click", function () { all = !all; store.set("guide-all", all ? "1" : "0"); mode(); show(at, all); });
   var begin = doc.querySelector("[data-start-guide]");
-  if (begin) begin.addEventListener("click", function (e) { e.preventDefault(); show(0, true); });
+  if (begin) begin.addEventListener("click", function (e) { e.preventDefault(); history.replaceState(null, "", "#yourself"); choose(); show(0, true); });
   window.addEventListener("hashchange", function () { var m = /^#step-(\d+)$/.exec(location.hash); if (m) show(Number(m[1]) - 1, true); });
 })();
