@@ -1,4 +1,4 @@
-/* "Ask about setup" chat box on the setup guide (/connect-domain/).
+/* jieAI, the AI chat box on the setup guide (/connect-domain/). Notes: ~/ops/chatbot/jieAI.md
    Sends the question (and the current step) to the helper; nothing is stored in the browser.
    The helper only accepts requests from https://jiebuilds.com (and the test preview).
    Everything it sends back is shown as plain text, never as HTML. */
@@ -22,15 +22,25 @@
     try { var u = new URL(url, "https://jiebuilds.com/"); return u.protocol === "https:" ? u : null; } catch (e) { return null; }
   }
 
+  var LOGO = "/assets/jieai.svg?v=20261208e";
+  function logo(size) {          /* decoration: the name is always written next to it */
+    var i = el("img", "chat-logo");
+    i.src = LOGO; i.alt = ""; i.width = size; i.height = size;
+    return i;
+  }
+
   /* ---------- The button and the box ---------- */
-  var open = el("button", "chat-open", say("Ask about setup", "设置问题？问这里"));
+  var open = el("button", "chat-open", say("Ask jieAI", "问 jieAI"));
   open.type = "button";
+  open.prepend(logo(28));
   open.setAttribute("aria-haspopup", "dialog");
 
   var box = el("dialog", "chat");
   box.setAttribute("aria-labelledby", "chat-title");
   var head = el("div", "chat-head");
-  var title = el("h2", "", say("Ask about setup", "设置问题")); title.id = "chat-title";
+  var title = el("h2", "", "jieAI"); title.id = "chat-title";
+  title.prepend(logo(32));
+  title.append(el("small", "", say("AI assistant", "AI 助手")));
   var close = el("button", "chat-close", say("Close", "关闭")); close.type = "button";
   head.append(title, close);
 
@@ -38,12 +48,21 @@
   log.setAttribute("role", "log");
   log.setAttribute("aria-label", say("Conversation", "对话内容"));
   log.tabIndex = 0;
-  log.append(el("p", "chat-msg chat-them", say("Hi! Ask me anything about the setup steps.", "您好！关于设置步骤，有什么想问的？")));
+  function bot(cls) {            /* every reply says who is talking, and that it is AI */
+    var m = el("div", "chat-msg chat-them" + (cls ? " " + cls : ""));
+    var who = el("p", "chat-who", say("jieAI · AI", "jieAI · AI 回答"));
+    who.prepend(logo(24));
+    m.append(who);
+    return m;
+  }
+  var hello = bot();
+  hello.append(el("p", "", say("Hi! I’m jieAI, an AI assistant. Ask me about the setup steps.", "您好！我是 jieAI，一个 AI 助手。关于设置步骤，有什么想问的？")));
+  log.append(hello);
 
   var form = el("form", "chat-form");
   var warn = el("p", "chat-warn", say(
-    "AI replies can be wrong. Messages are logged and may be read by Google. Don’t type passwords or personal details. ",
-    "AI 回答可能出错。您的消息会被记录，Google 可能会读取。请不要输入密码或个人资料。"));
+    "jieAI is an AI and can be wrong. Chats are logged and may be read by Google. Don’t type passwords or personal details. ",
+    "jieAI 是 AI，回答可能出错。对话会被记录，Google 可能会读取。请不要输入密码或个人资料。"));
   warn.id = "chat-warn";
   var more = el("a", "", say("Privacy", "隐私声明（英文）")); more.href = "/privacy.html#chat";
   warn.append(more);
@@ -110,7 +129,7 @@
     return d;
   }
   function answer(data, question) {
-    var m = el("div", "chat-msg chat-them");
+    var m = bot();
     if (data.status === "web") m.append(el("p", "chat-tag", say("From a web search: check it before relying on it.", "来自网络搜索：请先核实。")));
     m.append(el("p", "", String(data.reply)));
     (Array.isArray(data.sources) ? data.sources : []).slice(0, 4).forEach(function (s) { if (s) m.append(source(s)); });
@@ -118,7 +137,7 @@
     add(m);
   }
   function problem(text, question) {
-    var m = el("div", "chat-msg chat-them chat-problem");
+    var m = bot("chat-problem");
     m.append(el("p", "", text), whatsapp(question));
     add(m);
   }
@@ -136,7 +155,9 @@
     if (busy || !question) { input.focus(); return; }
     busy = true; send.disabled = true; input.value = "";
     add(el("p", "chat-msg chat-me", question));
-    var wait = add(el("p", "chat-msg chat-them chat-wait", say("Looking it up… this can take 20 seconds or more.", "正在查找……可能需要 20 秒或更久。")));
+    var wait = bot("chat-wait");
+    wait.append(el("p", "", say("Looking it up… this can take 20 seconds or more.", "正在查找……可能需要 20 秒或更久。")));
+    add(wait);
 
     var body = { message: question };
     if (currentStep()) body.step = currentStep();
@@ -151,11 +172,11 @@
       .then(function (r) {
         wait.remove();
         if (r.ok && r.data.status !== "unavailable" && r.data.reply) answer(r.data, question);
-        else problem(say("The helper is busy right now. Please try again later.", "助手现在很忙，请稍后再试。"), question);
+        else problem(say("jieAI is busy right now. Please try again later.", "jieAI 现在很忙，请稍后再试。"), question);
       })
       .catch(function () {
         wait.remove();
-        problem(say("I couldn’t reach the helper. Check your internet and try again.", "无法连接助手，请检查网络后再试。"), question);
+        problem(say("I couldn’t reach jieAI. Check your internet and try again.", "无法连接 jieAI，请检查网络后再试。"), question);
       })
       .then(function () { clearTimeout(timer); busy = false; send.disabled = false; });
   });

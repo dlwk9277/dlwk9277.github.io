@@ -1,7 +1,7 @@
-/* "Ask about setup" chat box (js/chat.js). Colours and sizes come from style.css. */
+/* jieAI chat box (js/chat.js). Colours and sizes come from style.css. */
 .chat-open {
   position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 60;
-  min-height: 52px; padding: 12px 20px; border: 0; border-radius: 999px; cursor: pointer;
+  display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 10px 20px 10px 12px; border: 0; border-radius: 999px; cursor: pointer;
   font: inherit; font-weight: 700; color: var(--ink); background: var(--accent);
   box-shadow: 0 12px 28px -8px rgba(0, 0, 0, .7);
 }
@@ -19,7 +19,12 @@ html[data-guide] .site-footer { padding-bottom: 80px; }
 @media (min-width: 720px) { .chat { margin: auto 18px 18px auto; border-radius: var(--r-lg); } }
 
 .chat-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
-.chat-head h2 { margin: 0; font-family: var(--f-display); font-size: 1.15rem; }
+.chat-logo { display: block; flex: none; }
+.chat-head h2 { display: flex; align-items: center; margin: 0; font-family: var(--f-display); font-size: 1.15rem; }
+.chat-head h2 .chat-logo { margin-right: 8px; }
+.chat-head small { margin-left: 8px; font-family: var(--f-body); font-size: .82rem; font-weight: 400; color: var(--accent-2); }
+.chat-msg .chat-who { display: flex; align-items: center; gap: 6px; }
+.chat-msg .chat-who { margin-bottom: 4px; font-size: .78rem; font-weight: 700; color: var(--accent-2); }
 .chat-close, .chat-send { min-height: 44px; padding: 8px 16px; font: inherit; font-weight: 700; border-radius: var(--r-sm); cursor: pointer; }
 .chat-close { color: var(--text); background: var(--bg-3); border: 1px solid var(--line-2); }
 .chat-send { color: var(--ink); background: var(--accent); border: 0; }

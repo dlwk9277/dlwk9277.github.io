@@ -54,10 +54,11 @@
       <p>The <a href="start/">Start your website</a> form saves your answers in your own browser, so a refresh doesn't lose them. I don't collect them on a server. When you tap "Send on WhatsApp", your answers are passed to WhatsApp to fill in the message. They reach me only when you press send there, or when you copy the message and send it to me yourself.</p>
       <p>To remove your answers from your device, use "Start over" on the "Check your answers" or "Almost done" screen, or clear your browser's site data. This form page doesn't load the Meta Pixel.</p>
 
-      <h2 id="chat">Setup guide chat</h2>
-      <p>The <a href="connect-domain/">setup guide</a> has an "Ask about setup" box that replies using AI. Replies can be wrong. Nothing is sent until you press "Send".</p>
-      <p>What you type, and the guide step you are on, are sent to my chat service at chat.jiebuilds.com. Like any web request, it also carries technical information such as your IP address. Messages are logged and may be read by Google. Some questions are answered using a web search.</p>
-      <p>Don't type passwords, codes or personal details. The box doesn't save your conversation in your browser.</p>
+      <h2 id="chat">jieAI, the AI chat assistant</h2>
+      <p>The <a href="connect-domain/">setup guide</a> has a chat box called jieAI. jieAI is an AI, not a person, and its replies can be wrong. Nothing is sent until you press "Send".</p>
+      <p>What you type, and the guide step you are on, are sent to my server through chat.jiebuilds.com. Like any web request, it also carries technical information such as your IP address. jieAI uses Google's AI (Gemini) to write replies, and some questions are answered using a web search. Your messages may be read by Google.</p>
+      <p>I keep chats on my server for 90 days: your question, jieAI's reply and details such as the time and guide step. Emails, long numbers and text after words like "password" or "code" are masked in that record. The tool that runs jieAI (n8n) also keeps its own unmasked run history for about 14 days.</p>
+      <p>So don't type passwords, codes or personal details. The chat box doesn't save your conversation in your browser.</p>
 
       <h2>Hosting and fonts</h2>
       <p>This site is hosted on GitHub Pages. Like most websites, the host may record basic technical information, such as your IP address, to deliver the page. Fonts are served from this site, so your browser does not contact Google to load them.</p>

@@ -233,3 +233,10 @@ The premium tier: a 3D website for construction, lift and engineering companies,
   `<html>` has `class="has-tier"`). Both pages share the EN / 中文 choice.
 - `premium/classic.html` is the plain (no 3D) version of the premium page.
 - Never add invented clients, numbers or testimonials, or the basic package price, to the premium page.
+
+## jieAI chat box (setup guide)
+
+jieAI is the AI chat assistant on `/connect-domain/`: `js/chat.js` and `css/chat.css`; logo `assets/jieai.svg` (works on light and dark). It sends the question to
+`https://chat.jiebuilds.com/webhook/setup-guide-chat`, which only accepts requests from `https://jiebuilds.com`
+(and the test preview). It must always say it is AI. What `privacy.html#chat` promises: chats kept 90 days,
+n8n run history about 14 days, may be read by Google. If the service changes, update that section.
