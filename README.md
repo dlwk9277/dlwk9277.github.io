@@ -238,5 +238,5 @@ The premium tier: a 3D website for construction, lift and engineering companies,
 
 jieAI is the AI chat assistant on `/connect-domain/`: `js/chat.js` and `css/chat.css`; logo `assets/jieai.svg` (works on light and dark). It sends the question to
 `https://chat.jiebuilds.com/webhook/setup-guide-chat`, which only accepts requests from `https://jiebuilds.com`
-(and the test preview). It must always say it is AI. What `privacy.html#chat` promises: chats kept 90 days,
+(and the test preview). Each request also carries `previous` (the last answered question, max 300 characters, memory only, not after a "private" reply). It must always say it is AI. What `privacy.html#chat` promises: chats kept 90 days,
 n8n run history about 14 days, may be read by Google. If the service changes, update that section.

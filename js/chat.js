@@ -1,5 +1,5 @@
 /* jieAI, the AI chat box on the setup guide (/connect-domain/). Notes: ~/ops/chatbot/jieAI.md
-   Sends the question (and the current step) to the helper; nothing is stored in the browser.
+   Sends the question, the question before it and the current step; nothing is stored in the browser.
    The helper only accepts requests from https://jiebuilds.com (and the test preview).
    Everything it sends back is shown as plain text, never as HTML. */
 (function () {
@@ -144,6 +144,9 @@
 
   /* ---------- Sending ---------- */
   var busy = false;
+  /* the last answered question, so follow-ups ("what's their website?") make sense.
+     Held only here in memory: gone on reload. */
+  var previous = "";
   function currentStep() {   /* only while someone is following the 30 steps */
     var now = doc.getElementById("g-now");
     var n = doc.documentElement.getAttribute("data-guide") === "self" && now ? Number(now.textContent) : 0;
@@ -162,6 +165,7 @@
     var body = { message: question };
     if (currentStep()) body.step = currentStep();
     if (zh) body.lang = "zh";
+    if (previous) body.previous = previous;
     var stop = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (stop) stop.abort(); }, WAIT);
 
@@ -171,11 +175,15 @@
       })
       .then(function (r) {
         wait.remove();
-        if (r.ok && r.data.status !== "unavailable" && r.data.reply) answer(r.data, question);
+        var answered = r.ok && r.data.status !== "unavailable" && !!r.data.reply;
+        /* never repeat a question jieAI marked private, or one that got no answer */
+        previous = answered && r.data.status !== "private" ? question : "";
+        if (answered) answer(r.data, question);
         else problem(say("jieAI is busy right now. Please try again later.", "jieAI 现在很忙，请稍后再试。"), question);
       })
       .catch(function () {
         wait.remove();
+        previous = "";
         problem(say("I couldn’t reach jieAI. Check your internet and try again.", "无法连接 jieAI，请检查网络后再试。"), question);
       })
       .then(function () { clearTimeout(timer); busy = false; send.disabled = false; });
