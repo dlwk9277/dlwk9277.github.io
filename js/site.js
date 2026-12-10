@@ -83,6 +83,8 @@
   };
 
   var calc = C.calculator, pkgs = C.packages || [];
+  /* Price shown in the hero, straight from config (packages[0]) */
+  if (pkgs.length) doc.querySelectorAll("[data-price]").forEach(function (n) { n.textContent = "S$" + money(nowPrice(pkgs[0])) + (ZH ? " 起" : ""); });
 
   /* ---------- Floating sale banner (stays at the top while you scroll) ----------
      During a sale: name and price. Between sales: the next sale and its start date. */

@@ -48,7 +48,7 @@
   var PAGE = doc.body.getAttribute("data-page");   /* set on the aircon / plumber pages: they carry their own Chinese in data-zh */
   if (PAGE && window.PAGE_ZH) { doc.title = window.PAGE_ZH.title; A('meta[name="description"]', "content", window.PAGE_ZH.desc); }
   if (!PAGE) doc.title = "新加坡企业网站设计 | 杰 Builds";
-  if (!PAGE) A('meta[name="description"]', "content", "为新加坡各行各业的生意制作网站，从冷气到装修。资料齐全后 3 个工作天上线，可免费自行托管，S$280 至 S$500。付款前先看免费设计预览。");
+  if (!PAGE) A('meta[name="description"]', "content", "为新加坡各行各业的生意制作网站，从冷气到装修。资料齐全后 3 个工作天上线，可免费自行托管，S$350。付款前先看免费设计预览。");
   Tn(".skip-link", "跳到内容");
   var hp = $(".hero-proof-text"); if (hp) hp.textContent = "我的作品";
   ["价格", "流程", "常见问题"].forEach(function (t, i) { Tn(".site-nav a", t, i); });

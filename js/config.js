@@ -58,26 +58,7 @@ window.SITE_CONFIG = {
      original prices (oldPrice), so the original price stays a real price.
      Lunar dates (Chinese New Year, Hari Raya, Deepavali) move every year:
      check them on mom.gov.sg ("public holidays").                       */
-  saleEvents: [
-    /* Big events run about a month, small events one week. Days between sales are full price
-       (oldPrice): quote and charge that price then, so the "was" price stays real. */
-    { name: "Black Friday sale",     from: "2026-11-24", to: "2026-11-30" },
-    { name: "Christmas sale",        from: "2026-12-01", to: "2026-12-31" },
-    { name: "Chinese New Year sale", from: "2027-01-08", to: "2027-02-07" },  /* CNY 6-7 Feb 2027 */
-    { name: "Hari Raya sale",        from: "2027-02-11", to: "2027-03-11" },  /* Hari Raya Puasa 10 Mar 2027 */
-    { name: "Easter sale",           from: "2027-03-22", to: "2027-03-28" },  /* Good Friday 26 Mar 2027 */
-    { name: "Labour Day sale",       from: "2027-04-26", to: "2027-05-02" },
-    { name: "Vesak Day sale",        from: "2027-05-17", to: "2027-05-23" },
-    { name: "Great Singapore Sale",  from: "2027-06-01", to: "2027-06-30" },
-    { name: "National Day sale",     from: "2027-08-01", to: "2027-08-31" },
-    { name: "9.9 sale",              from: "2027-09-03", to: "2027-09-09" },
-    { name: "Mid-Autumn sale",       from: "2027-09-13", to: "2027-09-19" },  /* Mid-Autumn 15 Sep 2027 */
-    { name: "10.10 sale",            from: "2027-10-04", to: "2027-10-10" },
-    { name: "Deepavali sale",        from: "2027-10-23", to: "2027-10-29" },  /* check: about 28 Oct 2027 */
-    { name: "11.11 sale",            from: "2027-11-05", to: "2027-11-11" },
-    { name: "Black Friday sale",     from: "2027-11-22", to: "2027-11-28" },
-    { name: "Christmas sale",        from: "2027-12-01", to: "2027-12-31" }
-  ],
+  saleEvents: [],  /* none since 2026-12-10: flat S$350 all year. To bring sales back: add { name, from, to } here AND an oldPrice to the package */
 
 
   /* ---------- THE PACKAGE + "SEE YOUR PRICE" --------------
@@ -88,7 +69,7 @@ window.SITE_CONFIG = {
      - If you change a price or a promise, also update the text copies listed
        in README.md section 4 (FAQ, search descriptions, share image).      */
   packages: [
-    { id: "web", name: "Website", price: 280, oldPrice: 500 }
+    { id: "web", name: "Website", price: 350 }
   ],
 
   /* The visitor answers one question (what happens after launch) and sees the
