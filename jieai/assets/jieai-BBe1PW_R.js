@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./PhoneScene-BNM452z2.js","./Pages-CeiX-bJJ.js","./Pages-0uWYy1rK.css"])))=>i.map(i=>d[i]);
-import{i as e,n as t,o as n,r}from"./Pages-CeiX-bJJ.js";var i=n(),a=e();r(()=>import(`./PhoneScene-BNM452z2.js`),__vite__mapDeps([0,1,2]),import.meta.url),(0,i.createRoot)(document.getElementById(`root`)).render((0,a.jsx)(t,{}));
