@@ -233,7 +233,7 @@
       quote.appendChild(pr);
 
       var mo = el("div", "pg-monthly");
-      var line = el("p"); line.appendChild(el("span", null, T.monthly)); line.appendChild(el("b", null, S(monthly) + perMonth));
+      var line = el("p"); line.appendChild(el("span", null, T.monthly)); line.appendChild(el("b", null, monthly ? S(monthly) + perMonth : T.free));
       mo.appendChild(line);
       mo.appendChild(el("small", null, monthly ? L(picked, "label") + (ZH ? "：" : ": ") + L(picked, "hint") : L(picked, "label") + (ZH ? "：" : ": ") + T.noMonthly));
       quote.appendChild(mo);
@@ -511,6 +511,89 @@
       setTimeout(function () { mark.classList.add("is-live"); live = true; setMark(); }, 2400);
     }
   }
+
+    /* "Try it yourself": Google has no pre-filled Gemini link, so the button copies the question and opens Gemini.
+       The Google AI Mode link carries the question in its address (Chinese visitors get the Chinese question). */
+    doc.querySelectorAll("[data-ask]").forEach(function (b) {
+      var zh = window.SITE_LANG === "zh" && b.getAttribute("data-ask-zh");
+      var q = zh || b.getAttribute("data-ask");
+      var link = b.parentNode.querySelector("[data-ask-link]");
+      if (link) link.setAttribute("href", "https://www.google.com/search?udm=50&q=" + encodeURIComponent(q));
+      b.addEventListener("click", function () {
+        var note = doc.querySelector(".geo-note");
+        var shown = function () { if (note) note.hidden = false; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(q).then(shown, shown); else shown();
+        window.open("https://gemini.google.com/app", "_blank", "noopener");
+      });
+    });
+
+    /* "How it works" becomes one pinned section: the phone sits in the middle and turns once per step.
+       The plain list stays in the page (Google, AI readers, screen readers, no JavaScript, reduced motion,
+       data saver and weak phones all just get the list). The 3D file loads only when the section is near. */
+    (function () {
+      var sec = doc.getElementById("how");
+      var items = sec ? [].slice.call(sec.querySelectorAll(".how-steps li")) : [];
+      if (items.length < 2) return;
+      var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var con = navigator.connection || {};
+      var lite = con.saveData || /(^|-)2g$/.test(con.effectiveType || "");
+      var weak = navigator.deviceMemory && navigator.deviceMemory <= 2;
+      var glOk = false;
+      try { var cv = doc.createElement("canvas"); glOk = !!(cv.getContext("webgl2") || cv.getContext("webgl")); } catch (e) {}
+      var cfg = (window.SITE_CONFIG && window.SITE_CONFIG.story3d) || { phone: true, desktop: true };
+      var small = window.innerWidth < 820;
+      if ((small && cfg.phone === false) || (!small && cfg.desktop === false)) return;
+      if (calm || lite || weak || !glOk || window.innerHeight < 520 || !("IntersectionObserver" in window)) return;
+
+      var started = false;
+      var io = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting && !started) { started = true; io.disconnect(); load(); }
+      }, { rootMargin: "900px 0px" });
+      io.observe(sec);
+
+      function load() {
+        var sc = doc.createElement("script");
+        sc.src = "js/story3d.js?v=20261215e"; sc.async = true; sc.onload = build;
+        doc.head.appendChild(sc);
+      }
+      function mk(tag, cls) { var n = doc.createElement(tag); if (cls) n.className = cls; return n; }
+      function build() {
+        if (!window.JBStory) return;
+        var r = sec.getBoundingClientRect();
+        if (r.top < 0) return;                       /* never reshape the page above a reader */
+        var texts = items.map(function (li) { return { t: li.querySelector("b").textContent, d: li.querySelector("span").textContent }; });
+        var stage = mk("div", "story-stage");
+        var canvas = mk("div", "story-canvas"); canvas.setAttribute("aria-hidden", "true");
+        canvas.appendChild(mk("div", "story-circle"));
+        var gl = mk("div", "story-gl"); canvas.appendChild(gl); stage.appendChild(canvas);
+        var copy = mk("div", "story-copy"); copy.setAttribute("aria-hidden", "true"); stage.appendChild(copy);
+        var dots = mk("ol", "story-dots"), btns = [];
+        function goStep(i) {
+          var top = sec.getBoundingClientRect().top + window.scrollY, pin = sec.offsetHeight - window.innerHeight;
+          window.scrollTo({ top: top + ((i + 0.5) / texts.length) * pin, behavior: "smooth" });
+        }
+        texts.forEach(function (x, i) {
+          var li = mk("li"), b = mk("button"); b.type = "button"; b.setAttribute("aria-label", x.t);
+          b.addEventListener("click", function () { goStep(i); });
+          li.appendChild(b); dots.appendChild(li); btns.push(b);
+        });
+        stage.appendChild(dots);
+        var cur = -1;
+        function setStep(i) {
+          if (i === cur) return; cur = i;
+          copy.innerHTML = ""; var h = mk("h3"), p = mk("p"); h.textContent = texts[i].t; p.textContent = texts[i].d;
+          copy.appendChild(h); copy.appendChild(p);
+          btns.forEach(function (b, k) { b.className = k === i ? "on" : ""; if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+        }
+        setStep(0);
+        sec.style.setProperty("--n", texts.length);
+        sec.appendChild(stage); sec.classList.add("is-story");
+        window.JBStory.mount(gl, {
+          section: sec, lang: window.SITE_LANG === "zh" ? "zh" : "en", imgSrc: "assets/work/onestop-cooling.webp",
+          onStep: setStep, onReady: function () { stage.classList.add("is-ready"); }
+        });
+      }
+    })();
 
   window.__siteReady = true;
 })();

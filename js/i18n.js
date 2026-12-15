@@ -47,8 +47,8 @@
 
   var PAGE = doc.body.getAttribute("data-page");   /* set on the aircon / plumber pages: they carry their own Chinese in data-zh */
   if (PAGE && window.PAGE_ZH) { doc.title = window.PAGE_ZH.title; A('meta[name="description"]', "content", window.PAGE_ZH.desc); }
-  if (!PAGE) doc.title = "新加坡企业网站设计 | 杰 Builds";
-  if (!PAGE) A('meta[name="description"]', "content", "为新加坡各行各业的生意制作网站，从冷气到装修。资料齐全后 3 个工作天上线，可免费自行托管，S$350。付款前先看免费设计预览。");
+  if (!PAGE) doc.title = "任何生意的网站，全球适用 | 杰 Builds";
+  if (!PAGE) A('meta[name="description"]', "content", "为任何行业、任何地方的生意制作网站。一口价 S$250。资料齐全后 3 个工作天上线，可免费自行托管。付款前先看免费设计预览。");
   Tn(".skip-link", "跳到内容");
   var hp = $(".hero-proof-text"); if (hp) hp.textContent = "我的作品";
   ["价格", "流程", "常见问题"].forEach(function (t, i) { Tn(".site-nav a", t, i); });
@@ -58,18 +58,9 @@
   var h1 = $(".hero-title");
   if (h1 && !PAGE) {
     h1.removeAttribute("data-split");
-    h1.innerHTML = '为您的生意带来<span class="mark" data-mark>更多询问</span>。';
+    h1.innerHTML = '先看到你的网站，<span class="mark" data-mark>再决定</span>。';
   }
-  if (!PAGE) H(".hero-sub", "为新加坡各行各业的生意制作网站，从冷气、水管到装修，价格和 WhatsApp 一键即达。<strong>资料齐全后 3 个工作天上线，可免费自行托管。</strong>");
-  /* intro: the 3D phone */
-  A(".intro-sec", "aria-label", "网站如何为您带来询问");
-  Tn(".intro-title", "为您带来询问的网站");
-  ["您好，我是从您的网站找到您的。可以报价吗？", "在您网站上看到价格了，星期六有空吗？", "网站上写您服务淡滨尼，可以预约吗？"].forEach(function (t, i) {
-    Tn(".intro-text", t, i); Tn(".intro-meta b", "新客户", i); Tn(".intro-meta small", "现在", i);
-  });
-  Tn(".intro-label", "示例通知");
-  Tn(".intro-skip", "跳过");
-  Tn(".intro-hint-text", "向下滑动看看效果");
+  if (!PAGE) H(".hero-sub", "为任何行业、任何地方的生意制作网站：服务、价格和 WhatsApp 一键即达。<strong>资料齐全后 3 个工作天上线，可免费自行托管。</strong>");
   A(".showcase", "aria-label", "改版前后示例");
   Tn(".btn-ghost", "查看价格");
   ["免费设计预览", "现在付 50%，满意后再付 50%", "网站归您所有"].forEach(function (t, i) { Tn(".hero-terms li", t, i); });
@@ -105,9 +96,9 @@
   Tn("#faq-title", "常见问题");
   if (!PAGE)
   [["我需要给您什么资料？", "您的公司名称、服务项目、服务地区、大概的价格，以及用手机拍的工作照片。没有 logo？我会用清晰的文字设置您的名称。不知道怎么写？我会在 WhatsApp 上帮您。所需资料齐全后，3 个工作天内上线。"],
-   ["怎么付款？", "用 PayNow。看过免费预览并确认后付 50%，网站完成、您满意后再付 50%。没有隐藏费用。"],
+   ["怎么付款？", "新加坡用 PayNow，其他地方我们在 WhatsApp 上选最方便的方式。看过免费预览并确认后付 50%，网站完成、您满意后再付 50%。没有隐藏费用。"],
    ["网站归我所有吗？", "是的。付清尾款后，网站和所有文件都归您所有，以后也可以找别人接手。"],
-   ["什么是免费的？托管和域名呢？", "网站归您所有，您可以按我的设置指南免费自行托管。代管是可选的：托管 每月 S$50（托管、SSL、基本备份，不含修改），或全面维护 每月 S$150（托管、更新、支持，每月含 2 次修改，全部由我处理）。您自己的域名，例如 yourbusiness.sg，也是可选的：每年约 S$20 到 S$60，用您的名字购买。我会帮您选择并连接。"],
+   ["什么是免费的？托管和域名呢？", "网站归您所有，您可以按我的设置指南免费自行托管。代管是可选的：托管 每月 S$50（托管、SSL、基本备份，不含修改），或全面维护 每月 S$150（托管、更新、支持，每月含 2 次修改，全部由我处理）。您自己的域名，例如 yourbusiness.com，也是可选的：每年约 S$20 到 S$60，用您的名字购买。我会帮您选择并连接。"],
    ["以后需要修改怎么办？", "全面维护（每月 S$150）每月含 2 次修改：文字、照片或价格。无论哪个方案，额外修改每次 S$50；托管方案（每月 S$50）不含修改。上线前包含 2 轮修改，额外一轮 S$50。或者直接 WhatsApp 我，动手前我会先为这一项修改报价。"]]
     .forEach(function (p, i) { var d = $$(".faq-list details")[i]; if (d) { d.querySelector("summary").textContent = p[0]; d.querySelector(".faq-a p").textContent = p[1]; } });
 
@@ -116,8 +107,8 @@
   Tn(".contact-copy .btn span", "WhatsApp 联系杰");
   A(".portrait img", "alt", "杰的插画头像");
   Tn(".footer-brand", "杰 Builds，新加坡");
-  Tn(".footer-small", "为新加坡各行各业的生意制作网站。");
-  H(".footer-privacy", '<span data-pixel-notice hidden>本网站使用 Meta Pixel cookies 来衡量广告效果。</span>WhatsApp 消息只用于回复您的询问。<a href="privacy.html">阅读隐私声明</a>（英文）。');
+  Tn(".footer-small", "为任何行业、任何地方的生意制作网站。");
+  H(".footer-privacy", '<span data-pixel-notice hidden>本网站使用 Meta Pixel cookies 来衡量广告效果。</span>WhatsApp 消息只用于回复您的询问。<a href="/privacy.html">阅读隐私声明</a>（英文）。');
   Tn('.footer-links a[href="privacy.html"]', "隐私");
   A(".wa-float", "aria-label", "在 WhatsApp 上联系杰");
 

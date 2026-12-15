@@ -684,3 +684,8 @@ html.intro .hero .mark.is-live { transition: none; }
 }
 .showcase { padding: 8px 0 var(--section-y); }
 .hero-solo .hero-title:lang(zh) { max-width: none; }
+
+/* Currency menu under "Websites from ..." (built by js/currency.js) */
+.cur-pick { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--muted); font-size: .95rem; }
+.cur-pick select { background: transparent; color: var(--text); border: 1px solid currentColor; border-radius: 10px; padding: 8px 12px; font: inherit; min-height: 44px; }
+.cur-pick .cur-note { flex-basis: 100%; margin: 0; }

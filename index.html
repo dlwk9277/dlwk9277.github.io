@@ -1,409 +1,245 @@
 <!DOCTYPE html>
-<html lang="en-SG" class="has-tier">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="google-site-verification" content="2xer0mkSP5VUdhM2R_G-a2jgA3SitdXtqtMEsazaQb0" />
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Website Design Singapore for Businesses | Jie Builds</title>
-  <meta name="description" content="Websites for Singapore businesses. Live 3 working days after I get your info. S$350, free to self-host. Free design preview before you pay.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Small Business Websites, Free Preview First | Jie Builds</title>
+  <meta name="description" content="Websites for small businesses, built personally in Singapore. Free design preview first, S$250 flat, you own it. SEO and GEO included. Live in 7 days.">
+  <meta name="google-site-verification" content="2xer0mkSP5VUdhM2R_G-a2jgA3SitdXtqtMEsazaQb0">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://jiebuilds.com/">
   <meta name="theme-color" content="#0C0C0D">
-  <meta name="color-scheme" content="dark">
-
-  <!-- Open Graph / social sharing -->
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="preload" href="./fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./whatsapp.css">
+  <script>
+    /* hero text waits for the phone intro (the scene sets data-intro); never longer than 2.5 s */
+    (function(){var d=document.documentElement;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.intro="run";setTimeout(function(){if(d.dataset.intro==="run")d.dataset.intro="done"},2500)}})();
+  </script>
+  <script type="module" crossorigin src="./assets/main-Bg6Q3Etv.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/Pages-4tmYUDRD.js">
+  <link rel="stylesheet" crossorigin href="./assets/Pages-Bc1HUdbu.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jie Builds">
-  <meta property="og:title" content="Websites for Singapore businesses | Jie Builds">
-  <meta property="og:description" content="Get more enquiries with a fast, professional website. Live 3 working days after I get your info, free to self-host, free design preview.">
+  <meta property="og:title" content="Small business websites, free preview first | Jie Builds">
+  <meta property="og:description" content="See your website first. Free design preview, S$250 flat, you own it. SEO and GEO included. Live in 7 days.">
   <meta property="og:url" content="https://jiebuilds.com/">
-  <meta property="og:image" content="https://jiebuilds.com/assets/og-image.png?v=14">
+  <meta property="og:image" content="https://jiebuilds.com/assets/og-image.png?v=16">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Jie Builds: websites for Singapore businesses. Live 3 working days after I get your info.">
+  <meta property="og:image:alt" content="Jie Builds: see your website first. Free design preview, live in 7 days.">
   <meta property="og:locale" content="en_SG">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Websites for Singapore businesses | Jie Builds">
-  <meta name="twitter:description" content="Get more enquiries with a fast, professional website. Live 3 working days after I get your info, free to self-host.">
-  <meta name="twitter:image" content="https://jiebuilds.com/assets/og-image.png?v=14">
-
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="icon" href="assets/favicon-96.png" sizes="96x96" type="image/png">
-  <link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
-  <link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
-
-  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <!-- Turn on motion only when the browser can do it and the visitor hasn't asked for less.
-       If site.js fails to load, everything shows anyway after 3.5 s. -->
-  <script>
-    (function (d) {
-      var h = d.documentElement; h.classList.add("js");
-      var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!calm && "IntersectionObserver" in window) {
-        h.classList.add("motion");
-        setTimeout(function () { if (!window.__siteReady) h.classList.remove("motion"); }, 3500);
-        /* 3D phone intro: only with motion on, enough screen height and no data saver, and
-           not for a link to a section (jiebuilds.com/#work) or a trip back to this page */
-        var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-        if (innerHeight >= 600 && !(navigator.connection && navigator.connection.saveData) &&
-            (!location.hash || location.hash === "#top") && !(nav && nav.type === "back_forward")) {
-          /* every fresh open or reload starts at the top, where the intro is */
-          if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-          h.classList.add("intro", "intro-playing");
-          setTimeout(function () { if (!window.__introReady) h.classList.remove("intro", "intro-playing"); }, 4000);
-        }
-      }
-    })(document);
-  </script>
-  <link rel="stylesheet" href="css/style.css?v=20261207a">
-
-  <!-- Settings first (prices, WhatsApp, Pixel ID), then site behaviour -->
-  <script src="js/config.js?v=20261201a" defer></script>
-  <script src="js/i18n.js?v=20261201a" defer></script>
-  <script src="js/intro.js?v=20261128b" defer></script>
-  <script src="js/site.js?v=20261201a" defer></script>
-
+  <meta name="twitter:title" content="Small business websites, free preview first | Jie Builds">
+  <meta name="twitter:description" content="See your website first. Free design preview, S$250 flat, you own it. Live in 7 days.">
+  <meta name="twitter:image" content="https://jiebuilds.com/assets/og-image.png?v=16">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Jie Builds",
-    "description": "Websites and landing pages for businesses in Singapore, including aircon, plumbing and renovation.",
-    "url": "https://jiebuilds.com/",
-    "image": "https://jiebuilds.com/assets/og-image.png?v=14",
-    "telephone": "+6592778104",
-    "priceRange": "S$350",
-    "areaServed": { "@type": "Country", "name": "Singapore" },
-    "address": { "@type": "PostalAddress", "addressCountry": "SG" },
-    "paymentAccepted": "PayNow",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "contactType": "sales",
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://jiebuilds.com/#business",
+      "name": "Jie Builds",
+      "description": "Websites for small businesses, built and handled personally by one person in Singapore. Free design preview first, S$250 flat, the client owns the site. SEO and GEO (search and AI answer visibility) are included.",
+      "url": "https://jiebuilds.com/",
+      "image": "https://jiebuilds.com/assets/og-image.png?v=16",
+      "logo": "https://jiebuilds.com/assets/favicon-192.png",
       "telephone": "+6592778104",
-      "url": "https://wa.me/6592778104",
-      "availableLanguage": "English",
-      "areaServed": "SG"
+      "priceRange": "S$250",
+      "areaServed": "Worldwide",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "SG"
+      },
+      "availableLanguage": [
+        "English",
+        "Chinese"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "telephone": "+6592778104",
+        "url": "https://wa.me/6592778104",
+        "availableLanguage": [
+          "English",
+          "Chinese"
+        ],
+        "areaServed": "Worldwide"
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "Jie"
+      },
+      "sameAs": [
+        "https://www.instagram.com/jiebuilds/"
+      ],
+      "knowsAbout": [
+        "Website design",
+        "Landing pages",
+        "Quote calculators",
+        "Booking forms",
+        "Local SEO",
+        "Generative engine optimization (GEO)",
+        "Google Business Profile"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Website and care plans",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "Website",
+            "description": "Up to 6 pages, quote calculator, booking form that sends to WhatsApp, photo gallery, Google Maps, SEO and GEO, 2 rounds of changes. Free design preview first. Live in 7 days.",
+            "price": "250",
+            "priceCurrency": "SGD",
+            "availability": "https://schema.org/InStock",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Small business website"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Hosting plan",
+            "description": "Hosting, SSL and basic backups, no edits included.",
+            "price": "50",
+            "priceCurrency": "SGD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "50",
+              "priceCurrency": "SGD",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Full care plan",
+            "description": "Hosting, updates, support and 2 edits a month.",
+            "price": "150",
+            "priceCurrency": "SGD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "150",
+              "priceCurrency": "SGD",
+              "unitCode": "MON"
+            }
+          }
+        ]
+      }
     },
-    "founder": { "@type": "Person", "name": "Jie" },
-    "sameAs": ["https://www.instagram.com/jiebuilds/"],
-    "knowsAbout": ["Website design", "Landing pages", "Quote calculators", "Booking forms", "Google Business Profile", "Local SEO"]
-  }
+    {
+      "@type": "WebSite",
+      "@id": "https://jiebuilds.com/#website",
+      "url": "https://jiebuilds.com/",
+      "name": "Jie Builds",
+      "inLanguage": [
+        "en",
+        "zh-Hans"
+      ],
+      "publisher": {
+        "@id": "https://jiebuilds.com/#business"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://jiebuilds.com/#webpage",
+      "url": "https://jiebuilds.com/",
+      "name": "Small Business Websites, Free Preview First | Jie Builds",
+      "isPartOf": {
+        "@id": "https://jiebuilds.com/#website"
+      },
+      "about": {
+        "@id": "https://jiebuilds.com/#business"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://jiebuilds.com/assets/og-image.png?v=16"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jiebuilds.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What do I need to give you?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your business name, services, areas, rough prices and phone photos of your work. No logo? I'll set your name in clean text. Not sure what to write? I'll help on WhatsApp. Once I have all the necessary info, you're live within 7 days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Singapore: PayNow. Anywhere else: we pick the easiest way on WhatsApp. 50% after you approve your free preview, 50% when you're happy with the finished site. No hidden fees."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do the free rounds of changes work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You get 2 rounds before launch. Round 1 keeps going until you approve the site. If you then decide to change it again, that is round 2, which also runs until you approve. More changes after that are S$50 a round, and I tell you first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I own the website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. After the final payment the site and all its files are yours, and you can work with someone else later."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's free, and what about hosting and a domain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You own your site and can host it free with my setup guide. Managed hosting is optional: Hosting is S$50 a month (hosting, SSL and basic backups, no edits included), and Full care is S$150 a month (hosting, updates, support and 2 edits a month, all handled by me). Your own domain, like yourbusiness.com, is optional too: about S$20 to S$60 a year, bought in your name."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I need changes after launch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Full care includes 2 edits a month: text, photo or price changes. On either plan, extra edits are S$50 each, and the Hosting plan includes no edits. Or WhatsApp me and I'll quote that one change before I start."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do SEO and GEO mean, and what is included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SEO is being found on Google. GEO is being described correctly when people ask Google AI, Gemini or ChatGPT. Both are included: clear titles, headings and descriptions, a sitemap, fast mobile pages, Google Maps, and your services, areas, prices and contact written as plain facts with matching structured data. I can't promise rankings, but I make sure your site is ready to be found and read correctly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will AI assistants find my business?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They can only describe what they can find and trust, so I make your site easy to read and keep your details consistent. Many shops also need an up-to-date Google Business Profile and Facebook page, and I will tell you what to fix. Try it yourself: ask Gemini about OneStop Cooling, a Sengkang aircon business I built a site for."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
-<body>
-  <!-- Icons used across the page -->
-  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
-    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
-    <symbol id="i-ig" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></symbol>
-  </svg>
-
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <!-- Floating top: the sale banner (text from the sale calendar in js/config.js) stays on screen while you scroll -->
-  <div class="top">
-    <a class="sale-bar" id="sale-bar" href="#calculator" hidden><span class="sale-dot" aria-hidden="true"></span><span data-sale-text></span></a>
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="wordmark" href="#top" aria-label="Jie Builds, back to top"><img src="assets/logo.svg" alt="" width="26" height="42"></a>
-        <!-- Standard | Premium switch (premium/ is built by studio) -->
-        <nav class="tier" aria-label="Website type"><a href="#top" aria-current="page" data-zh="普通版">Standard</a><a href="premium/" data-zh="高端版">Premium</a></nav>
-        <nav class="site-nav" aria-label="Main">
-          <a href="#calculator">Prices</a>
-          <a href="#how">How it works</a>
-          <a href="#faq">FAQ</a>
-        </nav>
-        <div class="lang" role="group" aria-label="Language / 语言">
-          <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
-          <button type="button" data-lang="zh" lang="zh" aria-pressed="false">中文</button>
-        </div>
-        <a class="btn btn-small head-cta" href="start/"><span data-zh="免费预览">Free preview</span></a>
-      </div>
-    </header>
-  </div>
-
-  <main id="main">
-
-    <!-- 0. INTRO: 3D phone, enquiries arrive, the screen opens into the site (js/intro.js) -->
-    <section class="intro-sec" id="intro" aria-label="How your website brings enquiries">
-      <div class="intro-stage">
-        <p class="intro-title">Websites that bring you enquiries</p>
-        <img class="intro-poster" src="assets/intro-phone.webp?v=1" alt="" width="900" height="1200" fetchpriority="high">
-        <div class="intro-flat" aria-hidden="true"></div>
-        <canvas class="intro-canvas" aria-hidden="true"></canvas>
-        <ul class="intro-notes">
-            <li><span class="intro-app" aria-hidden="true"><svg><use href="#i-wa"/></svg></span><span class="intro-msg"><span class="intro-meta"><b>New customer</b><small>now</small></span><span class="intro-text">Hey, I came from your website. Can I get a quote?</span></span></li>
-            <li><span class="intro-app" aria-hidden="true"><svg><use href="#i-wa"/></svg></span><span class="intro-msg"><span class="intro-meta"><b>New customer</b><small>now</small></span><span class="intro-text">Saw your prices on your website. Are you free on Saturday?</span></span></li>
-            <li><span class="intro-app" aria-hidden="true"><svg><use href="#i-wa"/></svg></span><span class="intro-msg"><span class="intro-meta"><b>New customer</b><small>now</small></span><span class="intro-text">Your website says you cover Tampines. Can I book?</span></span></li>
-        </ul>
-        <div class="intro-foot">
-          <div class="intro-actions">
-            <a class="btn btn-small" href="start/"><span data-zh="获取免费设计预览">Get my free preview</span></a>
-            <a class="intro-skip" href="#top">Skip</a>
-          </div>
-          <div class="intro-cue">
-            <p class="intro-hint"><span class="intro-hint-text">Scroll to see it work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></p>
-            <p class="intro-label">Example notifications</p>
-          </div>
-        </div>
-        <div class="intro-sheet" aria-hidden="true"></div>
-        <div class="intro-portal" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <!-- 1. HERO -->
-    <section class="hero hero-solo" id="top">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <a class="hero-proof" href="#work"><span class="hero-proof-dot" aria-hidden="true"></span><span class="hero-proof-text">My work</span><span aria-hidden="true">→</span></a>
-          <h1 class="hero-title" data-split><span class="mark" data-mark>More enquiries</span> for your business.</h1>
-          <p class="hero-price" data-load="1"><b data-price>S$350</b><span data-zh="网站 · 先看免费设计预览">website · free preview first</span></p>
-          <p class="hero-sub" data-load="2">Websites for Singapore businesses, from aircon and plumbing to renovation, with your prices and WhatsApp one tap away. <strong>Live in 3 working days after I get all the necessary info. Free to self-host.</strong></p>
-          <div class="hero-actions" data-load="3">
-            <a class="btn btn-big" href="start/"><span data-zh="获取免费设计预览">Get my free preview</span></a>
-            <a class="btn-ghost" href="#calculator">See your price</a>
-          </div>
-          <ul class="hero-terms" data-load="4">
-            <li><svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>Free design preview</li>
-            <li><svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>50% now, 50% when you're happy</li>
-            <li><svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>You own it</li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Drag to compare -->
-    <section class="showcase" aria-label="Before and after example">
-      <div class="wrap">
-        <!-- Same business, an old static site vs a site built for enquiries (illustration, not a real client) -->
-        <figure class="hero-visual" data-reveal>
-          <div class="win">
-            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>yourbusiness.com.sg</span></div>
-            <div class="compare" data-compare>
-              <!-- BEFORE: an old static website, on purpose -->
-              <div class="cmp-pane cmp-before" aria-hidden="true">
-                <div class="ob-title">Welcome to our website!!!</div>
-                <p class="ob-links"><u>Home</u> | <u>About us</u> | <u>Services</u> | <u>Price list</u> | <u>Guestbook</u> | <u>Contact</u></p>
-                <p class="ob-red">*** CALL NOW *** FREE QUOTATION *** CALL NOW ***</p>
-                <p class="ob-h">Aircon servicing and repair</p>
-                <p class="ob-text">We do aircon servicing, repair and installation. Please call for price.</p>
-                <div class="ob-img">[ image not found ]</div>
-                <p class="ob-small">Call 9XXX XXXX after 10am &middot; Best viewed in Internet Explorer &middot; Visitors: <b>000731</b></p>
-              </div>
-              <!-- AFTER: a website built to get enquiries -->
-              <div class="cmp-pane cmp-after" aria-hidden="true">
-                <div class="nb-bar"><b>Your Business</b><span class="nb-links"><i>Services</i><i>Prices</i><i>Contact</i></span><span class="nb-btn"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp</span></div>
-                <div class="nb-hero">
-                  <div class="nb-copy">
-                    <small>Aircon servicing</small>
-                    <b>Cold air back, same week.</b>
-                    <span class="nb-cta"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp us</span>
-                  </div>
-                  <div class="nb-prices">
-                    <div><span>General service</span><b>from $XX</b></div>
-                    <div><span>Chemical wash</span><b>from $XX</b></div>
-                    <div><span>Gas top-up</span><b>from $XX</b></div>
-                  </div>
-                </div>
-                <div class="nb-gallery"><i></i><i></i><i></i><i></i></div>
-              </div>
-              <div class="cmp-handle" aria-hidden="true"><span class="cmp-knob"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
-              <span class="cmp-tag cmp-tag-before" aria-hidden="true">Before</span>
-              <span class="cmp-tag cmp-tag-after" aria-hidden="true">After</span>
-              <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: move left to see more of the new website">
-            </div>
-          </div>
-          <figcaption>Drag to compare. Example only, not a real client.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 2. PRICE: pick what you need (options and prices come from js/config.js) -->
-    <section class="section calc" id="calculator" aria-labelledby="calc-title">
-      <div class="wrap pg-wrap">
-        <div>
-          <h2 class="section-title" id="calc-title">See your price</h2>
-          <!-- "Websites from S$…": today's price, filled by js/site.js -->
-          <p class="pg-from" id="price-from" hidden></p>
-        </div>
-        <!-- One question, then the price. Question and prices come from js/config.js -->
-        <div class="pg" id="price-guide"></div>
-        <noscript>
-          <div class="pg-noscript">
-            <p><b>Website: S$350.</b> Up to 6 pages, 1 quote calculator, a booking form that sends to WhatsApp, photo gallery, Google Maps and SEO, and 2 change rounds (an extra round is S$50). Live in 3 working days after I get all the necessary info.</p>
-            <p>After launch: self-host free, Hosting S$50 a month, or Full care S$150 a month.</p>
-            <p lang="zh-Hans">网站：S$350。请启用 JavaScript，或直接 WhatsApp 我。</p>
-            <p><a href="https://wa.me/6592778104" target="_blank" rel="noopener">WhatsApp +65 9277 8104 for a price</a></p>
-          </div>
-        </noscript>
-      </div>
-    </section>
-
-    <!-- 3. PORTFOLIO: hidden until you add projects in js/config.js -->
-    <section class="section work" id="work" aria-labelledby="work-title" hidden>
-      <div class="wrap">
-        <h2 class="section-title" id="work-title">Recent work</h2>
-        <div class="work-grid" id="work-list"></div>
-      </div>
-    </section>
-
-    <!-- 3b. WHY A WEBSITE: one sourced survey stat + what a customer sees with and without a site.
-         Keep the source line at the bottom; the 45% is US data and must say so. -->
-    <section class="section why" id="why" aria-labelledby="why-title">
-      <div class="wrap">
-        <h2 class="section-title" id="why-title">Why have a website?</h2>
-        <div class="why-stat" data-reveal>
-          <p class="why-num">45%</p>
-          <p class="why-claim">of people surveyed say a business without a website feels less “real”.</p>
-        </div>
-        <div class="why-cmp" data-stagger>
-          <div class="why-card is-with" data-reveal>
-            <h3>With a website</h3>
-            <ul>
-              <li><b>On Google</b>Customers see your services, areas and prices.</li>
-              <li><b>Trust</b>They check photos and prices before messaging, so you get fewer “how much?” questions.</li>
-              <li><b>Late at night</b>The site is open at 11pm and the WhatsApp button turns a visit into an enquiry.</li>
-              <li><b>Referrals</b>A friend recommends you, they Google your name and find a real business.</li>
-              <li><b>Ownership</b>It's yours. Social pages can change or disappear.</li>
-            </ul>
-          </div>
-          <div class="why-card" data-reveal>
-            <h3>Without one</h3>
-            <ul>
-              <li><b>On Google</b>Customers see a map pin and a phone number.</li>
-              <li><b>Trust</b>They have to ask for everything, or try the next business.</li>
-              <li><b>Late at night</b>They may message whoever replies first.</li>
-              <li><b>Referrals</b>They look you up and find little to confirm you're real.</li>
-              <li><b>Ownership</b>You depend on pages you don't control.</li>
-            </ul>
-          </div>
-        </div>
-        <p class="why-source" data-reveal>Source: <a href="https://www.dreamhost.com/blog/dreamhost-2026-local-business-trust-index/" target="_blank" rel="noopener">DreamHost, 2026 Local Business Trust Index</a></p>
-      </div>
-    </section>
-
-    <!-- 4. HOW IT WORKS (also the risk-free promise) -->
-    <section class="section how" id="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <h2 class="section-title" id="how-title">How it works</h2>
-        <ol class="how-steps" data-stagger>
-          <li data-reveal><b>Fill in the form</b><span>Tell me about your business. About 5 minutes.</span></li>
-          <li data-reveal><b>See a free preview</b><span>Your homepage, before you pay.</span></li>
-          <li data-reveal><b>Pay 50%, I build</b><span>2 rounds of changes included. An extra round is S$50.</span></li>
-          <li data-reveal><b>Live in 3 working days</b><span>After I get all the necessary info. Pay the other 50%. You own it.</span></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- TESTIMONIALS: enable when you have REAL reviews (see README step 5).
-    <section class="section testimonials" id="reviews" aria-labelledby="reviews-title">
-      <div class="wrap">
-        <h2 class="section-title" id="reviews-title">What clients say</h2>
-        <div class="quotes" data-stagger>
-          <figure class="quote" data-reveal>
-            <blockquote><p>Paste the client's exact words here.</p></blockquote>
-            <figcaption><b>Client name</b>, Business name</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-    -->
-
-    <!-- 5. FAQ -->
-    <section class="section faq" id="faq" aria-labelledby="faq-title">
-      <div class="wrap faq-wrap">
-        <h2 class="section-title" id="faq-title">Questions</h2>
-        <div class="faq-list" data-stagger>
-          <details data-reveal>
-            <summary>What do I need to give you?</summary>
-            <div class="faq-a"><p>Your business name, services, areas, rough prices and phone photos of your work. No logo? I'll set your name in clean text. Not sure what to write? I'll help on WhatsApp. Once I have all the necessary info, you're live in 3 working days.</p></div>
-          </details>
-          <details data-reveal>
-            <summary>How do I pay?</summary>
-            <div class="faq-a"><p>By PayNow. 50% after you approve your free preview, 50% when you're happy with the finished site. No hidden fees.</p></div>
-          </details>
-          <details data-reveal>
-            <summary>Do I own the website?</summary>
-            <div class="faq-a"><p>Yes. After the final payment the site and all its files are yours, and you can work with someone else later.</p></div>
-          </details>
-          <details data-reveal>
-            <summary>What's free, and what about hosting and a domain?</summary>
-            <div class="faq-a"><p>You own your site and can host it free with my setup guide. Managed hosting is optional: Hosting is S$50 a month (hosting, SSL and basic backups, no edits included), and Full care is S$150 a month (hosting, updates, support and 2 edits a month, all handled by me). A domain of your own, like yourbusiness.sg, is optional: about S$20 to S$60 a year, bought in your name. I'll help you choose and connect it.</p></div>
-          </details>
-          <details data-reveal>
-            <summary>What if I need changes later?</summary>
-            <div class="faq-a"><p>Full care (S$150 a month) includes 2 edits a month: text, photo or price changes. On either plan, extra edits are S$50 each, and the Hosting plan (S$50 a month) includes no edits. Before launch, 2 rounds of changes are included and an extra round is S$50. Or WhatsApp me and I'll quote that one change before doing it.</p></div>
-          </details>
-          <details id="referral">
-            <summary data-zh="推荐朋友怎么算？">How does refer a friend work?</summary>
-            <div class="faq-a"><p data-zh="推荐朋友购买网站套餐：朋友减 S$30，朋友付清全款后，我用 PayNow 转 S$30 给您。朋友需在付订金前告诉我您的名字。只适用于网站套餐，不包括月费。每个订单限一次推荐优惠，推荐人数不限，不能推荐自己的生意。">Refer a friend who buys a website package: they get S$30 off, and I send you S$30 by PayNow after they pay in full. Your friend gives me your name before paying the deposit. It covers website packages only, not monthly fees. One referral discount per order, no limit on how many friends you refer, and you can't refer your own business.</p></div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tools are not part of the package: quoted one by one, on WhatsApp -->
-    <section class="ask-sec" aria-label="Staff tools and chatbots">
-      <div class="wrap">
-        <div class="pg-ask">
-          <h2 data-zh="需要员工工具或聊天机器人？">Need a staff tool or chatbot?</h2>
-          <p data-zh="工作排班、员工请假、考勤打卡、报销和佣金，或网站聊天机器人。告诉我您的需要，我会在 WhatsApp 上给您建议方案、价格、月费和日期。这些工具由我托管和管理。">Job roster, leave tracker, clock-in, claims and commission, or a website chatbot. Tell me what you need and I'll suggest a solution on WhatsApp, with the price, monthly fee and date. I host and manage these for you.</p>
-          <a class="btn btn-dark" data-wa="tools" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-zh="WhatsApp 问报价">WhatsApp me for a quote</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. CONTACT -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <div class="contact-card" data-reveal>
-          <div class="portrait">
-            <img class="portrait-fallback" src="assets/logo.svg" alt="" aria-hidden="true" width="90" height="143">
-            <img src="assets/darren.jpg" alt="Illustrated portrait of Jie" width="480" height="560" loading="lazy" decoding="async" onerror="this.remove()">
-          </div>
-          <div class="contact-copy">
-            <h2 class="section-title" id="contact-title">Talk to Jie</h2>
-            <p>You'll chat with me, the person who builds your site. No salespeople.</p>
-            <a class="btn btn-big" data-wa="contact" href="https://wa.me/6592778104" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-              <span>WhatsApp Jie</span>
-            </a>
-            <p class="contact-number"><a data-wa="contact" href="https://wa.me/6592778104" target="_blank" rel="noopener" data-wa-number>+65 9277 8104</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- 12. FOOTER -->
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div>
-        <p class="footer-brand">Jie Builds, Singapore</p>
-        <p class="footer-small">Websites for Singapore businesses.</p>
-      </div>
-      <ul class="footer-links">
-        <li><a data-wa="general" href="https://wa.me/6592778104" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a></li>
-        <li data-instagram hidden><a href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a></li>
-        <li><a href="aircon-website-design-singapore/" data-zh="冷气网站">Aircon websites</a></li>
-        <li><a href="plumber-website-design-singapore/" data-zh="水管网站">Plumber websites</a></li>
-        <li><a href="connect-domain/" data-zh="设置指南">Setup guide</a></li>
-        <li><a href="start/" data-zh="开始做您的网站">Start your website</a></li>
-        <li><a href="privacy.html">Privacy</a></li>
-      </ul>
-      <p class="footer-small footer-privacy"><span data-pixel-notice hidden>This site uses Meta Pixel cookies to measure ads. </span>WhatsApp messages are only used to reply to your enquiry. <a href="privacy.html">Read the privacy notice</a>.</p>
-      <p class="footer-small">© <span data-year>2026</span> Jie Builds</p>
-    </div>
-  </footer>
-
-  <!-- Floating WhatsApp button (phones and tablets) -->
-  <a class="wa-float" data-wa="floating" href="https://wa.me/6592778104" target="_blank" rel="noopener" aria-label="Chat with Jie on WhatsApp">
-    <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-  </a>
+<body data-page="home">
+  <div id="root"><svg class="wa-sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></symbol></svg><a class="wa-float" data-wa="true" href="https://api.whatsapp.com/send?phone=6592778104&amp;text=Hi%20Jie%2C%20I%20saw%20your%20website.%0AI'd%20like%20a%20free%20preview%20for%20my%20business.%0A%0AMy%20business%3A%20" aria-label="WhatsApp" target="_blank" rel="noopener" data-story=""><svg aria-hidden="true" focusable="false"><use href="#wa-icon"></use></svg><span class="wa-label">WhatsApp</span></a><header class="top"><a class="brand" href="./" aria-label="Jie Builds"><svg class="brand-mark" viewBox="250 56 580 920" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M624 68l191 112v58L624 350v-65l124-77-124-75z"></path><path d="M754 303v191H624V380z"></path><path d="M624 516h130v131H624zM624 673h130v131H624zM264 677h130v131H264z"></path><path d="M264 831h185v133H394a130 133 0 0 1-130-133z"></path><path d="M471 831h131v133H471zM624 831h130L624 964z"></path></g></svg><span>Jie Builds</span></a><nav class="nav" aria-label="Main"><a href="#story">How it works</a><a href="#rounds">Changes</a><a href="#style">Your look</a><a href="#price">Price</a><a href="#faq">FAQ</a><a href="./jieai/">jieAI</a></nav><div class="lang" role="group" aria-label="Language"><button type="button" aria-pressed="true">EN</button><button type="button" aria-pressed="false">中文</button></div><button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></header><div class="scene" aria-hidden="true"><div style="position: relative; width: 100%; height: 100%; overflow: hidden; pointer-events: auto;"><div style="width: 100%; height: 100%;"><canvas data-engine="three.js r187" width="1280" height="800" style="display: block; width: 1280px; height: 800px;"></canvas></div></div></div><main><section class="hero" id="hero" style="--hb: 665px;"><div class="hero-bg" aria-hidden="true"></div><div class="wrap hero-in"><h1>See your website<br><em>first.</em></h1><p class="lead">A free preview, made for your business. You pay only after you say yes.</p><p class="flat">S$250 flat. Yours to keep.</p><div class="cta"><a class="wa-btn wa-btn--big" data-wa="true" href="https://api.whatsapp.com/send?phone=6592778104&amp;text=Hi%20Jie%2C%20I%20saw%20your%20website.%0AI'd%20like%20a%20free%20preview%20for%20my%20business.%0A%0AMy%20business%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false"><use href="#wa-icon"></use></svg><span class="wa-label">Get my free preview</span></a><a class="ghost" href="#story">How it works<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div><p class="drag-hint">Drag the phone to turn it</p></section><section class="story" id="story" style="--n: 4;"><div class="story-pin"><div class="story-copy"><h2>Free preview</h2><p>Message me on WhatsApp about your business. I build your website and send you the link.</p></div><ol class="dots"><li><button type="button" class="on" aria-label="Free preview" aria-current="step"></button></li><li><button type="button" class="" aria-label="You decide"></button></li><li><button type="button" class="" aria-label="Pay after you approve"></button></li><li><button type="button" class="" aria-label="Live in 7 days"></button></li></ol></div></section><section class="rounds" id="rounds" aria-labelledby="rounds-h"><div class="wrap rounds-in"><div class="rounds-head"><h2 id="rounds-h">How free changes work</h2><p class="lead">2 rounds of changes are included before launch. A round is not one small tweak: it keeps going until you say the site is approved.</p></div><ol class="rail"><li class=""><span class="node" aria-hidden="true"><span>1</span></span><div><h3>Round 1 starts</h3><p>You send me what you want changed. One message with everything is easiest.</p></div></li><li class=""><span class="node" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-right" aria-hidden="true"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg></span><div><h3>We go back and forth</h3><p>I change the site and send it back. You can keep asking for tweaks until you are happy.</p></div></li><li class="is-ok"><span class="node" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><div><h3>You approve it</h3><p>The moment you say it is approved, round 1 is finished.</p></div></li><li class=""><span class="node" aria-hidden="true"><span>2</span></span><div><h3>Want more later? That is round 2</h3><p>If you decide to change the site again after approving it, that is round 2. It works the same way, until you approve again.</p></div></li><li class=""><span class="node" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></span><div><h3>After round 2</h3><p>More changes are S$50 a round. I tell you before I start, so there are no surprises.</p></div></li></ol><div class="covers"><div><h3>A round covers</h3><ul class="yes"><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Wording and text</li><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Photos and their order</li><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Colours and fonts</li><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Prices and services</li><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>The order of sections</li></ul></div><div><h3>Quoted first, not part of a round</h3><ul class="no"><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>A full redesign from scratch</li><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>More than 6 pages</li><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>A new tool, like another calculator</li><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>Changes after launch: Full care includes 2 edits a month, other edits are S$50 each</li></ul></div></div><p class="fair">To keep rounds quick, send your changes together in one message.</p></div></section><section class="style" id="style" aria-labelledby="style-h"><div class="wrap style-in"><div class="style-copy"><h2 id="style-h">Pick your look</h2><p class="lead">Choose a colour and a style and watch a sample site change. When you like it, send your picks to me on WhatsApp and I will build your free preview with them.</p><label class="pick-label" for="biz-name">Your business name</label><input id="biz-name" class="pick-input" maxlength="24" autocomplete="off" placeholder="Your business" type="text" value=""><div class="pick-group" role="group" aria-label="Colour"><p class="pick-label">Colour</p><div class="pick-row"><button type="button" class="swatch" aria-pressed="true" aria-label="Violet" title="Violet" style="--sw: #6A35E6;"><span></span></button><button type="button" class="swatch" aria-pressed="false" aria-label="Sky blue" title="Sky blue" style="--sw: #2450F0;"><span></span></button><button type="button" class="swatch" aria-pressed="false" aria-label="Fresh green" title="Fresh green" style="--sw: #0A7F58;"><span></span></button><button type="button" class="swatch" aria-pressed="false" aria-label="Deep teal" title="Deep teal" style="--sw: #0E7C86;"><span></span></button><button type="button" class="swatch" aria-pressed="false" aria-label="Crimson" title="Crimson" style="--sw: #C81E32;"><span></span></button><button type="button" class="swatch" aria-pressed="false" aria-label="Charcoal" title="Charcoal" style="--sw: #120D1F;"><span></span></button><span class="pick-name">Violet</span></div></div><div class="pick-group" role="group" aria-label="Headline style"><p class="pick-label">Headline style</p><div class="pick-row"><button type="button" class="chip" aria-pressed="true" style="font-family: var(--display); font-weight: 900; font-stretch: 112%; letter-spacing: -0.03em;">Bold</button><button type="button" class="chip" aria-pressed="false" style="font-family: var(--body); font-weight: 800; font-stretch: 100%; letter-spacing: -0.01em;">Clean</button><button type="button" class="chip" aria-pressed="false" style="font-family: var(--display); font-weight: 600; font-stretch: 100%; letter-spacing: -0.01em;">Soft</button></div></div><div class="pick-group" role="group" aria-label="Layout"><p class="pick-label">Layout</p><div class="pick-row"><button type="button" class="chip" aria-pressed="true">Photos first</button><button type="button" class="chip" aria-pressed="false">Prices first</button></div></div><a class="wa-btn wa-btn--big pick-send" href="https://api.whatsapp.com/send?phone=6592778104&amp;text=Hi%20Jie%2C%20I'd%20like%20a%20free%20preview.%0A%0AMy%20business%3A%20-%0AColour%3A%20Violet%0AHeadline%20style%3A%20Bold%0ALayout%3A%20Photos%20first%0A%0AWhat%20my%20business%20does%3A%20" target="_blank" rel="noopener" aria-disabled="false"><svg aria-hidden="true" focusable="false"><use href="#wa-icon"></use></svg><span class="wa-label">Send my picks on WhatsApp</span></a><p class="fine">This only picks a starting look: nothing is created until you message me, and a free preview is one per business. You can only choose from what you see here, and type your business name.</p></div><div class="sample" role="group" aria-label="Pick your look" style="--acc: #6A35E6; --soft: #EAE3FA;"><div class="sample-bar"><b style="font-family: var(--display); font-weight: 900; font-stretch: 112%; letter-spacing: -0.03em;">Your business</b><span><i>Services</i><i>Prices</i><i>Contact</i></span></div><div class="sample-hero"><h3 style="font-family: var(--display); font-weight: 900; font-stretch: 112%; letter-spacing: -0.03em;">Your business</h3><p>Aircon, plumbing, cleaning: tell people what you do.</p><span class="sample-wa"><svg aria-hidden="true" focusable="false"><use href="#wa-icon"></use></svg>WhatsApp us</span></div><div class="sample-photos"><i></i><i></i><i></i></div><div class="sample-photos sample-foot"><i></i><i></i><i></i></div></div></div></section><section class="price" id="price"><div class="wrap price-in"><div class="price-big"><h2>One price.</h2><p class="amount"><span>S$</span>250</p><p class="per">one time, yours to keep</p><a class="wa-btn wa-btn--big" data-wa="true" href="https://api.whatsapp.com/send?phone=6592778104&amp;text=Hi%20Jie%2C%20I%20saw%20your%20website.%0AI'd%20like%20a%20free%20preview%20for%20my%20business.%0A%0AMy%20business%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false"><use href="#wa-icon"></use></svg><span class="wa-label">Get my free preview</span></a></div><div class="price-list"><ul class="checks"><li>Up to 6 pages</li><li>Quote calculator + booking form</li><li>Photo gallery + Google Maps</li><li>SEO and GEO</li><li>English + 中文 switch</li><li>2 change rounds</li></ul><p class="note">Free preview first. After you approve it, pay 50/50 by PayNow.</p></div></div></section><section class="after wrap" aria-labelledby="after-h"><h2 id="after-h">After launch, who looks after it?</h2><ul class="after-rows"><li><div><h3>Self-host</h3><p>You host it with my setup guide.</p></div><b>Free</b></li><li><div><h3>Hosting</h3><p>Hosting, SSL and basic backups. No edits included.</p></div><b>S$50/mo</b></li><li><div><h3>Full care</h3><p>Hosting, updates, support and 2 edits a month.</p></div><b>S$150/mo</b></li></ul><p class="after-note">Extra edits are S$50 each on Hosting or Full care. Your own domain is optional, about S$20 to S$60 a year, bought in your name.</p></section><section class="work wrap" id="work"><h2>A real client site</h2><a class="shot" href="https://onestopcooling.online/" target="_blank" rel="noopener"><img alt="OneStop Cooling" loading="lazy" src="work/onestop-cooling.webp"></a><div class="work-cap"><div><strong>OneStop Cooling</strong><p>Aircon servicing, Sengkang. Live website with a price calculator.</p></div><a class="ghost dark" href="https://onestopcooling.online/" target="_blank" rel="noopener">Visit the site<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></section><section class="geo" id="geo" aria-labelledby="geo-h"><div class="wrap geo-in"><div class="geo-copy"><h2 id="geo-h">SEO and GEO included</h2><p class="lead">More people now ask Google AI, Gemini or ChatGPT instead of scrolling a list of links. Your website is built so Google and AI assistants can read it, understand your business and describe it correctly.</p><ul class="geo-list"><li><b>SEO: be found on Google.</b>Clear page titles, headings and descriptions, a sitemap, fast pages on mobile, Google Maps and structured data.</li><li><b>GEO: be described correctly by AI.</b>Your services, areas, prices and contact written as plain facts, with structured data that matches what visitors see.</li></ul><p class="fine">Nobody can promise a ranking. What I do is make sure your site is ready to be found and read correctly.</p></div><div class="geo-try"><h3>Try it yourself</h3><p class="geo-sub">Ask an AI about a business I built a site for.</p><div class="geo-card"><p class="geo-q">“Who is OneStop Cooling, the aircon servicing company in Sengkang, Singapore?”</p><div class="geo-actions"><button type="button" class="btn-ink small">Ask Gemini<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button><a class="ghost dark small" href="https://www.google.com/search?udm=50&amp;q=Who%20is%20OneStop%20Cooling%2C%20the%20aircon%20servicing%20company%20in%20Sengkang%2C%20Singapore%3F" target="_blank" rel="noopener">Ask Google AI Mode<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div><div class="geo-card"><p class="geo-q">“Who is Jie Builds, and what does he offer small businesses in Singapore?”</p><div class="geo-actions"><button type="button" class="btn-ink small">Ask Gemini<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button><a class="ghost dark small" href="https://www.google.com/search?udm=50&amp;q=Who%20is%20Jie%20Builds%2C%20and%20what%20does%20he%20offer%20small%20businesses%20in%20Singapore%3F" target="_blank" rel="noopener">Ask Google AI Mode<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div><p class="geo-fine">The answer comes from Google's AI and can be imperfect.</p></div></div></section><section class="why wrap" id="why" aria-labelledby="why-h"><h2 id="why-h">Why have a website?</h2><p class="why-stat"><b>45%</b><span>of people surveyed say a business without a website feels less “real”.</span></p><div class="why-cmp"><div class="why-card on"><h3>With a website</h3><ul><li><b>On Google</b>Customers see your services, areas and prices.</li><li><b>Trust</b>They check photos and prices before messaging, so you get fewer “how much?” questions.</li><li><b>Late at night</b>The site is open at 11pm and the WhatsApp button turns a visit into an enquiry.</li><li><b>Referrals</b>A friend recommends you, they Google your name and find a real business.</li><li><b>Ownership</b>It's yours. Social pages can change or disappear.</li></ul></div><div class="why-card"><h3>Without one</h3><ul><li><b>On Google</b>Customers see a map pin and a phone number.</li><li><b>Trust</b>They have to ask for everything, or try the next business.</li><li><b>Late at night</b>They may message whoever replies first.</li><li><b>Referrals</b>They look you up and find little to confirm you're real.</li><li><b>Ownership</b>You depend on pages you don't control.</li></ul></div></div><p class="why-source">Source: <a href="https://www.dreamhost.com/blog/dreamhost-2026-local-business-trust-index/" target="_blank" rel="noopener">DreamHost, 2026 Local Business Trust Index</a></p></section><section class="more"><div class="wrap more-in"><div><h2>Want changes by request later?</h2><p>jieAI is coming soon: ask for a change, see a preview, then push it live.</p></div><a class="btn-ink" href="./jieai/">See jieAI<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></section><section class="faq wrap" id="faq"><h2>Questions</h2><div><details><summary>What do I need to give you?<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Your business name, services, areas, rough prices and phone photos of your work. No logo? I'll set your name in clean text. Not sure what to write? I'll help on WhatsApp. Once I have all the necessary info, you're live within 7 days.</p></details><details><summary>How do I pay?<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Singapore: PayNow. Anywhere else: we pick the easiest way on WhatsApp. 50% after you approve your free preview, 50% when you're happy with the finished site. No hidden fees.</p></details><details><summary>How do the free rounds of changes work?<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>You get 2 rounds before launch. Round 1 keeps going until you approve the site. If you then decide to change it again, that is round 2, which also runs until you approve. More changes after that are S$50 a round, and I tell you first.</p></details><details><summary>Do I own the website?<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Yes. After the final payment the site and all its files are yours, and you can work with someone else later.</p></details><details><summary>What's free, and what about hosting and a domain?<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>You own your site and can host it free with my setup guide. Managed hosting is optional: Hosting is S$50 a month (hosting, SSL and basic backups, no edits included), and Full care is S$150 a month (hosting, updates, support and 2 edits a month, all handled by me). Your own domain, like yourbusiness.com, is optional too: about S$20 to S$60 a year, bought in your name.</p></details><details><summary>What if I need changes after launch?<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>Full care includes 2 edits a month: text, photo or price changes. On either plan, extra edits are S$50 each, and the Hosting plan includes no edits. Or WhatsApp me and I'll quote that one change before I start.</p></details><details><summary>What do SEO and GEO mean, and what is included?<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>SEO is being found on Google. GEO is being described correctly when people ask Google AI, Gemini or ChatGPT. Both are included: clear titles, headings and descriptions, a sitemap, fast mobile pages, Google Maps, and your services, areas, prices and contact written as plain facts with matching structured data. I can't promise rankings, but I make sure your site is ready to be found and read correctly.</p></details><details><summary>Will AI assistants find my business?<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p>They can only describe what they can find and trust, so I make your site easy to read and keep your details consistent. Many shops also need an up-to-date Google Business Profile and Facebook page, and I will tell you what to fix. Try it yourself: ask Gemini about OneStop Cooling, a Sengkang aircon business I built a site for.</p></details></div></section><section class="final"><div class="wrap"><h2>See your website first.</h2><a class="wa-btn wa-btn--big" data-wa="true" href="https://api.whatsapp.com/send?phone=6592778104&amp;text=Hi%20Jie%2C%20I%20saw%20your%20website.%0AI'd%20like%20a%20free%20preview%20for%20my%20business.%0A%0AMy%20business%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false"><use href="#wa-icon"></use></svg><span class="wa-label">Get my free preview</span></a></div></section></main><footer class="foot"><a class="brand" href="./" aria-label="Jie Builds"><svg class="brand-mark" viewBox="250 56 580 920" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M624 68l191 112v58L624 350v-65l124-77-124-75z"></path><path d="M754 303v191H624V380z"></path><path d="M624 516h130v131H624zM624 673h130v131H624zM264 677h130v131H264z"></path><path d="M264 831h185v133H394a130 133 0 0 1-130-133z"></path><path d="M471 831h131v133H471zM624 831h130L624 964z"></path></g></svg><span>Jie Builds</span></a><p>Jie Builds, Singapore</p><a class="ig" href="https://jiebuilds.com/privacy.html">Privacy</a><a class="ig" href="https://instagram.com/jiebuilds" target="_blank" rel="noopener">Instagram @jiebuilds</a></footer></div>
+  <script src="./config.js"></script>
+  <script>
+    (function () { var c = window.SITE_CONFIG, m = c.whatsappMessages["home"]; window.WA_CONFIG = { phone: c.whatsappNumber, messages: m }; })();
+  </script>
+  <script src="./whatsapp.js"></script>
 </body>
 </html>

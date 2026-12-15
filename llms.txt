@@ -1,0 +1,15 @@
+# Jie Builds
+
+> Websites for small businesses, built and handled personally by one person in Singapore (Jie). A free design preview comes first, the client owns the website, and SEO and GEO (being found on Google and described correctly by AI assistants) are included. Prices are shown on the home page and are the source of truth.
+
+## Pages
+- [Home: offer, price calculator, FAQ](https://jiebuilds.com/): what is included, how it works, prices, questions.
+- [Start your website](https://jiebuilds.com/start/): a 5-minute form to request a free design preview.
+- [Setup guide](https://jiebuilds.com/connect-domain/): how a client hosts their own site for free.
+- [Premium 3D websites](https://jiebuilds.com/premium/): custom 3D sites for construction, lift and engineering firms.
+- [jieAI (coming soon)](https://jiebuilds.com/jieai/): ask for a change to your website, see a preview, then choose whether it goes live.
+- [Privacy](https://jiebuilds.com/privacy.html)
+
+## Contact
+- WhatsApp: https://wa.me/6592778104 (+65 9277 8104)
+- Instagram: https://www.instagram.com/jiebuilds/

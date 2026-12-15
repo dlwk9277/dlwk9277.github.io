@@ -17,7 +17,7 @@ DEMOS = ["winter-cool-preview", "city-ac-preview", "onestop-cooling-preview", "g
          "eletec-preview", "eletec-arrival-preview", "eletec-lift-preview",
          "ah-boon-aircon-preview", "jia-cleaning-preview"]
 PATHS = ["/", "/?lang=zh", "/start", "/start/", "/premium", "/premium/", "/connect-domain", "/connect-domain/",
-         "/aircon-website-design-singapore/", "/plumber-website-design-singapore/", "/privacy.html", "/privacy",
+         "/privacy.html", "/privacy",
          "/index.html", "/robots.txt", "/sitemap.xml", "/favicon.ico", "/css/style.css", "/js/config.js",
          "/winter-cool-preview/contact.html", "/winter-cool-preview/contact.html?pay=cards",
          "/eletec-arrival-preview/classic/", "/ig-media/README.md", "/no-such-page", "/no-such-folder/"]

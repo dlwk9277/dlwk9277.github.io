@@ -4,7 +4,7 @@
    Everything it sends back is shown as plain text, never as HTML. */
 (function () {
   "use strict";
-  var API = "https://chat.jiebuilds.com/webhook/setup-guide-chat";
+  var API = "https://chat.jiebuilds.com/webhook/setup-guide-stream";
   var LIMIT = 300;            /* the helper cuts longer messages */
   var WAIT = 60000;           /* web-search answers can take 20 s or more */
   var doc = document;
@@ -128,13 +128,10 @@
     }
     return d;
   }
-  function answer(data, question) {
-    var m = bot();
-    if (data.status === "web") m.append(el("p", "chat-tag", say("From a web search: check it before relying on it.", "来自网络搜索：请先核实。")));
-    m.append(el("p", "", String(data.reply)));
+  function finish(m, p, data, question) {   /* after the last piece: tag, sources, WhatsApp link */
+    if (data.status === "web") m.insertBefore(el("p", "chat-tag", say("From a web search: check it before relying on it.", "来自网络搜索：请先核实。")), p);
     (Array.isArray(data.sources) ? data.sources : []).slice(0, 4).forEach(function (s) { if (s) m.append(source(s)); });
     if (data.status === "not_covered" || data.status === "private") m.append(whatsapp(question));
-    add(m);
   }
   function problem(text, question) {
     var m = bot("chat-problem");
@@ -169,20 +166,43 @@
     var stop = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (stop) stop.abort(); }, WAIT);
 
+    var m = null, p = null, text = "", fin = null;
     fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), credentials: "omit", signal: stop && stop.signal })
       .then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (data) { return { ok: r.ok, data: data || {} }; });
+        if (!r.ok || !r.body) throw new Error("no stream");
+        var reader = r.body.getReader(), dec = new TextDecoder(), buf = "";
+        function event(line) {
+          if (line.indexOf("data: ") !== 0) return;
+          var o; try { o = JSON.parse(line.slice(6)); } catch (e) { return; }
+          if (o.t) {
+            text += String(o.t);
+            if (!m) { wait.remove(); m = bot(); p = el("p"); m.append(p); add(m); }   /* first piece: swap the wait note for the reply */
+            p.textContent = text;
+          } else if (o.done) { fin = o; }
+        }
+        function pump() {
+          return reader.read().then(function (r) {
+            if (r.done) return;
+            buf += dec.decode(r.value, { stream: true });
+            var k;
+            while ((k = buf.indexOf("\n\n")) >= 0) { event(buf.slice(0, k)); buf = buf.slice(k + 2); }
+            return fin ? undefined : pump();
+          });
+        }
+        return pump();
       })
-      .then(function (r) {
+      .then(function () {
+        if (!fin) throw new Error("no done event");
         wait.remove();
-        var answered = r.ok && r.data.status !== "unavailable" && !!r.data.reply;
         /* never repeat a question jieAI marked private, or one that got no answer */
-        previous = answered && r.data.status !== "private" ? question : "";
-        if (answered) answer(r.data, question);
-        else problem(say("jieAI is busy right now. Please try again later.", "jieAI 现在很忙，请稍后再试。"), question);
+        var answered = fin.status !== "unavailable" && !!text;
+        previous = answered && fin.status !== "private" ? question : "";
+        if (answered) finish(m, p, fin, question);
+        else { if (m) m.remove(); problem(say("jieAI is busy right now. Please try again later.", "jieAI 现在很忙，请稍后再试。"), question); }
       })
       .catch(function () {
         wait.remove();
+        if (m) m.remove();
         previous = "";
         problem(say("I couldn’t reach jieAI. Check your internet and try again.", "无法连接 jieAI，请检查网络后再试。"), question);
       })

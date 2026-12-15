@@ -40,6 +40,13 @@ window.SITE_CONFIG = {
      While it says "YOUR_PIXEL_ID" the pixel does NOT load.             */
   metaPixelId: "YOUR_PIXEL_ID",
 
+  /* ---------- "HOW IT WORKS" FLIPPING PHONE ----------------------------------
+     The pinned 3D section where the phone turns once per step (js/story3d.js).
+     true = on, false = everyone just sees the plain 4-step list. If it lags on
+     phones, set phone: false. It is also skipped automatically for reduced
+     motion, data saver, slow connections, weak phones and browsers without WebGL. */
+  story3d: { phone: true, desktop: true },
+
   /* ---------- REFER A FRIEND --------------------------------------------
      amount: S$ off for the friend, and the same S$ sent to the referrer.
      Stacks with any sale. 0 hides the banner strip and the calculator note.
@@ -58,8 +65,38 @@ window.SITE_CONFIG = {
      original prices (oldPrice), so the original price stays a real price.
      Lunar dates (Chinese New Year, Hari Raya, Deepavali) move every year:
      check them on mom.gov.sg ("public holidays").                       */
-  saleEvents: [],  /* none since 2026-12-10: flat S$350 all year. To bring sales back: add { name, from, to } here AND an oldPrice to the package */
+  saleEvents: [],  /* none since 2026-12-10: flat S$250 all year. To bring sales back: add { name, from, to } here AND an oldPrice to the package */
 
+
+
+  /* ---------- CURRENCY (prices shown in the visitor's own money) ----------
+     Everything in the site is written in Singapore dollars (S$). js/currency.js
+     rewrites it for visitors in other countries.
+     - basePrice: the standard website price in S$. Each currency's "price" is what
+       that same website costs there (set by hand, clean numbers).
+     - rate: 1 S$ in that currency. Other amounts (S$50 a month etc.) use rate, rounded to "step".
+       These rates are rough and fixed: check them now and then.
+     - countries: two-letter codes that get this currency. Anyone else gets "fallback".
+     The visitor can always pick another currency in the "Prices in" menu. */
+  currency: {
+    basePrice: 250,
+    fallback: "USD",
+    list: [
+      { code: "SGD", symbol: "S$",  rate: 1,     step: 1,    price: 250,     countries: ["SG"] },
+      { code: "USD", symbol: "US$", rate: 0.78,  step: 5,    price: 199,     countries: ["US", "PR", "EC", "SV", "PA"] },
+      { code: "GBP", symbol: "£",   rate: 0.58,  step: 5,    price: 149,     countries: ["GB", "IM", "JE", "GG"] },
+      { code: "EUR", symbol: "€",   rate: 0.67,  step: 5,    price: 179,     countries: ["DE","FR","ES","IT","NL","BE","IE","PT","AT","FI","GR","LU","SK","SI","EE","LV","LT","MT","CY","HR"] },
+      { code: "AUD", symbol: "A$",  rate: 1.2,   step: 5,    price: 299,     countries: ["AU", "NZ"] },
+      { code: "CAD", symbol: "C$",  rate: 1.08,  step: 5,    price: 269,     countries: ["CA"] },
+      { code: "MYR", symbol: "RM",  rate: 3.4,   step: 10,   price: 849,     countries: ["MY", "BN"] },
+      { code: "IDR", symbol: "Rp ", rate: 12500, step: 50000, price: 3100000, countries: ["ID"] },
+      { code: "INR", symbol: "₹",   rate: 66,    step: 100,  price: 16500,   countries: ["IN"] },
+      { code: "PHP", symbol: "₱",   rate: 45,    step: 50,   price: 11250,   countries: ["PH"] }
+    ],
+    /* instant first guess from the device time zone, before the IP lookup answers */
+    zones: { "Asia/Singapore": "SG", "Asia/Kuala_Lumpur": "MY", "Asia/Kuching": "MY", "Asia/Jakarta": "ID", "Asia/Pontianak": "ID", "Asia/Makassar": "ID", "Asia/Manila": "PH", "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Europe/London": "GB", "Europe/Dublin": "IE", "Australia/Sydney": "AU", "Australia/Melbourne": "AU", "Australia/Brisbane": "AU", "Australia/Perth": "AU", "Australia/Adelaide": "AU", "Pacific/Auckland": "NZ", "America/Toronto": "CA", "America/Vancouver": "CA", "America/Edmonton": "CA", "America/Halifax": "CA", "America/Winnipeg": "CA" },
+    regions: { America: "USD", Europe: "EUR" }
+  },
 
   /* ---------- THE PACKAGE + "SEE YOUR PRICE" --------------
      One package: a static website. The sale banner, "Websites from" and the
@@ -69,7 +106,7 @@ window.SITE_CONFIG = {
      - If you change a price or a promise, also update the text copies listed
        in README.md section 4 (FAQ, search descriptions, share image).      */
   packages: [
-    { id: "web", name: "Website", price: 350 }
+    { id: "web", name: "Website", price: 250 }
   ],
 
   /* The visitor answers one question (what happens after launch) and sees the
@@ -93,7 +130,8 @@ window.SITE_CONFIG = {
       { text: "Up to {pages} pages",                            textZh: "最多 {pages} 页" },
       { text: "1 quote calculator",                             textZh: "1 个报价计算器" },
       { text: "Booking form that sends to WhatsApp",            textZh: "发送到 WhatsApp 的预约表单" },
-      { text: "Photo gallery, Google Maps and Google SEO",      textZh: "照片库、谷歌地图和谷歌搜索优化" },
+      { text: "Photo gallery and Google Maps",                 textZh: "照片库和谷歌地图" },
+      { text: "SEO and GEO (found on Google and by AI assistants)", textZh: "SEO 和 GEO（让 Google 和 AI 助手找到您）" },
       { text: "2 change rounds (an extra round is S${rounds})", textZh: "2 轮修改（额外一轮 S${rounds}）" }
     ]
   },

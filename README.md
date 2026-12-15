@@ -12,8 +12,6 @@ connect-domain/   Setup guide for clients (see "Setup guide" below)
 404.html          "Page not found" page
 js/config.js      ← YOUR SETTINGS: WhatsApp, prices, Instagram, Pixel, portfolio
 js/site.js        Site behaviour (you normally don't need to touch this)
-js/intro.js       The 3D phone intro on the home page (see "Phone intro" below)
-js/phone3d.js     The 3D phone itself (built file, don't edit by hand)
 css/style.css     All styling
 assets/           Images, icons, fonts, social share image
 robots.txt, sitemap.xml   For Google
@@ -23,15 +21,9 @@ Almost everything you'll want to change lives in **`js/config.js`**. Open it in 
 
 ---
 
-## 1. Add your photo
+## 1. Photo
 
-1. Choose a friendly, well-lit photo of yourself: head and shoulders, plain background.
-2. Crop it to **portrait shape, about 6:7** (for example **600 × 700 pixels**). Keep it under **200 KB**. You can resize and compress it for free at [squoosh.app](https://squoosh.app).
-3. Name it exactly **`darren.jpg`** (lowercase).
-4. Put it in the **`assets`** folder: `assets/darren.jpg`.
-5. Push to GitHub (step 6).
-
-Until the photo exists, the contact section shows a blue "DL" monogram instead.
+No photo of Jie is used on the site (Jie, 2026-12-15). The contact section shows the Jie Builds logo instead. Do not add `assets/darren.jpg`.
 
 ## 2. Add your Instagram handle
 
@@ -87,12 +79,12 @@ When you set up an ad campaign aimed at messages or leads, choose this Pixel and
 
 All in `js/config.js`:
 
-- **Price:** one package, **Website**, in the `packages` list. `price` is the price (S$350 flat since 2026-12-10). `oldPrice` is optional: only add it, with `saleEvents`, to run a sale. Type plain numbers with no `S$` and no commas.
+- **Price:** one package, **Website**, in the `packages` list. `price` is the price (S$250 flat since 2026-12-10). `oldPrice` is optional: only add it, with `saleEvents`, to run a sale. Type plain numbers with no `S$` and no commas.
 - **"See your price":** the `calculator` block. `plans` are the three answers to "after launch" (Self-host S$0, Hosting S$50/month, Full care S$150/month; nothing is picked for the visitor); `included` is the list on the result; `extraRoundPrice` is the price of a third change round. Every text has an English field and a Chinese field ending in `Zh`. The `hosting` block holds the extra-edit price (S$50) and repeats the other numbers for reference.
 - **Other WhatsApp messages:** the `whatsappMessages` block. `contact` is the bottom section and `floating` is the round button. Write them normally; the site handles the link encoding.
 - **WhatsApp number:** `whatsappNumber: "6592778104"`, as country code + number, digits only. This updates every button and the number shown on the page. If you ever change it, also find-and-replace `6592778104` and `+65 9277 8104` in `index.html`, `privacy.html`, `404.html` and `start/index.html` (fallback links and Google's business details). The comment in `config.js` lists the exact spots.
 
-> If you change a price or a promise, also update the text copies: the `<meta name="description">` line and `priceRange` / `lowPrice` / `highPrice` near the top of the home, aircon and plumber pages; the `S$350` price there and in `js/i18n.js`; the `<noscript>` block under "See your price" on those three pages; the FAQ answers (English in the pages, 中文 in `js/i18n.js` and `data-zh`); and the "how it works" steps. The share image `assets/og-image.png` also shows the range; its source is kept outside this repo (`~/sites/brand/og/`), so ask for a re-render. After changing the image, bump `?v=` on the `og:image` and `twitter:image` lines so WhatsApp and Facebook fetch the new one.
+> If you change a price or a promise, also update the text copies: the `<meta name="description">` line and `priceRange` / `lowPrice` / `highPrice` near the top of the home, aircon and plumber pages; the `S$250` price there and in `js/i18n.js`; the `<noscript>` block under "See your price" on those three pages; the FAQ answers (English in the pages, 中文 in `js/i18n.js` and `data-zh`); and the "how it works" steps. The share image `assets/og-image.png` also shows the range; its source is kept outside this repo (`~/sites/brand/og/`), so ask for a re-render. After changing the image, bump `?v=` on the `og:image` and `twitter:image` lines so WhatsApp and Facebook fetch the new one.
 
 ### Sale calendar (the discount changes by itself)
 
@@ -186,17 +178,9 @@ All links are relative, so the site also works at `username.github.io/repo-name/
 
 ---
 
-## Phone intro (first screen of the home page)
+## Phone intro: removed (Jie, 2026-12-15)
 
-One swipe (or scroll, tap or arrow key) turns a 3D phone to face you, three example notifications arrive, and the screen opens into the website, about 4 seconds in all. The page holds still while it plays; a second swipe finishes it straight away. It plays once each time the page is opened.
-
-- **Speed:** edit the times in `TIMES` near the top of `js/intro.js` (milliseconds after the swipe).
-
-- **Words:** English is in `index.html` (search for `id="intro"`). Chinese is in `js/i18n.js` (search for `intro`).
-- **The notifications are examples**, and the screen says so. Keep that label.
-- **Turn it off:** in `index.html`, delete the line `h.classList.add("intro", "intro-playing");`.
-- **Who doesn't see it:** reduced motion, data saver, screens under 600 px tall, links to a section (such as `/#work`), going Back to the page, or no JavaScript. They get the normal page.
-- **Change the phone's shape or wallpaper:** edit `~/sites/models/jiebuilds-phone/src/index.js`, run `sh build.sh` there, then `node poster.js` to redo the still picture.
+The 3D phone intro was taken out: the home page opens on the hero. Copies for bringing it back: `~/sites/references/jiebuilds-intro-files-2026-12-15.tar.gz` (intro.js, phone3d.js, intro-phone.webp) and `~/sites/references/index.html.with-intro-2026-12-15`; the phone source is `~/sites/models/jiebuilds-phone`. Some unused `.intro-*` rules remain in `css/style.css` and are harmless.
 
 ## Intake form (`/start/`)
 
@@ -240,3 +224,16 @@ jieAI is the AI chat assistant on `/connect-domain/`: `js/chat.js` and `css/chat
 `https://chat.jiebuilds.com/webhook/setup-guide-chat`, which only accepts requests from `https://jiebuilds.com`
 (and the test preview). Each request also carries `previous` (the last answered question, max 300 characters, memory only, not after a "private" reply). It must always say it is AI. What `privacy.html#chat` promises: chats kept 90 days,
 n8n run history about 14 days, may be read by Google. If the service changes, update that section.
+
+## SEO and GEO (added 2026-12-15)
+- Page `<title>`, meta description, Open Graph and the JSON-LD block in `index.html` all repeat the offer and price (S$250, hosting S$50/month, Full care S$150/month). When a price or promise changes, update the visible text, the meta description, the JSON-LD `Offer` entries and the FAQ answers together.
+- The `FAQPage` JSON-LD must match the visible FAQ word for word (Google requires structured data to match the page). After editing an FAQ answer, regenerate it: copy the answer into the JSON-LD `acceptedAnswer`, or ask the web agent.
+- `robots.txt` names the AI crawlers and allows them. `llms.txt` is optional (Google does not use it) and deliberately has no prices.
+- Checklist for client sites: `~/sites/.claude/skills/seo-geo-client-sites/SKILL.md`.
+
+## "How it works": the flipping phone (added 2026-12-15)
+- The home page's "How it works" is one pinned section: a 3D phone in the middle turns once per scroll step and shows that step's screen (form, free preview, pay 50%, live OneStop site). The 4 steps' words come from the plain list in `index.html` (and Chinese from `js/i18n.js`), so editing that list edits the section.
+- The plain list stays in the page (Google, AI readers, screen readers, no JavaScript). It is what visitors get with reduced motion, data saver, 2G, weak phones and no WebGL.
+- `js/story3d.js` is a built file (about 1.1 MB, 316 KB compressed) loaded only when the visitor scrolls near the section. Source and build: `~/sites/jiebuilds-react` (`npm run build:embed`, then copy `dist-embed/story3d.js` here and bump its `?v=` in `js/site.js`).
+- Turn it off for phones or desktop in `js/config.js`: `story3d: { phone: true, desktop: true }`.
+- The screens drawn on the phone say "50%", never a currency amount, so they stay right in every currency.
