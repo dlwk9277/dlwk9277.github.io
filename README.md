@@ -1,25 +1,44 @@
 # Jie: freelance website
 
-Live site: **https://jiebuilds.com/**
+Live site: **https://jiebuilds.com/** (GitHub Pages, repo `dlwk9277/dlwk9277.github.io`, branch `main`).
 
-Plain HTML, CSS and JavaScript. There's no build step: what's in this folder is exactly what GitHub Pages serves.
+## How the site is built (updated 2026-12-16)
+
+The **home page (`/`) and `/jieai/` are a React + Three.js build**, not hand-written HTML. Their source is **not in this repo**: it is `~/sites/jiebuilds-react` on the server. This repo holds only the built files. **Do not edit `assets/main-*.js`, `assets/Pages-*`, `assets/PhoneScene-*`, `assets/jieai-*`**: they are overwritten on every build.
+
+The other pages are still plain HTML, CSS and JavaScript with no build step: `start/` (intake form), `connect-domain/` (setup guide), `privacy.html`, `404.html`. The `premium/` page is built by the studio agent (see below).
 
 ```
-index.html        The main page (all sections)
-privacy.html      Privacy notice (Meta Pixel + WhatsApp)
-start/            Client intake form: jiebuilds.com/start (see "Intake form" below)
-connect-domain/   Setup guide for clients (see "Setup guide" below)
-404.html          "Page not found" page
-js/config.js      ← YOUR SETTINGS: WhatsApp, prices, Instagram, Pixel, portfolio
-js/site.js        Site behaviour (you normally don't need to touch this)
-css/style.css     All styling
-assets/           Images, icons, fonts, social share image
-robots.txt, sitemap.xml   For Google
+index.html        Home page shell: title, description, canonical, robots, schema (JSON-LD) live HERE; the page itself is the React build
+jieai/index.html  jieAI page shell (same build)
+assets/           Built React files (hashed names) + images, icons, fonts, guide videos, share image
+config.js         ← YOUR SETTINGS for the home page: WhatsApp number + messages, prices, plan, currency, Instagram, work example
+currency.js, whatsapp.js, whatsapp.css   used by the home page
+fonts/, work/     fonts and the client example image used by the home page
+privacy.html, 404.html, start/, connect-domain/   plain pages (they use js/ and css/)
+js/, css/         scripts and styles for the plain pages only (the home page no longer uses js/site.js or css/style.css)
+robots.txt, sitemap.xml, llms.txt   For Google and AI readers
 ```
 
-Almost everything you'll want to change lives in **`js/config.js`**. Open it in any text editor. Keep the quotes `""` and the commas at the end of lines.
+### Change a price, number, link or WhatsApp message on the home page
+Edit **`config.js`** here (plain file, no build needed): `websitePrice`, `extraRoundPrice`, `hostingPrice`, `carePrice`, `plan`, `whatsappNumber`, `whatsappMessages`, `instagramHandle`, `currency`, `projects`. Prices are also written in the words of the page (`src/i18n.js`, `src/content.js` in `~/sites/jiebuilds-react`) and in the `<meta>` lines of `index.html`, so change them together.
+
+### Change the words, the design or the phone animation
+Work in `~/sites/jiebuilds-react` (its README lists every file), then:
+```bash
+cd ~/sites/jiebuilds-react && npm run build        # makes dist/
+```
+Then copy the new hashed files from `dist/assets/` into this repo's `assets/`, delete the old hashed `main-*`, `Pages-*`, `PhoneScene-*`, `jieai-*` files, and change the file names in the three `<script>`/`<link>` lines of `index.html` and `jieai/index.html`. **Keep this repo's `index.html` head** (it has the SEO tags; the build's own `index.html` is `noindex` and is for previews only). Last done 2026-12-16 (`3787185`).
+
+### The phone on the home page
+One 3D phone for the whole page. It opens zoomed in, settles into the hero, then turns once per scroll step. Screen 0 is the hero ("More enquiries."); screens 1 to 4 match the four steps (fill in the form, free preview, pay 50%, live in 7 days). Screens are drawn in `src/screens.js`; the order must match the steps in `src/content.js` (`how`). Colours: the logo's J blue `#AFC6EE` is the accent on the phone, the story buttons, the price band and the after-launch buttons.
 
 ---
+
+## Notes below this line: older notes, check before use
+
+Sections 3 to 5, 7 and 8 and the two phone sections at the end were written for the previous plain-HTML home page (replaced 2026-12-15 and again 2026-12-16). Their file names (`js/config.js`, `js/site.js`, `css/style.css`, sale calendar, calculator, testimonials, animations) no longer apply to the home page. The Photo rule, the intake form, setup guide, Premium, jieAI chat, SEO and GEO sections still apply.
+
 
 ## 1. Photo
 
@@ -178,10 +197,6 @@ All links are relative, so the site also works at `username.github.io/repo-name/
 
 ---
 
-## Phone intro: removed (Jie, 2026-12-15)
-
-The 3D phone intro was taken out: the home page opens on the hero. Copies for bringing it back: `~/sites/references/jiebuilds-intro-files-2026-12-15.tar.gz` (intro.js, phone3d.js, intro-phone.webp) and `~/sites/references/index.html.with-intro-2026-12-15`; the phone source is `~/sites/models/jiebuilds-phone`. Some unused `.intro-*` rules remain in `css/style.css` and are harmless.
-
 ## Intake form (`/start/`)
 
 Send clients **https://jiebuilds.com/start**. One question per screen, then "Check your answers", then **Send on WhatsApp** (to `whatsappNumber` in `js/config.js`) with **Copy message** as a backup. It uses a `wa.me` link, except when the answers contain emoji (`wa.me` damages them), when it uses `api.whatsapp.com/send`. The client still has to press send, and send their photos in the chat.
@@ -231,9 +246,6 @@ n8n run history about 14 days, may be read by Google. If the service changes, up
 - `robots.txt` names the AI crawlers and allows them. `llms.txt` is optional (Google does not use it) and deliberately has no prices.
 - Checklist for client sites: `~/sites/.claude/skills/seo-geo-client-sites/SKILL.md`.
 
-## "How it works": the flipping phone (added 2026-12-15)
-- The home page's "How it works" is one pinned section: a 3D phone in the middle turns once per scroll step and shows that step's screen (form, free preview, pay 50%, live OneStop site). The 4 steps' words come from the plain list in `index.html` (and Chinese from `js/i18n.js`), so editing that list edits the section.
-- The plain list stays in the page (Google, AI readers, screen readers, no JavaScript). It is what visitors get with reduced motion, data saver, 2G, weak phones and no WebGL.
-- `js/story3d.js` is a built file (about 1.1 MB, 316 KB compressed) loaded only when the visitor scrolls near the section. Source and build: `~/sites/jiebuilds-react` (`npm run build:embed`, then copy `dist-embed/story3d.js` here and bump its `?v=` in `js/site.js`).
-- Turn it off for phones or desktop in `js/config.js`: `story3d: { phone: true, desktop: true }`.
-- The screens drawn on the phone say "50%", never a currency amount, so they stay right in every currency.
+## "How it works": the flipping phone (old embed, now unused)
+
+Before 2026-12-15 this was a separate file (`js/story3d.js`) added to the plain-HTML home. The home page now uses the same phone as the whole page, built in `~/sites/jiebuilds-react`. `js/story3d.js` is no longer loaded by the home page.
