@@ -53,8 +53,17 @@ window.SITE_CONFIG = {
   projects: [
     {
       name: "OneStop Cooling",
+      type: "Aircon servicing, Sengkang. Live website with a price calculator.",
+      typeZh: "盛港冷气保养。含价格计算器的已上线网站。",
       image: "work/onestop-cooling.webp",
       url: "https://onestopcooling.online/"
+    },
+    {
+      name: "Winter Cool Air-Con",
+      type: "Aircon servicing and chemical wash, Singapore. Live website with a price calculator.",
+      typeZh: "新加坡冷气保养与化学清洗。含价格计算器的已上线网站。",
+      image: "work/winter-cool.webp",
+      url: "https://wintercoolaircon.com/"
     }
   ]
 };
