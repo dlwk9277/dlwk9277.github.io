@@ -249,3 +249,6 @@ n8n run history about 14 days, may be read by Google. If the service changes, up
 ## "How it works": the flipping phone (old embed, now unused)
 
 Before 2026-12-15 this was a separate file (`js/story3d.js`) added to the plain-HTML home. The home page now uses the same phone as the whole page, built in `~/sites/jiebuilds-react`. `js/story3d.js` is no longer loaded by the home page.
+
+## Guides (added 2026-12-29, not yet published)
+`/guides/` (hub) plus 6 answer pages are plain HTML made by a script (copy kept only in the web agent's scratch, so edit the HTML directly now). Style: `css/guides.css`. Each page has Article + BreadcrumbList + FAQPage schema that matches its visible text, and a real-URL outbound link or two. Home footer links to `/guides/` (source: `~/sites/jiebuilds-react/src/shared.jsx`, rebuilt 2026-12-29). `jieai/` keeps its own older copy of the built files in `jieai/assets/`, untouched. Prices in guides are written by hand: if a price changes, search `guides/` for `S$`.

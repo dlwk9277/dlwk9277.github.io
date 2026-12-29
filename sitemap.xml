@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://jiebuilds.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://jiebuilds.com/privacy.html</loc>
@@ -15,5 +15,103 @@
   <url>
     <loc>https://jiebuilds.com/premium/</loc>
     <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://jiebuilds.com/guides/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://jiebuilds.com/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jiebuilds.com/zh/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jiebuilds.com/guides/"/>
+  </url>
+  <url>
+    <loc>https://jiebuilds.com/zh/guides/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://jiebuilds.com/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jiebuilds.com/zh/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jiebuilds.com/guides/"/>
+  </url>
+  <url>
+    <loc>https://jiebuilds.com/guides/website-cost-singapore/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://jiebuilds.com/guides/website-cost-singapore/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jiebuilds.com/zh/guides/website-cost-singapore/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jiebuilds.com/guides/website-cost-singapore/"/>
+  </url>
+  <url>
+    <loc>https://jiebuilds.com/zh/guides/website-cost-singapore/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://jiebuilds.com/guides/website-cost-singapore/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jiebuilds.com/zh/guides/website-cost-singapore/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jiebuilds.com/guides/website-cost-singapore/"/>
+  </url>
+  <url>
+    <loc>https://jiebuilds.com/guides/own-your-website/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://jiebuilds.com/guides/own-your-website/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jiebuilds.com/zh/guides/own-your-website/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jiebuilds.com/guides/own-your-website/"/>
+  </url>
+  <url>
+    <loc>https://jiebuilds.com/zh/guides/own-your-website/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://jiebuilds.com/guides/own-your-website/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jiebuilds.com/zh/guides/own-your-website/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jiebuilds.com/guides/own-your-website/"/>
+  </url>
+  <url>
+    <loc>https://jiebuilds.com/guides/website-vs-instagram/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://jiebuilds.com/guides/website-vs-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jiebuilds.com/zh/guides/website-vs-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jiebuilds.com/guides/website-vs-instagram/"/>
+  </url>
+  <url>
+    <loc>https://jiebuilds.com/zh/guides/website-vs-instagram/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://jiebuilds.com/guides/website-vs-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jiebuilds.com/zh/guides/website-vs-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jiebuilds.com/guides/website-vs-instagram/"/>
+  </url>
+  <url>
+    <loc>https://jiebuilds.com/guides/what-to-put-on-a-small-business-website/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://jiebuilds.com/guides/what-to-put-on-a-small-business-website/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jiebuilds.com/zh/guides/what-to-put-on-a-small-business-website/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jiebuilds.com/guides/what-to-put-on-a-small-business-website/"/>
+  </url>
+  <url>
+    <loc>https://jiebuilds.com/zh/guides/what-to-put-on-a-small-business-website/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://jiebuilds.com/guides/what-to-put-on-a-small-business-website/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jiebuilds.com/zh/guides/what-to-put-on-a-small-business-website/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jiebuilds.com/guides/what-to-put-on-a-small-business-website/"/>
+  </url>
+  <url>
+    <loc>https://jiebuilds.com/guides/how-customers-find-your-business-online/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://jiebuilds.com/guides/how-customers-find-your-business-online/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jiebuilds.com/zh/guides/how-customers-find-your-business-online/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jiebuilds.com/guides/how-customers-find-your-business-online/"/>
+  </url>
+  <url>
+    <loc>https://jiebuilds.com/zh/guides/how-customers-find-your-business-online/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://jiebuilds.com/guides/how-customers-find-your-business-online/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jiebuilds.com/zh/guides/how-customers-find-your-business-online/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jiebuilds.com/guides/how-customers-find-your-business-online/"/>
+  </url>
+  <url>
+    <loc>https://jiebuilds.com/guides/website-for-aircon-company/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://jiebuilds.com/guides/website-for-aircon-company/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jiebuilds.com/zh/guides/website-for-aircon-company/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jiebuilds.com/guides/website-for-aircon-company/"/>
+  </url>
+  <url>
+    <loc>https://jiebuilds.com/zh/guides/website-for-aircon-company/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://jiebuilds.com/guides/website-for-aircon-company/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jiebuilds.com/zh/guides/website-for-aircon-company/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jiebuilds.com/guides/website-for-aircon-company/"/>
   </url>
 </urlset>
